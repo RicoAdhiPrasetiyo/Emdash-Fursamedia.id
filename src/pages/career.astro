@@ -37,7 +37,7 @@ const perks = [
 	description="Open roles at Fursa Media. Join a small team that builds strategy, creative, and digital work for modern brands."
 	active="career"
 >
-	<section class="page">
+	<section class="page page--hero">
 		<div class="row">
 			<div class="eyebrow">
 				<span class="eyebrow__rule"></span>
@@ -57,16 +57,19 @@ const perks = [
 			<h2 class="page__title" style="font-size: clamp(24px, 2.19vw, 34px)">Open Positions</h2>
 			<div class="jobs">
 				{
-					roles.map((role) => (
+					roles.map((role, i) => (
 						<article class="job">
-							<div>
-								<h3 class="job__title">{role.title}</h3>
-								<p class="job__text">{role.text}</p>
-								<ul class="job__tags">
-									{role.tags.map((tag) => (
-										<li class="chip">{tag}</li>
-									))}
-								</ul>
+							<div class="job__main">
+								<span class="job__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+								<div>
+									<h3 class="job__title">{role.title}</h3>
+									<p class="job__text">{role.text}</p>
+									<ul class="job__tags">
+										{role.tags.map((tag) => (
+											<li class="chip">{tag}</li>
+										))}
+									</ul>
+								</div>
 							</div>
 							<a class="btn btn--blue" href="mailto:career@fursamedia.id?subject=Application">
 								Apply Now
@@ -85,10 +88,10 @@ const perks = [
 		<div class="row">
 			<div class="panel">
 				<h2 class="page__title" style="font-size: clamp(22px, 1.9vw, 30px)">Why Work With Us</h2>
-				<div class="jobs jobs--2">
+				<div class="perks">
 					{
 						perks.map((perk) => (
-							<div>
+							<div class="perk">
 								<h3 class="job__title" style="font-size: clamp(16px, 1.2vw, 20px)">{perk.title}</h3>
 								<p class="job__text">{perk.text}</p>
 							</div>
