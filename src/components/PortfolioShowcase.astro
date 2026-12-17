@@ -1,0 +1,599 @@
+---
+// Portfolio section: horizontal scroller on the home page, grid on /portfolio.
+// Each card opens a small pop-up with the project details.
+interface Props {
+	mode?: "home" | "page";
+}
+
+const { mode = "home" } = Astro.props;
+
+const projects = [
+	{
+		tag: "Creative Production",
+		img: "thumbnail1.jpg",
+		title: "Product Launch — Demo DFLuxe",
+		text: "End-to-end commercial shoot, from concept and storyboard to final edit and delivery.",
+		results: [
+			{ value: "3.2M+", label: "Video Views" },
+			{ value: "45+", label: "Assets Produced" },
+		],
+		client: "DFLuxe",
+		industry: "Beauty / Lifestyle",
+		services: "Video Production, Editing",
+		deliverables: "1 Commercial Video, 5 Short Videos",
+		duration: "3 Weeks",
+	},
+	{
+		tag: "Event Organizer",
+		img: "thumbnail2.jpg",
+		title: "Event DFLuxe di Dubai",
+		text: "Event production and content coverage for DFLuxe at an international showcase in Dubai.",
+		results: [
+			{ value: "1.2M+", label: "Event Views" },
+			{ value: "30+", label: "Content Assets" },
+		],
+		client: "DFLuxe",
+		industry: "Beauty / Lifestyle",
+		services: "Event Production, Content Coverage",
+		deliverables: "1 Event Recap, 20 Short Videos",
+		duration: "2 Weeks",
+	},
+	{
+		tag: "Event Organizer",
+		img: "thumbnail3.jpg",
+		title: "Event DFLuxe JxB",
+		text: "A collaboration event between DFLuxe and JxB with live sessions and creator content.",
+		results: [
+			{ value: "850K+", label: "Live Views" },
+			{ value: "12+", label: "Creators Involved" },
+		],
+		client: "DFLuxe x JxB",
+		industry: "Beauty / Lifestyle",
+		services: "Event Organizer, KOL Collaboration",
+		deliverables: "1 Event Recap, 10 Short Videos",
+		duration: "2 Weeks",
+	},
+	{
+		tag: "Social Media & KOL",
+		img: "thumbnail1.jpg",
+		title: "Social Media Video Content AI — Markets4You",
+		text: "Always-on short-form video series that explains AI trading tools for a wider audience.",
+		results: [
+			{ value: "5M+", label: "Video Views" },
+			{ value: "+42%", label: "Engagement Rate" },
+		],
+		client: "Markets4You",
+		industry: "Finance / Trading",
+		services: "Video Production, Editing",
+		deliverables: "12 Short Videos",
+		duration: "4 Weeks",
+	},
+	{
+		tag: "Social Media & KOL",
+		img: "thumbnail2.jpg",
+		title: "KOL Management (Video Endorse) — FxPro",
+		text: "Creator selection, briefing, and end-to-end management for a video endorsement campaign.",
+		results: [
+			{ value: "3.8M+", label: "Total Reach" },
+			{ value: "25+", label: "KOLs Involved" },
+		],
+		client: "FxPro",
+		industry: "Finance / Trading",
+		services: "KOL Management, Video Production",
+		deliverables: "1 Campaign Video, 6 Creator Videos",
+		duration: "3 Weeks",
+	},
+	{
+		tag: "Social Media Management",
+		img: "thumbnail3.jpg",
+		title: "Social Media Management — Markets4You",
+		text: "Content calendar, production, and monthly reporting across every social channel.",
+		results: [
+			{ value: "12M+", label: "Total Reach" },
+			{ value: "+38%", label: "Engagement Rate" },
+		],
+		client: "Markets4You",
+		industry: "Finance / Trading",
+		services: "Social Media Management, Content Production",
+		deliverables: "60 Posts, 20 Short Videos",
+		duration: "Ongoing",
+	},
+];
+---
+
+<section class:list={["pf", { "pf--home portfolio": mode === "home", "pf--page": mode === "page" }]} id={mode === "home" ? "work" : undefined}>
+	<div class="row">
+		{
+			mode === "home" && (
+				<header class="pf__head">
+					<div>
+						<h2 class="pf__title">Portfolio</h2>
+						<span class="pf__rule"></span>
+						<p class="pf__sub">Real Projects. Real Impact.</p>
+					</div>
+					<div class="pf__nav">
+						<button class="pf__round" type="button" data-pf-prev aria-label="Previous project">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+								<path d="M15 5l-7 7 7 7" />
+							</svg>
+						</button>
+						<button class="pf__round" type="button" data-pf-next aria-label="Next project">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+								<path d="M9 5l7 7-7 7" />
+							</svg>
+						</button>
+					</div>
+				</header>
+			)
+		}
+
+		<div class="pf__viewport" data-pf-viewport tabindex="0" aria-label="Portfolio projects">
+			{
+				projects.map((p, i) => (
+					<article class="pf__card">
+						<div class="pf__media">
+							<img src={`/assets/${p.img}`} alt={p.title} loading="lazy" />
+							<span class="pf__tag">{p.tag}</span>
+						</div>
+						<div class="pf__body">
+							<div>
+								<h3 class="pf__card-title">{p.title}</h3>
+								<p class="pf__text">{p.text}</p>
+							</div>
+							<div class="pf__results">
+								{p.results.map((r) => (
+									<div>
+										<p class="pf__value">{r.value}</p>
+										<p class="pf__label">{r.label}</p>
+									</div>
+								))}
+							</div>
+							<button class="pf__link" type="button" data-pf-case={i}>
+								View Case Study
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+									<path d="M7 17 17 7M9 7h8v8" />
+								</svg>
+							</button>
+						</div>
+					</article>
+				))
+			}
+		</div>
+
+		{
+			mode === "home" && (
+				<div class="pf__more">
+					<a class="btn btn--blue" href="/portfolio">
+						View All Portfolio
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+							<path d="M7 17 17 7M9 7h8v8" />
+						</svg>
+					</a>
+				</div>
+			)
+		}
+	</div>
+
+	<dialog class="pf-case" data-pf-dialog aria-labelledby="pf-case-title">
+		<button class="pf-case__close" type="button" data-pf-close aria-label="Close">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+				<path d="M6 6l12 12M18 6 6 18" />
+			</svg>
+		</button>
+		<div class="pf-case__media">
+			<img data-pf-img src="" alt="" />
+		</div>
+		<span class="pf-case__tag" data-pf-tag></span>
+		<h3 class="pf-case__title" id="pf-case-title" data-pf-title></h3>
+		<p class="pf-case__text" data-pf-text></p>
+		<dl class="pf-case__list">
+			<div><dt>Client</dt><dd data-pf-client></dd></div>
+			<div><dt>Industry</dt><dd data-pf-industry></dd></div>
+			<div><dt>Services</dt><dd data-pf-services></dd></div>
+			<div><dt>Deliverables</dt><dd data-pf-deliverables></dd></div>
+			<div><dt>Duration</dt><dd data-pf-duration></dd></div>
+		</dl>
+	</dialog>
+
+	<script type="application/json" data-pf-data set:html={JSON.stringify(projects)} />
+</section>
+
+<script>
+	const dataEl = document.querySelector("[data-pf-data]");
+	const projects = dataEl ? JSON.parse(dataEl.textContent || "[]") : [];
+
+	/* scroller arrows (home only) */
+	const viewport = document.querySelector<HTMLElement>("[data-pf-viewport]");
+	const prev = document.querySelector<HTMLElement>("[data-pf-prev]");
+	const next = document.querySelector<HTMLElement>("[data-pf-next]");
+	const step = () => {
+		const card = viewport?.querySelector<HTMLElement>(".pf__card");
+		if (!viewport || !card) return 0;
+		const gap = parseFloat(getComputedStyle(viewport).columnGap) || 24;
+		return card.getBoundingClientRect().width + gap;
+	};
+	prev?.addEventListener("click", () => viewport?.scrollBy({ left: -step(), behavior: "smooth" }));
+	next?.addEventListener("click", () => viewport?.scrollBy({ left: step(), behavior: "smooth" }));
+	const syncArrows = () => {
+		if (!viewport) return;
+		const max = viewport.scrollWidth - viewport.clientWidth - 1;
+		prev?.toggleAttribute("disabled", viewport.scrollLeft <= 1);
+		next?.toggleAttribute("disabled", viewport.scrollLeft >= max);
+	};
+	viewport?.addEventListener("scroll", syncArrows, { passive: true });
+	window.addEventListener("resize", syncArrows);
+	syncArrows();
+
+	/* case study pop-up */
+	const dialog = document.querySelector<HTMLDialogElement>("[data-pf-dialog]");
+	const fill = (key: string, value: string) => {
+		const el = dialog?.querySelector<HTMLElement>(`[data-pf-${key}]`);
+		if (el) el.textContent = value;
+	};
+	document.querySelectorAll<HTMLElement>("[data-pf-case]").forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const p = projects[Number(btn.dataset.pfCase)];
+			if (!p || !dialog) return;
+			const img = dialog.querySelector<HTMLImageElement>("[data-pf-img]");
+			if (img) {
+				img.src = `/assets/${p.img}`;
+				img.alt = p.title;
+			}
+			fill("tag", p.tag);
+			fill("title", p.title);
+			fill("text", p.text);
+			fill("client", p.client);
+			fill("industry", p.industry);
+			fill("services", p.services);
+			fill("deliverables", p.deliverables);
+			fill("duration", p.duration);
+			dialog.showModal();
+		});
+	});
+	dialog?.querySelector("[data-pf-close]")?.addEventListener("click", () => dialog.close());
+	dialog?.addEventListener("click", (e) => {
+		if (e.target === dialog) dialog.close();
+	});
+</script>
+
+<style is:global>
+	.pf {
+		--pf-gap: clamp(16px, 1.67vw, 24px);
+	}
+
+	.pf--home {
+		margin-top: var(--gap, 60px);
+	}
+
+	.pf--page {
+		padding-top: 0;
+		padding-bottom: 60px;
+		margin-top: clamp(24px, 2.2vw, 36px);
+	}
+
+	.pf__head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: clamp(18px, 1.46vw, 28px);
+	}
+
+	.pf__title {
+		font-size: clamp(26px, 2.19vw, 42px);
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+		color: var(--ink);
+	}
+
+	.pf__rule {
+		display: block;
+		width: clamp(48px, 3.65vw, 70px);
+		height: clamp(5px, 0.365vw, 7px);
+		border-radius: 3px;
+		margin-top: 10px;
+		background: var(--orange-2);
+	}
+
+	.pf__sub {
+		margin-top: 12px;
+		font-size: clamp(14px, 1.042vw, 20px);
+		font-weight: 500;
+		color: var(--ink-soft);
+	}
+
+	.pf__nav {
+		display: flex;
+		gap: clamp(12px, 1.15vw, 22px);
+		padding-top: 5px;
+		flex: none;
+	}
+
+	.pf__round {
+		width: clamp(44px, 3.07vw, 59px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		border: 1px solid #d9e2f2;
+		background: #fff;
+		color: var(--ink);
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		transition: opacity 0.18s ease;
+	}
+
+	.pf__round svg {
+		width: 38%;
+		height: 38%;
+	}
+
+	.pf__round[disabled] {
+		opacity: 0.35;
+		cursor: default;
+		background: #fff;
+		color: var(--ink);
+	}
+
+	/* horizontal scroller on the home page: no scrollbar, arrows do the paging */
+	.pf__viewport {
+		display: flex;
+		gap: var(--pf-gap);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-behavior: smooth;
+		-webkit-overflow-scrolling: touch;
+		padding-bottom: 8px;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+
+	.pf__viewport::-webkit-scrollbar {
+		display: none;
+	}
+
+	.pf--home .pf__card {
+		flex: 0 0 calc((100% - var(--pf-gap) * 2) / 3);
+		scroll-snap-align: start;
+	}
+
+	.pf__card {
+		background: #fff;
+		border: 1px solid var(--line);
+		border-radius: 22px;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.pf__media {
+		position: relative;
+		aspect-ratio: 462 / 296;
+		background: #dfe7f4;
+	}
+
+	.pf__media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.pf__tag {
+		position: absolute;
+		top: clamp(12px, 1.042vw, 20px);
+		left: clamp(12px, 1.042vw, 20px);
+		background: var(--orange-2);
+		color: #fff;
+		font-size: clamp(11px, 0.78vw, 15px);
+		font-weight: 700;
+		padding: clamp(5px, 0.417vw, 8px) clamp(11px, 0.833vw, 16px);
+		border-radius: 999px;
+	}
+
+	.pf__body {
+		padding: clamp(15px, 1.146vw, 22px) clamp(16px, 1.25vw, 24px) clamp(14px, 1.042vw, 20px);
+		display: flex;
+		flex-direction: column;
+		gap: clamp(17px, 1.354vw, 26px);
+		flex: 1;
+	}
+
+	.pf__card-title {
+		font-size: clamp(18px, 1.354vw, 26px);
+		font-weight: 700;
+		line-height: 1.26;
+		color: var(--ink);
+	}
+
+	.pf__text {
+		margin-top: 10px;
+		font-size: clamp(14px, 0.885vw, 17px);
+		line-height: 1.41;
+		color: var(--ink-soft);
+	}
+
+	.pf__results {
+		margin-top: auto;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px 16px;
+		background: #f2f2f2;
+		border-radius: 12px;
+		padding: 11px 16px;
+	}
+
+	.pf__value {
+		font-size: clamp(22px, 1.5625vw, 30px);
+		font-weight: 700;
+		line-height: 1.25;
+		color: var(--blue);
+	}
+
+	.pf__label {
+		margin-top: 2px;
+		font-size: clamp(12px, 0.78vw, 15px);
+		color: var(--ink-grey, #434343);
+	}
+
+	.pf__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		font-size: clamp(14px, 0.885vw, 17px);
+		font-weight: 700;
+		color: var(--blue);
+		cursor: pointer;
+		text-align: left;
+	}
+
+	.pf__link svg {
+		width: 18px;
+		height: 18px;
+		flex: none;
+	}
+
+	.pf__more {
+		display: flex;
+		justify-content: center;
+		margin-top: clamp(18px, 1.46vw, 28px);
+	}
+
+	/* ---- pop-up ---- */
+	.pf-case {
+		width: min(560px, calc(100vw - 32px));
+		max-height: calc(100vh - 48px);
+		overflow-y: auto;
+		border: 0;
+		border-radius: clamp(20px, 2vw, 28px);
+		padding: clamp(22px, 2.4vw, 36px);
+		background: #fff;
+		color: var(--ink);
+		box-shadow: 0 30px 80px rgba(1, 51, 124, 0.25);
+	}
+
+	.pf-case::backdrop {
+		background: rgba(0, 6, 21, 0.55);
+	}
+
+	.pf-case__close {
+		position: absolute;
+		top: 14px;
+		right: 14px;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		border: 0;
+		background: rgba(255, 255, 255, 0.92);
+		color: var(--ink);
+		display: grid;
+		place-items: center;
+		cursor: pointer;
+		z-index: 1;
+	}
+
+	.pf-case__close svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	.pf-case__media {
+		aspect-ratio: 16 / 8;
+		border-radius: 16px;
+		overflow: hidden;
+		background: #dfe7f4;
+		margin-bottom: 18px;
+	}
+
+	.pf-case__media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.pf-case__tag {
+		display: inline-block;
+		background: var(--orange-2);
+		color: #fff;
+		font-size: 13px;
+		font-weight: 700;
+		padding: 6px 14px;
+		border-radius: 999px;
+	}
+
+	.pf-case__title {
+		margin-top: 12px;
+		font-size: clamp(20px, 1.6vw, 26px);
+		font-weight: 700;
+		line-height: 1.25;
+	}
+
+	.pf-case__text {
+		margin-top: 8px;
+		font-size: clamp(14px, 1vw, 16px);
+		line-height: 1.5;
+		color: var(--ink-soft);
+	}
+
+	.pf-case__list {
+		margin: 20px 0 0;
+		display: grid;
+		gap: 12px;
+	}
+
+	.pf-case__list > div {
+		display: grid;
+		grid-template-columns: 120px minmax(0, 1fr);
+		gap: 12px;
+		padding-top: 12px;
+		border-top: 1px solid var(--line);
+		font-size: clamp(14px, 1vw, 16px);
+		line-height: 1.45;
+	}
+
+	.pf-case__list dt {
+		font-weight: 700;
+		color: var(--ink);
+	}
+
+	.pf-case__list dd {
+		margin: 0;
+		color: var(--ink-soft);
+	}
+
+	/* standalone page: grid */
+	.pf--page .pf__viewport {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		overflow: visible;
+		padding-bottom: 0;
+	}
+
+	@media (max-width: 1100px) {
+		.pf--home .pf__card {
+			flex-basis: calc((100% - var(--pf-gap)) / 2);
+		}
+
+		.pf--page .pf__viewport {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 700px) {
+		.pf--home .pf__card {
+			flex-basis: calc(100% - 36px);
+		}
+
+		.pf--page .pf__viewport {
+			grid-template-columns: 1fr;
+		}
+
+		.pf-case__list > div {
+			grid-template-columns: 1fr;
+			gap: 2px;
+		}
+	}
+</style>
