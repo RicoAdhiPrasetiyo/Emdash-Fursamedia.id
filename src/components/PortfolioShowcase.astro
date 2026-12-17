@@ -10,7 +10,7 @@ const { mode = "home" } = Astro.props;
 const projects = [
 	{
 		tag: "Creative Production",
-		img: "thumbnail1.jpg",
+		img: "pf-banner-product-launch.jpg",
 		title: "Product Launch — Demo DFLuxe",
 		text: "End-to-end commercial shoot, from concept and storyboard to final edit and delivery.",
 		results: [
@@ -25,7 +25,7 @@ const projects = [
 	},
 	{
 		tag: "Event Organizer",
-		img: "thumbnail2.jpg",
+		img: "pf-banner-dubai.jpg",
 		title: "Event DFLuxe di Dubai",
 		text: "Event production and content coverage for DFLuxe at an international showcase in Dubai.",
 		results: [
@@ -40,7 +40,7 @@ const projects = [
 	},
 	{
 		tag: "Event Organizer",
-		img: "thumbnail3.jpg",
+		img: "pf-banner-jxb.jpg",
 		title: "Event DFLuxe JxB",
 		text: "A collaboration event between DFLuxe and JxB with live sessions and creator content.",
 		results: [
@@ -55,7 +55,7 @@ const projects = [
 	},
 	{
 		tag: "Social Media & KOL",
-		img: "thumbnail1.jpg",
+		img: "pf-banner-video-ai.jpg",
 		title: "Social Media Video Content AI — Markets4You",
 		text: "Always-on short-form video series that explains AI trading tools for a wider audience.",
 		results: [
@@ -85,7 +85,7 @@ const projects = [
 	},
 	{
 		tag: "Social Media Management",
-		img: "thumbnail3.jpg",
+		img: "pf-banner-smm.jpg",
 		title: "Social Media Management — Markets4You",
 		text: "Content calendar, production, and monthly reporting across every social channel.",
 		results: [
@@ -258,7 +258,7 @@ const projects = [
 
 <style is:global>
 	.pf {
-		--pf-gap: clamp(16px, 1.67vw, 24px);
+		--pf-gap: clamp(16px, 1.453vw, 20.88px);
 	}
 
 	.pf--home {
@@ -268,7 +268,7 @@ const projects = [
 	.pf--page {
 		padding-top: 0;
 		padding-bottom: 60px;
-		margin-top: clamp(24px, 2.2vw, 36px);
+		margin-top: clamp(24px, 1.914vw, 31.32px);
 	}
 
 	.pf__head {
@@ -276,11 +276,11 @@ const projects = [
 		align-items: flex-start;
 		justify-content: space-between;
 		gap: 16px;
-		margin-bottom: clamp(18px, 1.46vw, 28px);
+		margin-bottom: clamp(18px, 1.27vw, 24.36px);
 	}
 
 	.pf__title {
-		font-size: clamp(26px, 2.19vw, 42px);
+		font-size: clamp(26px, 1.905vw, 36.54px);
 		font-weight: 700;
 		line-height: 1.15;
 		letter-spacing: -0.01em;
@@ -289,8 +289,8 @@ const projects = [
 
 	.pf__rule {
 		display: block;
-		width: clamp(48px, 3.65vw, 70px);
-		height: clamp(5px, 0.365vw, 7px);
+		width: clamp(48px, 3.175vw, 60.9px);
+		height: clamp(5px, 0.318vw, 6.09px);
 		border-radius: 3px;
 		margin-top: 10px;
 		background: var(--orange-2);
@@ -298,20 +298,20 @@ const projects = [
 
 	.pf__sub {
 		margin-top: 12px;
-		font-size: clamp(14px, 1.042vw, 20px);
+		font-size: clamp(14px, 0.907vw, 17.4px);
 		font-weight: 500;
 		color: var(--ink-soft);
 	}
 
 	.pf__nav {
 		display: flex;
-		gap: clamp(12px, 1.15vw, 22px);
+		gap: clamp(12px, 1vw, 19.14px);
 		padding-top: 5px;
 		flex: none;
 	}
 
 	.pf__round {
-		width: clamp(44px, 3.07vw, 59px);
+		width: clamp(44px, 2.671vw, 51.33px);
 		aspect-ratio: 1;
 		border-radius: 50%;
 		border: 1px solid #d9e2f2;
@@ -376,30 +376,32 @@ const projects = [
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		/* banner title sits on the left, keep it in frame */
+		object-position: left center;
 	}
 
 	.pf__tag {
 		position: absolute;
-		top: clamp(12px, 1.042vw, 20px);
-		left: clamp(12px, 1.042vw, 20px);
+		top: clamp(12px, 0.907vw, 17.4px);
+		left: clamp(12px, 0.907vw, 17.4px);
 		background: var(--orange-2);
 		color: #fff;
-		font-size: clamp(11px, 0.78vw, 15px);
+		font-size: clamp(11px, 0.679vw, 13.05px);
 		font-weight: 700;
-		padding: clamp(5px, 0.417vw, 8px) clamp(11px, 0.833vw, 16px);
+		padding: clamp(5px, 0.363vw, 6.96px) clamp(11px, 0.725vw, 13.92px);
 		border-radius: 999px;
 	}
 
 	.pf__body {
-		padding: clamp(15px, 1.146vw, 22px) clamp(16px, 1.25vw, 24px) clamp(14px, 1.042vw, 20px);
+		padding: clamp(15px, 0.997vw, 19.14px) clamp(16px, 1.087vw, 20.88px) clamp(14px, 0.907vw, 17.4px);
 		display: flex;
 		flex-direction: column;
-		gap: clamp(17px, 1.354vw, 26px);
+		gap: clamp(17px, 1.178vw, 22.62px);
 		flex: 1;
 	}
 
 	.pf__card-title {
-		font-size: clamp(18px, 1.354vw, 26px);
+		font-size: clamp(18px, 1.178vw, 22.62px);
 		font-weight: 700;
 		line-height: 1.26;
 		color: var(--ink);
@@ -407,7 +409,7 @@ const projects = [
 
 	.pf__text {
 		margin-top: 10px;
-		font-size: clamp(14px, 0.885vw, 17px);
+		font-size: clamp(14px, 0.77vw, 14.79px);
 		line-height: 1.41;
 		color: var(--ink-soft);
 	}
@@ -423,7 +425,7 @@ const projects = [
 	}
 
 	.pf__value {
-		font-size: clamp(22px, 1.5625vw, 30px);
+		font-size: clamp(22px, 1.359vw, 26.1px);
 		font-weight: 700;
 		line-height: 1.25;
 		color: var(--blue);
@@ -431,7 +433,7 @@ const projects = [
 
 	.pf__label {
 		margin-top: 2px;
-		font-size: clamp(12px, 0.78vw, 15px);
+		font-size: clamp(12px, 0.679vw, 13.05px);
 		color: var(--ink-grey, #434343);
 	}
 
@@ -443,7 +445,7 @@ const projects = [
 		border: 0;
 		background: none;
 		font: inherit;
-		font-size: clamp(14px, 0.885vw, 17px);
+		font-size: clamp(14px, 0.77vw, 14.79px);
 		font-weight: 700;
 		color: var(--blue);
 		cursor: pointer;
@@ -459,7 +461,7 @@ const projects = [
 	.pf__more {
 		display: flex;
 		justify-content: center;
-		margin-top: clamp(18px, 1.46vw, 28px);
+		margin-top: clamp(18px, 1.27vw, 24.36px);
 	}
 
 	/* ---- pop-up ---- */
@@ -468,8 +470,8 @@ const projects = [
 		max-height: calc(100vh - 48px);
 		overflow-y: auto;
 		border: 0;
-		border-radius: clamp(20px, 2vw, 28px);
-		padding: clamp(22px, 2.4vw, 36px);
+		border-radius: clamp(20px, 1.74vw, 24.36px);
+		padding: clamp(22px, 2.088vw, 31.32px);
 		background: #fff;
 		color: var(--ink);
 		box-shadow: 0 30px 80px rgba(1, 51, 124, 0.25);
@@ -526,14 +528,14 @@ const projects = [
 
 	.pf-case__title {
 		margin-top: 12px;
-		font-size: clamp(20px, 1.6vw, 26px);
+		font-size: clamp(20px, 1.392vw, 22.62px);
 		font-weight: 700;
 		line-height: 1.25;
 	}
 
 	.pf-case__text {
 		margin-top: 8px;
-		font-size: clamp(14px, 1vw, 16px);
+		font-size: clamp(14px, 0.87vw, 13.92px);
 		line-height: 1.5;
 		color: var(--ink-soft);
 	}
@@ -550,7 +552,7 @@ const projects = [
 		gap: 12px;
 		padding-top: 12px;
 		border-top: 1px solid var(--line);
-		font-size: clamp(14px, 1vw, 16px);
+		font-size: clamp(14px, 0.87vw, 13.92px);
 		line-height: 1.45;
 	}
 
