@@ -12,9 +12,9 @@ const nav = [
 ];
 
 const clients = [
-	{ name: "DF Luxe", logo: "clients-DF luxe-black.svg", w: "clamp(40px, 3.594vw, 69px)" },
-	{ name: "FxPro", logo: "clients-fxpro.png", w: "clamp(104px, 9.323vw, 179px)" },
-	{ name: "Markets4you", logo: "clients-markets4you.png", w: "clamp(132px, 11.823vw, 227px)" },
+	{ name: "DF Luxe", logo: "clients-DF luxe-black.svg", w: "clamp(40px, 3.127vw, 60.03px)" },
+	{ name: "FxPro", logo: "clients-fxpro.png", w: "clamp(104px, 8.111vw, 155.73px)" },
+	{ name: "Markets4you", logo: "clients-markets4you.png", w: "clamp(132px, 10.286vw, 197.49px)" },
 ];
 
 const metrics = [
@@ -179,7 +179,7 @@ const socials = [
 						<div class="eyebrow">
 							<span class="eyebrow__rule"></span>
 							<span class="eyebrow__text"
-								>INTEGRATED CREATIVE MARKETING &amp; DIGITAL GROWTH SOLUTIONS</span
+								>CREATIVE &amp; DIGITAL GROWTH SOLUTIONS</span
 							>
 						</div>
 						<h1 class="hero__title">
@@ -208,15 +208,17 @@ const socials = [
 						<h2 class="section-title">Our Valued Clients</h2>
 						<span class="rule rule--underline"></span>
 					</div>
-					<ul class="clients__grid">
-						{
-							clients.map((c) => (
-								<li class="clients__tile">
-									<img src={`/assets/${c.logo}`} alt={c.name} style={`width:${c.w}`} />
-								</li>
-							))
-						}
-					</ul>
+					<div class="clients__marquee">
+						<ul class="clients__track">
+							{
+								[...clients, ...clients].map((c, i) => (
+									<li class="clients__tile" aria-hidden={i >= clients.length ? "true" : undefined}>
+										<img src={`/assets/${c.logo}`} alt={i >= clients.length ? "" : c.name} style={`width:${c.w}`} />
+									</li>
+								))
+							}
+						</ul>
+					</div>
 				</div>
 
 				<!-- Metrics pill: 1441 x 160, radius 267 -->
@@ -463,25 +465,10 @@ const socials = [
 				burger.setAttribute("aria-expanded", String(open));
 			});
 
-			/* header-scroll frame: white bar once the page moves, nav glides to the
-			   right edge of the column. Measure the distance so the move stays smooth
-			   and the end position matches the frame at every width. */
+			/* header-scroll frame: white bar once the page moves */
 			const hdr = document.querySelector<HTMLElement>(".hdr");
-			const nav = document.querySelector<HTMLElement>(".hdr__nav");
-			const hdrInner = document.querySelector<HTMLElement>(".hdr__inner");
 			const setHdr = () => hdr?.classList.toggle("is-scrolled", window.scrollY > 8);
-			const placeNav = () => {
-				if (!hdr || !nav || !hdrInner) return;
-				hdr.classList.remove("is-scrolled");
-				const padRight = Math.min(60, window.innerWidth * 0.03125);
-				const shift = hdrInner.getBoundingClientRect().right - nav.getBoundingClientRect().right - padRight;
-				hdr.style.setProperty("--nav-shift", `${Math.max(0, shift)}px`);
-				setHdr();
-			};
-			placeNav();
-			window.addEventListener("load", placeNav);
-			document.fonts?.ready.then(placeNav);
-			window.addEventListener("resize", placeNav);
+			setHdr();
 			window.addEventListener("scroll", setHdr, { passive: true });
 		</script>
 
@@ -503,10 +490,12 @@ const socials = [
 				--clients-line: #e2eaf8;
 				--canvas: #f6fcff;
 
-				/* layout: 240 px side margin and 1440 px column at 1920 wide */
-				--pad: clamp(24px, 12.5vw, 240px);
-				--gap: clamp(40px, 3.13vw, 60px);
-				--client-pad: clamp(16px, 1.04vw, 20px);
+				/* layout: content container 1240 px; hero keeps the wide 1920 frame */
+				--container: 1240px;
+				--pad: clamp(24px, 4.5vw, 60px);
+				--hero-pad: clamp(24px, 12.5vw, 240px);
+				--gap: clamp(40px, 2.723vw, 52.2px);
+				--client-pad: clamp(16px, 0.905vw, 17.4px);
 			}
 
 			*,
@@ -558,14 +547,14 @@ const socials = [
 				padding: 0;
 			}
 
-			/* the 1440 column at 1920, 240 side margins */
+			/* shared content container: 1240 px max */
 			.row {
-				width: min(1440px, 100% - var(--pad) * 2);
+				width: min(var(--container), 100% - var(--pad) * 2);
 				margin-inline: auto;
 			}
 
 			.section-title {
-				font-size: clamp(26px, 2.19vw, 42px);
+				font-size: clamp(26px, 1.905vw, 36.54px);
 				font-weight: 700;
 				line-height: 1.15;
 				letter-spacing: -0.01em;
@@ -577,14 +566,14 @@ const socials = [
 			}
 
 			.rule--underline {
-				width: clamp(48px, 3.75vw, 72px);
+				width: clamp(48px, 3.263vw, 62.64px);
 				height: 6px;
 				margin-top: 14px;
 			}
 
 			.rule--small {
-				width: clamp(52px, 3.54vw, 68px);
-				height: clamp(5px, 0.365vw, 7px);
+				width: clamp(52px, 3.08vw, 59.16px);
+				height: clamp(5px, 0.318vw, 6.09px);
 				border-radius: 3px;
 				margin-top: 6px;
 			}
@@ -593,7 +582,7 @@ const socials = [
 				display: flex;
 				align-items: center;
 				gap: 16px;
-				font-size: clamp(13px, 1.146vw, 22px);
+				font-size: clamp(13px, 0.997vw, 19.14px);
 				font-weight: 500;
 				line-height: 1.3;
 				color: var(--ink);
@@ -601,7 +590,7 @@ const socials = [
 
 			.eyebrow__rule {
 				display: block;
-				width: clamp(48px, 3.65vw, 70px);
+				width: clamp(48px, 3.175vw, 60.9px);
 				height: 7px;
 				background: var(--orange);
 				flex: none;
@@ -609,71 +598,125 @@ const socials = [
 
 			.eyebrow--orange {
 				color: var(--orange);
-				gap: clamp(12px, 1.25vw, 18px);
-				font-size: clamp(13px, 1.15vw, 17px);
+				gap: clamp(12px, 1.087vw, 15.66px);
+				font-size: clamp(13px, 1vw, 14.79px);
 				font-weight: 700;
 				letter-spacing: 0.01em;
 			}
 
 			.eyebrow--orange .eyebrow__rule {
-				width: clamp(40px, 3.4vw, 49px);
+				width: clamp(40px, 2.958vw, 42.63px);
 				height: 6px;
 				border-radius: 3px;
 			}
 
+			/* one size for every CTA: 60px tall, same font and padding */
 			.btn {
+				--btn-fill: rgba(255, 255, 255, 0.28);
+				--btn-glow: rgba(0, 70, 255, 0.65);
+				position: relative;
+				overflow: hidden;
 				display: inline-flex;
 				align-items: center;
 				justify-content: center;
-				gap: 14px;
+				gap: 11px;
+				box-sizing: border-box;
+				min-height: 60px;
 				border-radius: 999px;
 				font-weight: 700;
-				font-size: clamp(15px, 1.04vw, 20px);
-				padding: 16px 28px;
-				transition: transform 0.18s ease, background 0.18s ease;
+				font-size: clamp(17px, 1.3vw, 20px);
+				line-height: 1.2;
+				padding: 16px 34px;
+				transition:
+					background 0.25s ease,
+					box-shadow 0.3s ease;
+			}
+
+			/* liquid fill rises from the bottom on hover */
+			.btn::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				border-radius: inherit;
+				background: linear-gradient(180deg, var(--btn-fill), transparent);
+				transform: translateY(100%);
+				transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+				pointer-events: none;
 			}
 
 			.btn svg {
 				width: 1.2em;
 				height: 1.2em;
 				flex: none;
+				transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 			}
 
-			.btn:hover {
-				transform: translateY(-2px);
+			/* hover only changes glow and fill, never the button position */
+			.btn:hover,
+			.btn:focus-visible {
+				box-shadow: 0 12px 24px -14px var(--btn-glow);
 			}
 
-			.btn--blue {
+			.btn:hover::after,
+			.btn:focus-visible::after {
+				transform: translateY(0);
+			}
+
+			.btn:hover svg,
+			.btn:focus-visible svg {
+				transform: rotate(12deg);
+			}
+
+			.btn:active {
+				filter: brightness(0.96);
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.btn,
+				.btn::after,
+				.btn svg,
+				.btn__badge {
+					transition: none;
+				}
+
+				.btn::after {
+					transform: none;
+					display: none;
+				}
+
+				.btn:hover svg,
+				.btn:focus-visible svg {
+					transform: none;
+				}
+			}
+
+			.btn--blue,
+			.btn--hero {
 				background: var(--blue);
 				color: #fff;
 			}
 
-			.btn--blue:hover {
+			.btn--blue:hover,
+			.btn--hero:hover {
 				background: #0039d1;
 			}
 
 			.btn--hero {
-				margin-top: 70px;
-				font-size: clamp(20px, 1.82vw, 35px);
-				padding: 24px 32px 24px 40px;
-				border-radius: 43px;
-				background: var(--blue-2);
+				margin-top: 48px;
 			}
 
 			.btn--orange {
 				background: linear-gradient(90deg, #ffa41b, #f98107);
 				color: #fff;
-				font-size: clamp(15px, 1.146vw, 22px);
-				padding: 16px 30px 16px 36px;
-				gap: 18px;
+				--btn-glow: rgba(249, 129, 7, 0.65);
 			}
 
 			.btn__badge {
 				display: grid;
 				place-items: center;
-				width: 1.75em;
-				height: 1.75em;
-									border: none;
+				width: 1.2em;
+				height: 1.2em;
+				border: none;
 				border-radius: 50%;
 				flex: none;
 			}
@@ -686,8 +729,12 @@ const socials = [
 			.btn--white {
 				background: #fff;
 				color: var(--blue-2);
-				font-size: clamp(17px, 1.34vw, 26px);
-				padding: 19px 28px 19px 37px;
+				--btn-fill: rgba(0, 70, 255, 0.14);
+				--btn-glow: rgba(0, 70, 255, 0.4);
+			}
+
+			.btn--white:hover {
+				background: #eef5ff;
 			}
 
 			/* ---------- header: 100 tall, logo at 244, nav from 600 ---------- */
@@ -695,7 +742,7 @@ const socials = [
 				position: fixed;
 				inset: 0 0 auto 0;
 				z-index: 50;
-				height: clamp(76px, 5.21vw, 100px);
+				height: clamp(76px, 4.533vw, 87px);
 				background: transparent;
 				transition:
 					background-color 0.25s ease,
@@ -706,14 +753,8 @@ const socials = [
 				background: #fff;
 			}
 
-			/* scrolled frame spreads the nav to the right edge of the column */
-			.hdr.is-scrolled .hdr__nav {
-									transform: translateX(var(--nav-shift, 0px));
-				padding-right: clamp(0px, 3.125vw, 60px);
-			}
-
 			.hdr__inner {
-				width: min(1920px, 100% - var(--pad) * 2);
+				width: min(var(--container), 100% - var(--pad) * 2);
 				margin-inline: auto;
 				height: 100%;
 				display: flex;
@@ -721,23 +762,19 @@ const socials = [
 			}
 
 			.hdr__logo img {
-				width: clamp(170px, 11.72vw, 225px);
+				width: clamp(170px, 10.196vw, 195.75px);
 				height: auto;
 			}
 
 			.hdr__nav {
 				display: flex;
 				align-items: center;
-				gap: clamp(18px, 2.24vw, 43px);
-				margin-left: clamp(24px, 10.05vw, 193px);
-				transition:
-					transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-					padding-right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-				will-change: transform;
+				gap: clamp(18px, 1.949vw, 37.41px);
+				margin-left: auto;
 			}
 
 			.hdr__link {
-				font-size: clamp(14px, 0.94vw, 18px);
+				font-size: clamp(14px, 0.818vw, 15.66px);
 				font-weight: 700;
 				color: var(--ink);
 				padding-block: 4px;
@@ -774,8 +811,8 @@ const socials = [
 			/* ---------- hero: 881 tall, art bleeds to the right edge ---------- */
 			.hero {
 				position: relative;
-				padding-top: clamp(76px, 5.21vw, 100px);
-				padding-bottom: clamp(24px, 3.75vw, 72px);
+				padding-top: clamp(76px, 4.533vw, 87px);
+				padding-bottom: clamp(24px, 3.263vw, 62.64px);
 				overflow: hidden;
 				background: transparent;
 			}
@@ -812,27 +849,29 @@ const socials = [
 
 			.hero__inner {
 				position: static;
-				width: min(1920px, 100% - var(--pad) * 2);
+				width: min(var(--container), 100% - var(--pad) * 2);
 				margin-inline: auto;
-				padding-top: clamp(32px, 1.82vw, 35px);
+				padding-top: clamp(32px, 1.583vw, 30.45px);
 				display: grid;
-				grid-template-columns: minmax(0, 50.7vw) minmax(0, 1fr);
+				grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
 				align-items: center;
 			}
 
 			.hero__copy {
 				position: relative;
 				z-index: 2;
-				max-width: min(973px, 50.7vw);
-				padding-top: clamp(24px, 5.4vw, 104px);
+				max-width: min(973px, 100%);
+				padding-top: clamp(24px, 4.698vw, 90.48px);
 			}
 
 			.hero__title {
 				margin-top: 40px;
-				font-size: clamp(36px, 4.434vw, 85px);
+				/* 2 lines only: each line never wraps, size capped to fit the 1240 container */
+				font-size: clamp(36px, 3.6vw, 66px);
 				font-weight: 800;
 				line-height: 1.045;
 				letter-spacing: -0.015em;
+				white-space: nowrap;
 				color: var(--title-navy);
 			}
 
@@ -846,7 +885,7 @@ const socials = [
 			.hero__lead {
 				margin-top: 40px;
 				max-width: min(832px, 43.3vw);
-				font-size: clamp(16px, 1.302vw, 25px);
+				font-size: clamp(16px, 1.133vw, 21.75px);
 				line-height: 1.28;
 				color: var(--ink);
 			}
@@ -861,24 +900,45 @@ const socials = [
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				gap: clamp(14px, 1.1vw, 22px);
+				gap: clamp(14px, 0.957vw, 19.14px);
 			}
 
-			/* grid 966 wide at x714 of the 1920 frame: 3 tiles 309 x 152, gap 20 */
-			.clients__grid {
-				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: clamp(10px, 1.042vw, 20px);
+			/* logos loop slowly from right to left */
+			.clients__marquee {
+				overflow: hidden;
 				width: min(966px, 67.08%);
+				-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+				mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+			}
+
+			.clients__track {
+				display: flex;
+				width: max-content;
+				animation: clients-marquee 28s linear infinite;
+			}
+
+			@keyframes clients-marquee {
+				to {
+					transform: translateX(-50%);
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.clients__track {
+					animation: none;
+				}
 			}
 
 			.clients__tile {
 				display: flex;
 				align-items: center;
 				justify-content: center;
+				flex: 0 0 auto;
+				width: clamp(220px, 16.05vw, 309px);
+				margin-right: clamp(10px, 0.907vw, 17.4px);
 				background: #fff;
-				border-radius: clamp(18px, 1.46vw, 28px);
-				height: clamp(92px, 7.92vw, 152px);
+				border-radius: clamp(18px, 1.27vw, 24.36px);
+				height: clamp(92px, 6.89vw, 132.24px);
 				padding: 20px;
 				box-shadow: 0 18px 40px rgba(1, 51, 124, 0.07);
 			}
@@ -898,26 +958,27 @@ const socials = [
 			}
 
 			.metrics > .row {
-				width: min(1440px, 100% - var(--pad) * 2);
+				width: min(var(--container), 100% - var(--pad) * 2);
 				margin-inline: auto;
 			}
 
 			.metrics__pill {
 				background: #fff;
-				border-radius: clamp(28px, 13.9vw, 267px);
-				padding: clamp(14px, 1.35vw, 26px) clamp(16px, 2.08vw, 40px);
+				border-radius: clamp(28px, 12.093vw, 232.29px);
+				padding: clamp(14px, 1.175vw, 22.62px) clamp(16px, 1.81vw, 34.8px);
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				min-height: clamp(120px, 8.33vw, 160px);
+				min-height: clamp(120px, 7.247vw, 139.2px);
+				box-shadow: 0 18px 40px rgba(1, 51, 124, 0.1);
 			}
 
 			.metric {
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				gap: clamp(10px, 0.73vw, 14px);
-				padding-inline: clamp(10px, 1.04vw, 20px);
+				gap: clamp(10px, 0.635vw, 12.18px);
+				padding-inline: clamp(10px, 0.905vw, 17.4px);
 				flex: 1 1 0;
 			}
 
@@ -926,7 +987,7 @@ const socials = [
 			}
 
 			.metric__badge {
-				width: clamp(52px, 4.17vw, 80px);
+				width: clamp(52px, 3.628vw, 69.6px);
 				aspect-ratio: 1;
 				border-radius: 50%;
 				display: grid;
@@ -957,7 +1018,7 @@ const socials = [
 			}
 
 			.metric__value {
-				font-size: clamp(26px, 2.204vw, 42.32px);
+				font-size: clamp(26px, 1.917vw, 36.818px);
 				font-weight: 700;
 				line-height: 1.12;
 				color: var(--ink);
@@ -974,7 +1035,7 @@ const socials = [
 
 			/* ---------- flexible services ---------- */
 			.flex {
-				margin-top: clamp(36px, 2.5vw, 48px);
+				margin-top: clamp(36px, 2.175vw, 41.76px);
 			}
 
 			/* frame "Flexible Services Background" (3105:160): 1440 x 552, radius 40,
@@ -983,12 +1044,12 @@ const socials = [
 				position: relative;
 				isolation: isolate;
 				width: 100%;
-				padding: clamp(24px, 5vw, 72px);
+				padding: clamp(24px, 4.35vw, 62.64px);
 				background: linear-gradient(90deg, #01337c 0%, #00205b 100%);
-				border-radius: clamp(22px, 2.78vw, 40px);
+				border-radius: clamp(22px, 2.419vw, 34.8px);
 				display: grid;
 				grid-template-columns: minmax(0, 560fr) minmax(0, 566fr);
-				gap: clamp(28px, 4.44vw, 64px);
+				gap: clamp(28px, 3.863vw, 55.68px);
 				overflow: hidden;
 			}
 
@@ -1027,8 +1088,8 @@ const socials = [
 			}
 
 			.flex__title {
-				margin-top: clamp(16px, 2.2vw, 32px);
-				font-size: clamp(26px, 2.5vw, 48px);
+				margin-top: clamp(16px, 1.914vw, 27.84px);
+				font-size: clamp(26px, 2.088vw, 38.28px);
 				font-weight: 800;
 				line-height: 1.05;
 				color: #fff;
@@ -1042,30 +1103,30 @@ const socials = [
 			}
 
 			.flex__text {
-				margin-top: clamp(20px, 2.43vw, 35px);
+				margin-top: clamp(20px, 2.114vw, 30.45px);
 				max-width: 600px;
-				font-size: clamp(15px, 1.25vw, 18px);
+				font-size: clamp(15px, 1.087vw, 15.66px);
 				line-height: 1.42;
 				color: rgba(255, 255, 255, 0.85);
 			}
 
 			.flex__pills {
-				margin-top: clamp(18px, 1.8vw, 26px);
+				margin-top: clamp(18px, 1.566vw, 22.62px);
 				display: flex;
 				flex-wrap: wrap;
-				gap: clamp(8px, 1.11vw, 16px);
+				gap: clamp(8px, 0.966vw, 13.92px);
 			}
 
 			.flex__pills + .btn {
-				margin-top: clamp(18px, 1.88vw, 27px);
+				margin-top: clamp(18px, 1.636vw, 23.49px);
 			}
 
 			.flex__pills li {
 				border: 1px solid rgba(255, 255, 255, 0.42);
 				background: rgba(255, 255, 255, 0.04);
 				border-radius: 999px;
-				padding: clamp(7px, 0.76vw, 11px) clamp(14px, 1.6vw, 23px);
-				font-size: clamp(12px, 0.885vw, 17px);
+				padding: clamp(7px, 0.661vw, 9.57px) clamp(14px, 1.392vw, 20.01px);
+				font-size: clamp(12px, 0.77vw, 14.79px);
 				font-weight: 500;
 				white-space: nowrap;
 				color: #fff;
@@ -1077,22 +1138,22 @@ const socials = [
 				display: flex;
 				flex-direction: column;
 				justify-content: space-between;
-				gap: clamp(18px, 2.43vw, 35px);
+				gap: clamp(18px, 2.114vw, 30.45px);
 			}
 
 			.pillar {
 				display: flex;
 				align-items: center;
-				gap: clamp(16px, 1.67vw, 24px);
+				gap: clamp(16px, 1.453vw, 20.88px);
 				background: #fff;
-				border-radius: clamp(14px, 1.25vw, 18px);
-				padding: clamp(12px, 1.11vw, 16px) clamp(20px, 2.08vw, 30px) clamp(12px, 1.11vw, 16px)
-					clamp(18px, 1.8vw, 26px);
-				min-height: clamp(96px, 8.06vw, 116px);
+				border-radius: clamp(14px, 1.087vw, 15.66px);
+				padding: clamp(12px, 0.966vw, 13.92px) clamp(20px, 1.81vw, 26.1px) clamp(12px, 0.966vw, 13.92px)
+					clamp(18px, 1.566vw, 22.62px);
+				min-height: clamp(96px, 7.012vw, 100.92px);
 			}
 
 			.pillar__icon {
-				width: clamp(44px, 4.75vw, 68px);
+				width: clamp(44px, 4.133vw, 59.16px);
 				aspect-ratio: 1;
 				border-radius: 50%;
 				display: grid;
@@ -1119,7 +1180,7 @@ const socials = [
 			}
 
 			.pillar__title {
-				font-size: clamp(17px, 1.5vw, 22px);
+				font-size: clamp(17px, 1.305vw, 19.14px);
 				font-weight: 700;
 				line-height: 1.2;
 				color: var(--ink);
@@ -1127,7 +1188,7 @@ const socials = [
 
 			.pillar__text {
 				margin-top: 6px;
-				font-size: clamp(14px, 1.21vw, 17px);
+				font-size: clamp(14px, 1.053vw, 14.79px);
 				line-height: 1.45;
 				color: var(--ink-grey);
 			}
@@ -1138,7 +1199,7 @@ const socials = [
 			}
 
 			.services__head {
-				margin-bottom: clamp(28px, 2.08vw, 40px);
+				margin-bottom: clamp(28px, 1.81vw, 34.8px);
 				width: 100%;
 			}
 
@@ -1146,7 +1207,7 @@ const socials = [
 			.services__grid {
 				display: grid;
 				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: clamp(24px, 4.17vw, 60px);
+				gap: clamp(24px, 3.628vw, 52.2px);
 				width: 100%;
 			}
 
@@ -1155,14 +1216,14 @@ const socials = [
 				isolation: isolate;
 				container-type: inline-size;
 				background: var(--svc, linear-gradient(135deg, var(--blue-deep), var(--navy)));
-				border-radius: clamp(24px, 2.78vw, 40px);
-				padding: clamp(20px, 2.08vw, 30px) clamp(16px, 2.5vw, 36px) clamp(26px, 3.06vw, 44px)
-					clamp(20px, 2.5vw, 36px);
+				border-radius: clamp(24px, 2.419vw, 34.8px);
+				padding: clamp(20px, 1.81vw, 26.1px) clamp(16px, 2.175vw, 31.32px) clamp(26px, 2.662vw, 38.28px)
+					clamp(20px, 2.175vw, 31.32px);
 				display: flex;
 				flex-direction: column;
 				justify-content: space-between;
 				overflow: hidden;
-				min-height: clamp(254px, 19.64vw, 377px);
+				min-height: clamp(254px, 17.087vw, 327.99px);
 			}
 
 			/* two ellipses per card, copied from the frame */
@@ -1203,15 +1264,14 @@ const socials = [
 			}
 
 			.service__icon {
-				width: clamp(64px, 10vw, 82px);
+				width: clamp(64px, 8.7vw, 71.34px);
 				height: auto;
 				border-radius: 22%;
 			}
 
 			.service__num {
 				margin-top: 0;
-				/* 25% of the card content box, like the frame, so it stays in scale when cards shrink */
-				font-size: clamp(44px, 25cqw, 92px);
+				font-size: clamp(44px, 20cqw, 92px);
 				font-weight: 700;
 				line-height: 0.95;
 				color: #fff;
@@ -1227,7 +1287,7 @@ const socials = [
 			   size follows the card so the longest line ("Social Media Management") fits */
 			.service__title {
 				white-space: pre;
-				padding-top: clamp(16px, 2.36vw, 34px);
+				padding-top: clamp(16px, 2.053vw, 29.58px);
 				font-size: min(22px, calc(100cqw / 12.8));
 				font-weight: 700;
 				line-height: 1.25;
@@ -1238,25 +1298,19 @@ const socials = [
 			.service__text {
 				position: relative;
 				z-index: 1;
-				margin-top: clamp(8px, 1.04vw, 15px);
-				font-size: clamp(14px, 1.18vw, 17px);
+				margin-top: clamp(8px, 0.905vw, 13.05px);
+				font-size: clamp(14px, 1.027vw, 14.79px);
 				line-height: 1.4;
 				color: rgba(255, 255, 255, 0.9);
-				max-width: clamp(200px, 17.9vw, 258px);
+				max-width: clamp(200px, 15.573vw, 224.46px);
 			}
 
 			/* ---------- CTA: gradient white -> #FA8E17 ---------- */
 			.cta {
 				position: relative;
-				margin-top: clamp(24px, 1.3vw, 25px);
-				padding-top: clamp(60px, 5.2vw, 100px);
-				padding-bottom: clamp(100px, 9.4vw, 180px);
-				background: linear-gradient(
-					180deg,
-					rgba(254, 230, 203, 0) 45%,
-					rgba(254, 230, 203, 0.55) 78%,
-					#fee6cb 100%
-				);
+				margin-top: clamp(24px, 1.131vw, 21.75px);
+				padding-top: clamp(60px, 5vw, 100px);
+				padding-bottom: clamp(60px, 6vw, 100px);
 				overflow: hidden;
 			}
 
@@ -1264,7 +1318,7 @@ const socials = [
 				content: "";
 				position: absolute;
 				inset: 0;
-				background: url("/assets/bg1.png") center calc(50% - 1vw) / clamp(320px, 74vw, 1421px) auto no-repeat;
+				background: url("/assets/bg1.png") center / clamp(320px, 76.1vw, 1236px) auto no-repeat;
 				pointer-events: none;
 				z-index: 1;
 			}
@@ -1272,53 +1326,54 @@ const socials = [
 			.cta__inner {
 				position: relative;
 				z-index: 2;
-				width: min(1523px, 100% - var(--pad) * 2);
+				width: min(var(--container), 100% - var(--pad) * 2);
 				margin-inline: auto;
-				display: grid;
-				grid-template-columns: minmax(0, 463fr) minmax(0, 576fr);
+				display: flex;
 				align-items: center;
-				gap: clamp(24px, 2.9vw, 41px);
+				justify-content: center;
+				gap: clamp(24px, 2.523vw, 35.67px);
 			}
 
 			.cta__person {
 				display: flex;
-				justify-content: flex-start;
-				align-items: flex-end;
+				justify-content: center;
+				align-items: center;
+				flex: 0 1 auto;
 			}
 
 			.cta__person img {
 				width: 100%;
-				max-width: clamp(240px, 24.84vw, 477px);
+				max-width: clamp(240px, 24.4vw, 430px);
 				height: auto;
-				margin-left: clamp(0px, 7.29vw, 140px);
+				margin: 0;
 			}
 
 			.cta__copy {
 				max-width: 793px;
-				align-self: start;
-				margin-top: clamp(0px, 11.51vw, 221px);
+				flex: 0 1 auto;
+				margin-top: 60px;
 			}
 
 			.cta__title {
-				font-size: clamp(32px, 3.34vw, 64px);
+				font-size: clamp(32px, 4.17vw, 72px);
 				font-weight: 800;
-				line-height: 1.3;
+				line-height: 1;
 				color: #fff;
 			}
 
 			.cta__chip {
 				display: inline-block;
 				background: linear-gradient(90deg, var(--blue), var(--orange-2));
-				border: 1px solid #fff;
+				border: 2px solid #fff;
 				border-radius: 18px;
-				padding: 3px 18px 6px;
-				line-height: 1.25;
-				transform: rotate(-3deg);
+				padding: 2px 20px 4px;
+				line-height: 1;
+				transform: rotate(-4deg);
 			}
 
 			.cta__text {
-				margin-top: 10px;
-				max-width: 647px;
+				margin-top: 22px;
+				max-width: clamp(280px, 28.8vw, 460px);
 				font-size: clamp(16px, 1.25vw, 24px);
 				font-weight: 500;
 				line-height: 1.35;
@@ -1326,18 +1381,34 @@ const socials = [
 			}
 
 			.cta .btn--white {
-				margin-top: 35px;
+				margin-top: 30px;
 			}
 
 			/* ---------- footer ---------- */
 			.ftr {
-				margin-top: 0;
-				padding-block: clamp(48px, 3.65vw, 70px) clamp(32px, 2.5vw, 48px);
+				position: relative;
+				margin-top: clamp(100px, 3vw, 160px);
+				padding-block: clamp(48px, 3.175vw, 60.9px) clamp(32px, 2.175vw, 41.76px);
 				background: #fff;
 			}
 
+			/* orange gradient band above the footer */
+			.ftr::before {
+				content: "";
+				position: absolute;
+				inset: auto 0 100% 0;
+				height: clamp(100px, 11vw, 160px);
+				background: linear-gradient(
+					180deg,
+					rgba(254, 230, 203, 0) 0%,
+					rgba(254, 230, 203, 0.55) 50%,
+					#fee6cb 100%
+				);
+				pointer-events: none;
+			}
+
 			.ftr__cols {
-				width: min(1440px, 100% - var(--pad) * 2);
+				width: min(var(--container), 100% - var(--pad) * 2);
 				margin-inline: auto;
 				display: grid;
 				grid-template-columns: 47.7% 27.3% 1fr;
@@ -1349,14 +1420,14 @@ const socials = [
 			}
 
 			.ftr__logo {
-				width: clamp(180px, 10.42vw, 200px);
+				width: clamp(180px, 9.065vw, 174px);
 				height: auto;
 			}
 
 			.ftr__desc {
 				margin-top: 35px;
 				max-width: 407px;
-				font-size: clamp(15px, 1.042vw, 20px);
+				font-size: clamp(15px, 0.907vw, 17.4px);
 				line-height: 1.35;
 				color: var(--ink);
 			}
@@ -1364,13 +1435,13 @@ const socials = [
 			.ftr__social {
 				margin-top: 34px;
 				display: flex;
-				gap: clamp(10px, 1.042vw, 20px);
+				gap: clamp(10px, 0.907vw, 17.4px);
 			}
 
 			.ftr__social a {
 				display: block;
-				width: clamp(32px, 2.36vw, 45px);
-				height: clamp(32px, 2.36vw, 45px);
+				width: clamp(32px, 2.053vw, 39.15px);
+				height: clamp(32px, 2.053vw, 39.15px);
 				border-radius: 50%;
 				overflow: hidden;
 			}
@@ -1385,7 +1456,7 @@ const socials = [
 			}
 
 			.ftr__title {
-				font-size: clamp(18px, 1.25vw, 24px);
+				font-size: clamp(18px, 1.087vw, 20.88px);
 				font-weight: 700;
 				line-height: 1.25;
 				color: #102238;
@@ -1399,7 +1470,7 @@ const socials = [
 			}
 
 			.ftr__links a {
-				font-size: clamp(15px, 1.042vw, 20px);
+				font-size: clamp(15px, 0.907vw, 17.4px);
 				color: var(--ink);
 			}
 
@@ -1418,7 +1489,7 @@ const socials = [
 			.ftr__contact li {
 				display: flex;
 				gap: 16px;
-				font-size: clamp(15px, 1.042vw, 20px);
+				font-size: clamp(15px, 0.907vw, 17.4px);
 				line-height: 1.35;
 			}
 
@@ -1430,21 +1501,21 @@ const socials = [
 			}
 
 			.ftr__rule {
-				width: min(1840px, 100% - 80px);
-				margin: clamp(32px, 2.5vw, 48px) auto 0;
+				width: min(var(--container), 100% - var(--pad) * 2);
+				margin: clamp(32px, 2.175vw, 41.76px) auto 0;
 				border: 0;
 				height: 2px;
 				background: var(--blue-2);
 			}
 
 			.ftr__bottom {
-				width: min(1440px, 100% - var(--pad) * 2);
-				margin: clamp(28px, 2.5vw, 48px) auto 0;
+				width: min(var(--container), 100% - var(--pad) * 2);
+				margin: clamp(28px, 2.175vw, 41.76px) auto 0;
 				display: flex;
 				justify-content: space-between;
 				gap: 24px;
 				flex-wrap: wrap;
-				font-size: clamp(14px, 1.042vw, 20px);
+				font-size: clamp(14px, 0.907vw, 17.4px);
 				color: var(--ink);
 			}
 
@@ -1459,7 +1530,7 @@ const socials = [
 			/* ---------- responsive ---------- */
 			@media (max-width: 1200px) {
 				:root {
-					--pad: clamp(24px, 6vw, 80px);
+					--hero-pad: clamp(24px, 6vw, 80px);
 				}
 
 				.hero__inner {
@@ -1471,7 +1542,7 @@ const socials = [
 					gap: 32px;
 				}
 
-				.clients__grid {
+				.clients__marquee {
 					width: 100%;
 				}
 
@@ -1481,10 +1552,6 @@ const socials = [
 
 				.services__grid {
 					grid-template-columns: repeat(2, minmax(0, 1fr));
-				}
-
-				.cta__inner {
-					grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 				}
 
 				.ftr__cols {
@@ -1508,21 +1575,28 @@ const socials = [
 
 				.cta::before {
 					inset: 0 0 auto 0;
-					height: clamp(320px, 112vw, 520px);
+					height: clamp(320px, 97.44vw, 452.4px);
 					background: url("/assets/bg1.png") center / auto 100% no-repeat;
 					opacity: 1;
 				}
 
 				.cta__inner {
-					grid-template-columns: 1fr;
+					flex-direction: column;
 					gap: 24px;
-					justify-items: center;
+					align-items: center;
 				}
 
 				.cta__copy {
 					order: 2;
 					margin-top: 0;
 					text-align: center;
+				}
+
+				/* small tablet: keep the side-by-side layout, slightly pushed down */
+				@media (max-width: 991px) and (min-width: 768px) {
+					.cta__copy {
+						margin-top: 32px;
+					}
 				}
 
 				.cta__title {
@@ -1591,11 +1665,6 @@ const socials = [
 					display: flex;
 				}
 
-				.hdr.is-scrolled .hdr__nav {
-					transform: none;
-					padding-right: 0;
-				}
-
 				.hdr__nav {
 					position: absolute;
 					top: 84px;
@@ -1638,13 +1707,13 @@ const socials = [
 
 				.hero__title {
 					margin-top: 24px;
-					font-size: clamp(32px, 6.4vw, 54px);
+					font-size: clamp(32px, 7.5vw, 66px);
 				}
 
 				.hero__lead {
 					margin-top: 24px;
 					max-width: 100%;
-					font-size: clamp(16px, 2.2vw, 20px);
+					font-size: clamp(16px, 1.914vw, 17.4px);
 					line-height: 1.45;
 				}
 
@@ -1699,9 +1768,9 @@ const socials = [
 			@media (max-width: 720px) {
 				:root {
 					--pad: 16px;
+					--hero-pad: 16px;
 				}
 
-				.clients__grid,
 				.services__grid {
 					grid-template-columns: 1fr;
 				}
@@ -1743,7 +1812,7 @@ const socials = [
 				}
 
 				.flex__title {
-					font-size: clamp(21px, 6.8vw, 34px);
+					font-size: clamp(21px, 5.916vw, 29.58px);
 				}
 			}
 
@@ -1754,7 +1823,7 @@ const socials = [
 				}
 
 				.hero__title {
-					font-size: clamp(24px, 8.2vw, 40px);
+					font-size: clamp(24px, 8.72vw, 42px);
 				}
 
 				.hero__inner {
@@ -1766,15 +1835,12 @@ const socials = [
 				}
 
 				.cta__title {
-					font-size: clamp(28px, 8.6vw, 38px);
+					font-size: clamp(28px, 7.482vw, 33.06px);
 				}
 
-				.btn--hero {
-					width: 100%;
-					font-size: clamp(17px, 5.4vw, 22px);
-					padding: 18px 22px;
-				}
-
+				.flex .btn--orange,
+				.pf__more .btn,
+				.btn--hero,
 				.cta .btn--white {
 					width: 100%;
 				}
