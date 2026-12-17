@@ -907,6 +907,9 @@ const socials = [
 			.clients__marquee {
 				overflow: hidden;
 				width: min(966px, 67.08%);
+				/* room for the tile shadow: 18px offset + 40px blur below, 22px above */
+				padding-block: 30px 60px;
+				margin-block: -30px -60px;
 				-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
 				mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
 			}
@@ -1034,10 +1037,6 @@ const socials = [
 			/* ---------- portfolio styles live in PortfolioShowcase.astro ---------- */
 
 			/* ---------- flexible services ---------- */
-			.flex {
-				margin-top: clamp(36px, 2.175vw, 41.76px);
-			}
-
 			/* frame "Flexible Services Background" (3105:160): 1440 x 552, radius 40,
 			   padding 72, gradient #01337C -> #00205B, two #3373FF ellipses */
 			.flex__card {
@@ -1194,10 +1193,6 @@ const socials = [
 			}
 
 			/* ---------- our services: cards 439 x 389, gap 60 ---------- */
-			.services {
-				margin-top: var(--gap);
-			}
-
 			.services__head {
 				margin-bottom: clamp(28px, 1.81vw, 34.8px);
 				width: 100%;
@@ -1308,7 +1303,6 @@ const socials = [
 			/* ---------- CTA: gradient white -> #FA8E17 ---------- */
 			.cta {
 				position: relative;
-				margin-top: clamp(24px, 1.131vw, 21.75px);
 				padding-top: clamp(60px, 5vw, 100px);
 				padding-bottom: clamp(60px, 6vw, 100px);
 				overflow: hidden;
@@ -1538,12 +1532,17 @@ const socials = [
 				}
 
 				.clients__row {
-					flex-wrap: wrap;
 					gap: 32px;
 				}
 
+				.clients__head {
+					flex: 0 0 auto;
+				}
+
 				.clients__marquee {
-					width: 100%;
+					width: auto;
+					flex: 1 1 0;
+					min-width: 0;
 				}
 
 				.metrics {
@@ -1638,6 +1637,34 @@ const socials = [
 			.services {
 				padding-top: 60px;
 				padding-bottom: 60px;
+			}
+
+			@media (max-width: 991px) {
+				.clients__row {
+					flex-wrap: wrap;
+					gap: 32px;
+				}
+
+				.clients__marquee {
+					width: 100%;
+					flex: 0 0 auto;
+				}
+			}
+
+			@media (max-width: 767px) {
+				.clients__head,
+				.services__head {
+					width: fit-content;
+					max-width: 767px;
+					margin-inline: auto;
+					text-align: center;
+				}
+
+				/* underline follows the title width */
+				.clients__head .rule,
+				.services__head .rule {
+					width: 100%;
+				}
 			}
 
 			@media (max-width: 900px) {
@@ -1735,11 +1762,6 @@ const socials = [
 				.flex {
 					padding-top: 24px;
 					padding-bottom: 24px;
-					margin-top: 0;
-				}
-
-				.services {
-					margin-top: 0;
 				}
 
 				.clients {
