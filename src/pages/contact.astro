@@ -1,0 +1,98 @@
+---
+import Rev8 from "../layouts/Rev8.astro";
+---
+
+<Rev8
+	title="Contact — Fursa Media"
+	description="Talk to Fursa Media about your next campaign, partnership, or project."
+	active="contact"
+>
+	<section class="page">
+		<div class="row">
+			<div class="eyebrow">
+				<span class="eyebrow__rule"></span>
+				<span>CONTACT</span>
+			</div>
+			<h1 class="page__title">Let's discuss<br /><span>your campaign.</span></h1>
+			<p class="page__lead">
+				Tell us about your brand, your goal, and your timeline. We reply within one working day with
+				next steps and a short scope.
+			</p>
+
+			<div class="contact">
+				<div class="info">
+					<div class="info__item">
+						<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
+						<div>
+							<p class="info__label">Email</p>
+							<a class="info__value" href="mailto:partnership@fursamedia.id">
+								partnership@fursamedia.id
+							</a>
+						</div>
+					</div>
+					<div class="info__item">
+						<img src="/assets/Phone-icon.svg" alt="" width="24" height="24" />
+						<div>
+							<p class="info__label">Phone</p>
+							<a class="info__value" href="tel:+622112345678">+62 21 1234 5678</a>
+						</div>
+					</div>
+					<div class="info__item">
+						<img src="/assets/location-icon.svg" alt="" width="24" height="24" />
+						<div>
+							<p class="info__label">Studio</p>
+							<p class="info__value">
+								Citylofts Sudirman, 13, Unit 2120<br />Jl. K.H. Mas Mansyur No.121, Jakarta.
+							</p>
+						</div>
+					</div>
+					<div class="info__item">
+						<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
+						<div>
+							<p class="info__label">Office Hours</p>
+							<p class="info__value">Monday to Friday, 09.00 – 18.00 WIB</p>
+						</div>
+					</div>
+				</div>
+
+				<form class="form" action="mailto:partnership@fursamedia.id" method="post" enctype="text/plain">
+					<label class="field">
+						Full Name
+						<input type="text" name="name" placeholder="Your name" required />
+					</label>
+					<label class="field">
+						Email
+						<input type="email" name="email" placeholder="you@company.com" required />
+					</label>
+					<label class="field">
+						Company
+						<input type="text" name="company" placeholder="Company name" />
+					</label>
+					<label class="field">
+						Message
+						<textarea name="message" placeholder="Tell us about your project"></textarea>
+					</label>
+					<button class="btn btn--blue" type="submit">
+						Send Message
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+							<path d="M7 17 17 7M9 7h8v8"></path>
+						</svg>
+					</button>
+				</form>
+			</div>
+		</div>
+	</section>
+
+	<section class="page" style="padding-top: 0">
+		<div class="row">
+			<div class="panel">
+				<h2 class="page__title" style="font-size: clamp(22px, 1.9vw, 30px)">Prefer a quick call?</h2>
+				<p class="page__lead" style="margin-top: 14px">
+					Send a message to our WhatsApp line at
+					<a href="tel:+622112345678" style="color: var(--blue); font-weight: 700;"> +62 21 1234 5678 </a>
+					or email us. We will set up a 30 minute intro call to review your goal and budget.
+				</p>
+			</div>
+		</div>
+	</section>
+</Rev8>

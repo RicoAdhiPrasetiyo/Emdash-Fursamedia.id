@@ -1,71 +1,121 @@
 ---
-// Fursa Media — landing page
+// Fursa Media — Home page built from Figma frame "LP - Home-rev8" (3014:126)
+// Canvas 1920 wide, content column 1440 (240 side margins).
+import PortfolioShowcase from "../components/PortfolioShowcase.astro";
+const nav = [
+	{ label: "Home", href: "#top", active: true },
+	{ label: "About", href: "#top" },
+	{ label: "Services", href: "#services" },
+	{ label: "Our Work", href: "#work" },
+	{ label: "Career", href: "/career" },
+	{ label: "Contact", href: "/contact" },
+];
+
+const clients = [
+	{ name: "DF Luxe", logo: "clients-DF luxe-black.svg", w: "clamp(40px, 3.594vw, 69px)" },
+	{ name: "FxPro", logo: "clients-fxpro.png", w: "clamp(104px, 9.323vw, 179px)" },
+	{ name: "Markets4you", logo: "clients-markets4you.png", w: "clamp(132px, 11.823vw, 227px)" },
+];
+
+const metrics = [
+	{ value: "10+", lines: ["Brands & Partners", "Collaborated"], icon: "users", tone: "blue" },
+	{ value: "1,500+", lines: ["Creative Assets", "Produced"], icon: "file", tone: "orange" },
+	{ value: "250M+", lines: ["Total Campaign", "Views & Reach"], icon: "reach", tone: "cyan" },
+	{ value: "30%+", lines: ["Average Performance", "Improvement"], icon: "megaphone", tone: "violet" },
+];
+
+const pillars = [
+	{
+		tone: "blue",
+		icon: "layers",
+		title: "Built Around Your Needs",
+		text: "Pick only the services you need, from a single content project to a full-funnel marketing partnership.",
+	},
+	{
+		tone: "orange",
+		icon: "target",
+		title: "Aligned with Your Goals",
+		text: "Every strategy is mapped to your KPIs, whether it is awareness, engagement, leads, or sales.",
+	},
+	{
+		tone: "cyan",
+		icon: "chart",
+		title: "Scaled to Your Budget",
+		text: "Flexible packages for startups to enterprises, with transparent pricing and no compromise on quality.",
+	},
+];
+
 const services = [
 	{
 		n: "01",
-		card: "card1.svg",
-		icon: "ico5.png",
-		title: "Digital Marketing Strategy",
-		text: "Turn insights into a clear and measurable growth plan.",
+		icon: "ico7.png",
+		bg: "linear-gradient(180deg, #48d3ff, #00b3f5)",
+		deco: "linear-gradient(315deg, #1ec2f4 15%, #6bdbf2 95%)",
+		deco2: "linear-gradient(162deg, #6bdbf2 11%, #1ec2f4 41%)",
+		title: "Creative\nProduction",
+		text: "Create high-quality video, photo, and visual content that brings your brand to life.",
 	},
 	{
 		n: "02",
-		card: "card2.svg",
-		icon: "ico6.png",
-		title: "Social Media Management & KOL Collaboration",
-		text: "Grow brand awareness and engagement with the right voices.",
+		icon: "ico-eo.png",
+		bg: "linear-gradient(180deg, #01337c, #00205b)",
+		deco: "linear-gradient(315deg, #01215e 15%, #0345a1 95%)",
+		deco2: "linear-gradient(162deg, #0345a1 11%, #01215e 41%)",
+		title: "Event\nOrganizer",
+		text: "Plan and run events that connect your brand with the right audience.",
 	},
 	{
 		n: "03",
-		card: "card3.svg",
-		icon: "ico7.png",
-		title: "Creative Production",
-		text: "Turn insights into a clear and measurable growth plan.",
+		icon: "ico6.png",
+		bg: "linear-gradient(180deg, #ffbd43, #ff6200)",
+		deco: "linear-gradient(315deg, #fd8522 15%, #fda722 95%)",
+		deco2: "linear-gradient(162deg, #fda722 11%, #fd8522 41%)",
+		title: "Social Media Management\n& KOL Collaboration",
+		text: "Grow brand awareness and engagement with the right voices.",
 	},
 	{
 		n: "04",
-		card: "card4.svg",
-		icon: "ico8.png",
-		title: "Paid Media Management",
-		text: "Plan, run, and optimize performance across multiple digital channels.",
+		icon: "ico-campaign.png",
+		bg: "linear-gradient(180deg, #fdca22, #fda333)",
+		deco: "linear-gradient(315deg, #fd8522 15%, #fdd122 95%)",
+		deco2: "linear-gradient(162deg, #fdd122 11%, #fd8522 41%)",
+		title: "Campaign Consulting &\nBrand Solutions",
+		text: "From campaign ideation to execution, tailored to your business goals.",
 	},
 	{
 		n: "05",
-		card: "card5.svg",
-		icon: "ico9.png",
-		title: "Digital Ecosystem & Technology Development",
-		text: "Build scalable digital platforms that support your growth.",
+		icon: "ico-target.png",
+		bg: "linear-gradient(180deg, #9263ef, #582fd3)",
+		deco: "linear-gradient(315deg, #5930d3 15%, #9162ef 95%)",
+		deco2: "linear-gradient(162deg, #9162ef 11%, #5930d3 41%)",
+		title: "Paid Media\nManagement",
+		text: "Plan, run, and optimize performance across multiple digital channels.",
 	},
 	{
 		n: "06",
-		card: "card6.svg",
-		icon: "ico10.png",
-		title: "Campaign Consulting & Brand Solutions",
-		text: "From campaign ideation to execution, tailored for your business goals.",
+		icon: "ico9.png",
+		bg: "linear-gradient(180deg, #2ea9fb, #0c86d7)",
+		deco: "linear-gradient(315deg, #0c86d7 15%, #31c7fb 95%)",
+		deco2: "linear-gradient(162deg, #31c7fb 11%, #0c86d7 41%)",
+		title: "Digital Ecosystem &\nTechnology Development",
+		text: "Build scalable digital platforms that support your growth.",
 	},
 ];
 
-const stats = [
-	{ icon: "ico1.svg", value: "10+", label: "Brands & Partners\nCollaborated" },
-	{ icon: "ico2.svg", value: "1,500+", label: "Creative Assets\nProduced" },
-	{ icon: "ico3.svg", value: "250M+", label: "Total Campaign\nViews & Reach" },
-	{ icon: "ico4.svg", value: "30%+", label: "Average Performance\nImprovement" },
-];
-
-const videos = [
-	{ img: "thumbnail1.jpg", title: "Behind The Scenes", time: "05:10" },
-	{ img: "thumbnail2.jpg", title: "Viral TikTok & Reels Highlights", time: "01:10" },
-	{ img: "thumbnail3.jpg", title: "Product Launch Campaign", time: "01:10" },
-];
-
-const nav = [
-	{ label: "Home", href: "#top", active: true },
-	{ label: "About", href: "#", soon: true },
+const footerLinks = [
+	{ label: "About Us", href: "#top" },
 	{ label: "Services", href: "#services" },
 	{ label: "Our Work", href: "#work" },
-	{ label: "Insight", href: "#", soon: true },
-	{ label: "Career", href: "#", soon: true },
-	{ label: "Contact", href: "#contact" },
+	{ label: "Contact", href: "/contact" },
+];
+
+const socials = [
+	{ name: "LinkedIn", icon: "linkedin.svg", href: "#" },
+	{ name: "Instagram", icon: "instagram.svg", href: "#" },
+	{ name: "Facebook", icon: "facebook.png", href: "#" },
+	{ name: "TikTok", icon: "tiktok.svg", href: "#" },
+	{ name: "X", icon: "x.png", href: "#" },
+	{ name: "YouTube", icon: "youtube.svg", href: "#" },
 ];
 ---
 
@@ -74,13 +124,11 @@ const nav = [
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Fursa Media — Integrated Creative Marketing & Digital Growth Solutions</title>
+		<title>Fursa Media — Think Strategically. Create Differently.</title>
 		<meta
 			name="description"
 			content="Fursa Media is an integrated creative marketing agency that combines strategy, creativity, and digital execution to grow modern brands."
 		/>
-		<meta name="theme-color" content="#ffffff" />
-		<link rel="icon" href="/assets/logo-fursapedia.svg" type="image/svg+xml" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -88,286 +136,377 @@ const nav = [
 			rel="stylesheet"
 		/>
 	</head>
-	<body>
-		<a class="fm-skip" href="#main">Skip to content</a>
-
-		<header class="fm-header" id="top">
-			<div class="fm-container fm-header__inner">
-				<a class="fm-logo" href="#top" aria-label="Fursa Media home">
+	<body id="top">
+		<header class="hdr">
+			<div class="hdr__inner">
+				<a class="hdr__logo" href="#top" aria-label="Fursa Media">
 					<img src="/assets/logo-fursapedia.svg" width="225" height="40" alt="Fursa Media" />
 				</a>
-
-				<nav class="fm-nav" aria-label="Primary">
-					{nav.map((item) => (
-						<a
-							class:list={["fm-nav__link", { "is-active": item.active }]}
-							href={item.href}
-							data-soon={item.soon ? "true" : undefined}
-						>
-							{item.label}
-						</a>
-					))}
+				<nav class="hdr__nav" aria-label="Main">
+					{
+						nav.map((item) => (
+							<a class:list={["hdr__link", { "is-active": item.active }]} href={item.href}>
+								{item.label}
+							</a>
+						))
+					}
 				</nav>
-
-				<button class="fm-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+				<button class="hdr__burger" type="button" aria-label="Menu" aria-expanded="false">
 					<span></span><span></span><span></span>
 				</button>
 			</div>
-
-			<div class="fm-mobile" id="mobile-menu" hidden>
-				<nav class="fm-mobile__nav" aria-label="Mobile">
-					{nav.map((item) => (
-						<a
-							href={item.href}
-							data-soon={item.soon ? "true" : undefined}
-							class:list={{ "is-active": item.active }}
-						>
-							{item.label}
-						</a>
-					))}
-				</nav>
-			</div>
 		</header>
 
-		<main id="main">
-			<section class="fm-hero">
-				<div class="fm-hero__art" aria-hidden="true">
-					<img class="fm-hero__img" src="/assets/hero-art.webp" alt="" width="920" height="970" />
+		<main>
+			<!-- Hero: frame 1920 x 881, copy column 973 wide at x241 -->
+			<section class="hero">
+				<div class="hero__bg" aria-hidden="true">
+					<video
+						class="hero__video"
+						autoplay
+						muted
+						loop
+						playsinline
+						preload="metadata"
+						poster="/assets/hero-agency-poster.jpg"
+					>
+						<source src="/assets/hero-agency.mp4" type="video/mp4" />
+					</video>
+					<span class="hero__veil"></span>
 				</div>
-
-				<div class="fm-container fm-hero__inner">
-					<div class="fm-hero__copy">
-						<p class="fm-eyebrow">
-							<span class="fm-eyebrow__line" aria-hidden="true"></span>
-							Integrated Creative Marketing &amp; Digital Growth Solutions
-						</p>
-
-						<h1 class="fm-h1">
+				<div class="hero__inner">
+					<div class="hero__copy">
+						<div class="eyebrow">
+							<span class="eyebrow__rule"></span>
+							<span class="eyebrow__text"
+								>INTEGRATED CREATIVE MARKETING &amp; DIGITAL GROWTH SOLUTIONS</span
+							>
+						</div>
+						<h1 class="hero__title">
 							Think Strategically.<br />
-							<span class="fm-h1__grad">Create Differently.</span>
+							<span class="hero__title-accent">Create Differently.</span>
 						</h1>
-
-						<p class="fm-lead">
-							We help brands grow with data-driven strategy, impactful creativity, and multi-channel digital
-							execution — built for real business results.
+						<p class="hero__lead">
+							We help brands grow with data-driven strategy, impactful <br />
+							creativity, and multi-channel digital execution — built for <br />
+							real business results.
 						</p>
-
-						<a class="fm-btn fm-btn--primary" href="#contact">
+						<a class="btn btn--blue btn--hero" href="#contact">
 							Get in Touch
-							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-								<path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+							<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+								<path d="M7 17 17 7M9 7h8v8" />
 							</svg>
 						</a>
 					</div>
 				</div>
 			</section>
 
-			<section class="fm-clients">
-				<div class="fm-container">
-					<div class="fm-clients__row">
-						<h2 class="fm-h2 fm-h2--rule">Our Valued Clients</h2>
-						<span class="fm-clients__divider" aria-hidden="true"></span>
-						<ul class="fm-clients__logos" aria-label="Clients">
-							<li class="fm-client fm-client--pro">
-								<span class="fm-client__pro">Pro</span>
-								<span class="fm-client__pro-sub">Like a Pro</span>
-							</li>
-							<li class="fm-client"><img src="/assets/clients-markets4you-logo.svg" alt="markets4you" /></li>
-							<li class="fm-client"><img src="/assets/clients-DF luxe-black.svg" alt="DF Luxe" /></li>
-							<li class="fm-client"><img src="/assets/clients-FXPro-logo.svg" alt="FxPro" /></li>
-							<li class="fm-client fm-client--m" aria-hidden="true"><span>m</span></li>
-						</ul>
+			<!-- Clients: full bleed #F3F7FF, padding 96 / 240 -->
+			<section class="clients" id="clients">
+				<div class="row clients__row">
+					<div class="clients__head">
+						<h2 class="section-title">Our Valued Clients</h2>
+						<span class="rule rule--underline"></span>
 					</div>
-
-					<ul class="fm-stats">
-						{stats.map((s) => (
-							<li class="fm-stat">
-								<img class="fm-stat__icon" src={`/assets/${s.icon}`} alt="" width="56" height="56" loading="lazy" />
-								<div>
-									<strong class="fm-stat__value">{s.value}</strong>
-									<span class="fm-stat__label">{s.label}</span>
-								</div>
-							</li>
-						))}
+					<ul class="clients__grid">
+						{
+							clients.map((c) => (
+								<li class="clients__tile">
+									<img src={`/assets/${c.logo}`} alt={c.name} style={`width:${c.w}`} />
+								</li>
+							))
+						}
 					</ul>
 				</div>
-			</section>
 
-			<section class="fm-work" id="work">
-				<div class="fm-container">
-					<div class="fm-work__head">
-						<h2 class="fm-h2 fm-h2--rule">Viral Content Highlights</h2>
-						<div class="fm-work__meta">
-							<span>Real Projects. Real Impact.</span>
-							<div class="fm-arrows">
-								<button class="fm-arrow" type="button" data-carousel="prev" aria-label="Previous highlights">
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-										<path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-									</svg>
-								</button>
-								<button class="fm-arrow" type="button" data-carousel="next" aria-label="Next highlights">
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-										<path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-									</svg>
-								</button>
-							</div>
-						</div>
-					</div>
-
-					<div class="fm-work__track" data-track>
-						{videos.map((v, i) => (
-							<article class="fm-video">
-								<img class="fm-video__img" src={`/assets/${v.img}`} alt="" width="440" height="257" loading="lazy" />
-								<button class="fm-video__play" type="button" data-video={i} aria-label={`Play ${v.title}`}>
-									<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-										<path d="M8 5.5v13l11-6.5z"></path>
-									</svg>
-								</button>
-								<div class="fm-video__bar">
-									<span class="fm-video__title">{v.title}</span>
-									<span class="fm-video__time">{v.time}</span>
+				<!-- Metrics pill: 1441 x 160, radius 267 -->
+				<div class="metrics">
+				<div class="row">
+					<div class="metrics__pill">
+						{
+							metrics.map((m) => (
+								<div class="metric">
+									<span class={`metric__badge metric__badge--${m.tone}`}>
+										<svg viewBox="0 0 24 24" aria-hidden="true">
+											{m.icon === "users" && (
+												<path
+													fill="currentColor"
+													d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 4.5V20h14v-2.5C16 15 13 13 9 13Zm8-2a3.5 3.5 0 1 0 0-7v7Zm1 2c-.7 0-1.4.1-2 .2 1.9 1.1 3 2.7 3 4.8v2h5v-2c0-2.6-3-5-6-5Z"
+												/>
+											)}
+											{m.icon === "file" && (
+												<path
+													fill="currentColor"
+													d="M6 2h8l5 5v15H6V2Zm7 1.5V8h4.5L13 3.5ZM9 12h7v1.6H9V12Zm0 4h7v1.6H9V16Z"
+												/>
+											)}
+											{m.icon === "reach" && (
+												<path
+													fill="currentColor"
+													d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm6.9 8h-3.1a12.6 12.6 0 0 0-1.5-5.3A7.2 7.2 0 0 1 18.9 11ZM12 4.8c.9 1.2 1.6 3.3 1.8 6.2h-3.6c.2-2.9.9-5 1.8-6.2ZM7.7 5.7c.8 1.4 1.3 3.3 1.5 5.3H6.1a7.2 7.2 0 0 1 1.6-5.3ZM6.1 13h3.1c.2 2 .7 3.9 1.5 5.3A7.2 7.2 0 0 1 6.1 13Zm5.9 6.2c-.9-1.2-1.6-3.3-1.8-6.2h3.6c-.2 2.9-.9 5-1.8 6.2Zm3.2-1c.8-1.4 1.3-3.3 1.5-5.3h3.1a7.2 7.2 0 0 1-4.6 5.3Z"
+												/>
+											)}
+											{m.icon === "megaphone" && (
+												<path
+													fill="currentColor"
+													d="M3 10v4a1 1 0 0 0 1 1h2l3 4h2l-1.4-4H11l9 4V3L11 7H4a1 1 0 0 0-1 1v2Zm18-1.6V15a4 4 0 0 0 0-6.6Z"
+												/>
+											)}
+										</svg>
+									</span>
+									<div class="metric__body">
+										<p class="metric__value">{m.value}</p>
+										<p class="metric__label">{m.lines[0]}<br />{m.lines[1]}</p>
+									</div>
 								</div>
-							</article>
-						))}
+							))
+						}
 					</div>
 				</div>
+			</div>
 			</section>
 
-			<section class="fm-services" id="services">
-				<div class="fm-container">
-					<h2 class="fm-h2 fm-h2--rule">Our Services</h2>
+			<!-- Portfolio: horizontal scroller, pop-up details, /portfolio page -->
+			<PortfolioShowcase />
 
-					<div class="fm-services__grid">
-						{services.map((s) => (
-							<article class="fm-service" style={`--card:url('/assets/${s.card}')`}>
-								<span class="fm-service__num" aria-hidden="true">{s.n}</span>
-								<img class="fm-service__icon" src={`/assets/${s.icon}`} alt="" width="72" height="72" loading="lazy" />
-								<h3 class="fm-service__title">{s.title}</h3>
-								<p class="fm-service__text">{s.text}</p>
-							</article>
-						))}
-					</div>
-				</div>
-			</section>
-
-			<section class="fm-cta">
-				<div class="fm-container">
-					<div class="fm-cta__blob">
-						<img class="fm-cta__bg" src="/assets/bg1.png" alt="" width="1484" height="861" loading="lazy" />
-						<img class="fm-cta__person" src="/assets/img1.png" alt="" width="500" height="682" loading="lazy" />
-						<div class="fm-cta__copy">
-							<h2 class="fm-cta__title">
-								Campaigns<br />
-								Built to <span class="fm-perform">Perform.</span>
+			<!-- Flexible services: 1440 x 601, radius 40, gradient #01337C -> #00205B -->
+			<section class="flex" id="services">
+				<div class="row">
+					<div class="flex__card">
+						<div class="flex__intro">
+							<div class="eyebrow eyebrow--orange">
+								<span class="eyebrow__rule"></span>
+								<span class="eyebrow__text">FLEXIBLE SERVICES</span>
+							</div>
+							<h2 class="flex__title">
+								Flexible Solutions,<br /><span class="flex__accent">Tailored to Your Brand</span>
 							</h2>
-							<p class="fm-cta__text">
-								Bold creative direction meets measurable growth crafted to turn attention into real results.
+							<p class="flex__text">
+								Every brand is different. Fursa Media adapts its services, scope, and team to your needs,
+								goals, and budget, so every rupiah you invest goes into what truly moves your business
+								forward.
 							</p>
-							<a class="fm-btn fm-btn--light" href="#contact">
-								Get in Touch
-								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-									<path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-								</svg>
+							<ul class="flex__pills">
+								<li>Project-Based</li>
+								<li>Monthly Retainer</li>
+								<li>Custom Package</li>
+							</ul>
+							<a class="btn btn--orange" href="#contact">
+								Customize Your Package
+								<span class="btn__badge">
+									<svg viewBox="0 0 448 512" aria-hidden="true" fill="currentColor">
+										<path
+											d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-34.5-17-39.8-18.9-5.3-2-9.1-2.9-12.9 2.9-3.8 5.8-14.8 18.9-18.1 22.7-3.3 3.8-6.6 4.3-12.1 1.5-5.5-2.8-23.2-8.5-44.2-27.3-16.4-14.6-27.4-32.6-30.7-38.4-3.3-5.8-.4-8.9 2.4-11.7 2.5-2.5 5.5-6.6 8.3-9.9 2.8-3.3 3.8-5.7 5.7-9.5 1.9-3.8.9-7.1-.5-9.9-1.4-2.8-12.9-31.1-17.7-42.6-4.7-11.2-9.4-9.7-12.9-9.9-3.3-.2-7.1-.2-10.9-.2-3.8 0-9.9 1.4-15.1 7.1-5.2 5.8-19.8 19.4-19.8 47.2s20.3 54.7 23.1 58.5c2.8 3.8 39.9 61.1 96.7 85.6 13.5 5.8 24.1 9.3 32.3 11.9 13.6 4.3 26 3.7 35.8 2.2 10.9-1.6 33.6-13.7 38.3-27 4.7-13.3 4.7-24.7 3.3-27-.9-1.6-3.3-2.6-6.8-4.4z"
+										/>
+									</svg>
+								</span>
 							</a>
 						</div>
+						<ul class="flex__pillars">
+							{
+								pillars.map((p) => (
+									<li class="pillar">
+										<span class={`pillar__icon pillar__icon--${p.tone}`}>
+											<svg viewBox="0 0 24 24" aria-hidden="true">
+												{p.icon === "layers" && (
+													<g fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+														<path d="M12 2.4 2.6 7.4 12 12.4l9.4-5L12 2.4Z" />
+														<path d="M4.3 11.1 2.6 12l9.4 5 9.4-5-1.7-.9L12 15.2l-7.7-4.1Z" />
+														<path d="M4.3 16.1 2.6 17l9.4 5 9.4-5-1.7-.9L12 20.2l-7.7-4.1Z" />
+													</g>
+												)}
+												{p.icon === "target" && (
+													<g>
+														<circle cx="10.8" cy="13.2" r="7" fill="none" stroke="currentColor" stroke-width="2.2" />
+														<circle cx="10.8" cy="13.2" r="2.2" fill="currentColor" />
+														<path d="M10.8 13.2 17.6 6.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+														<path d="M13.8 3.6h6.6v6.6L13.8 3.6Z" fill="currentColor" />
+													</g>
+												)}
+												{p.icon === "chart" && (
+													<g fill="currentColor">
+														<rect x="2.8" y="13" width="4.9" height="7.6" rx="1.9" />
+														<rect x="9.6" y="9.2" width="4.9" height="11.4" rx="1.9" />
+														<rect x="16.4" y="3.6" width="4.9" height="17" rx="1.9" />
+													</g>
+												)}
+											</svg>
+										</span>
+										<div>
+											<h3 class="pillar__title">{p.title}</h3>
+											<p class="pillar__text">{p.text}</p>
+										</div>
+									</li>
+								))
+							}
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<!-- Our services: 3 x 439 cards, gap 60 -->
+			<section class="services">
+				<div class="row">
+					<header class="services__head">
+						<h2 class="section-title">Our Services</h2>
+						<span class="rule rule--small"></span>
+					</header>
+					<div class="services__grid">
+						{
+							services.map((s) => (
+								<article class="service" style={`--svc: ${s.bg}; --deco: ${s.deco}; --deco2: ${s.deco2}`}>
+									<div class="service__top">
+										<img class="service__icon" src={`/assets/${s.icon}`} alt="" width="100" height="100" loading="lazy" />
+										<span class="service__num">{s.n}</span>
+									</div>
+									<div class="service__body">
+										<h3 class="service__title">{s.title}</h3>
+										<p class="service__text">{s.text}</p>
+									</div>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</section>
+
+			<!-- CTA: white -> #FA8E17 band, person left, copy at x912 -->
+			<section class="cta" id="contact">
+				<div class="cta__inner">
+					<div class="cta__person" aria-hidden="true">
+						<img src="/assets/img1.png" alt="" width="500" height="682" loading="lazy" />
+					</div>
+					<div class="cta__copy">
+						<h2 class="cta__title">
+							Let's discuss<br />your <span class="cta__chip">Project.</span>
+						</h2>
+						<p class="cta__text">
+							Bold creative direction meets measurable growth crafted to turn attention into real results.
+						</p>
+						<a class="btn btn--white" href="mailto:partnership@fursamedia.id">
+							Get in Touch
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+								<path d="M7 17 17 7M9 7h8v8" />
+							</svg>
+						</a>
 					</div>
 				</div>
 			</section>
 		</main>
 
-		<footer class="fm-footer" id="contact">
-			<div class="fm-container">
-				<div class="fm-footer__grid">
-					<div class="fm-footer__brand">
-						<img class="fm-footer__logo" src="/assets/logo-fursapedia.svg" width="225" height="40" alt="Fursa Media" />
-						<p>
-							An integrated creative marketing agency that combines strategy, creativity, and digital execution to
-							grow modern brands.
-						</p>
-						<ul class="fm-socials">
-							<li><a href="#" data-soon="true" aria-label="LinkedIn"><img src="/assets/linkedin.svg" alt="" width="24" height="24" /></a></li>
-							<li><a href="#" data-soon="true" aria-label="Instagram"><img src="/assets/instagram.svg" alt="" width="24" height="24" /></a></li>
-							<li><a href="#" data-soon="true" aria-label="TikTok"><img src="/assets/tiktok.svg" alt="" width="24" height="24" /></a></li>
-							<li><a href="#" data-soon="true" aria-label="YouTube"><img src="/assets/youtube.svg" alt="" width="24" height="24" /></a></li>
-						</ul>
-					</div>
-
-					<div class="fm-footer__col">
-						<h3>Quick Links</h3>
-						<ul>
-							<li><a href="#" data-soon="true">About Us</a></li>
-							<li><a href="#services">Services</a></li>
-							<li><a href="#work">Our Work</a></li>
-							<li><a href="#" data-soon="true">Insights</a></li>
-							<li><a href="#contact">Contact</a></li>
-						</ul>
-					</div>
-
-					<div class="fm-footer__col">
-						<h3>Contact Us</h3>
-						<ul class="fm-contact">
-							<li>
-								<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
-								<a href="mailto:cs@fursamedia.id">cs@fursamedia.id</a>
-							</li>
-							<li>
-								<img src="/assets/Phone-icon.svg" alt="" width="24" height="24" />
-								<a href="tel:+62212345678">+62 21 234 5678</a>
-							</li>
-							<li>
-								<img src="/assets/location-icon.svg" alt="" width="24" height="24" />
-								<span>Jakarta, Indonesia</span>
-							</li>
-						</ul>
-					</div>
-
-					<div class="fm-footer__map">
-						<img src="/assets/map-jakarta.png" width="384" height="194" alt="Fursa Media Creative Agency location map in Jakarta" loading="lazy" />
-					</div>
+		<!-- Footer: 1840 inner, columns at 0 / 687 / 1081 of 1440 -->
+		<footer class="ftr">
+			<div class="ftr__cols">
+				<div class="ftr__brand">
+					<img class="ftr__logo" src="/assets/logo-fursapedia.svg" width="225" height="40" alt="Fursa Media" />
+					<p class="ftr__desc">
+						An integrated creative marketing agency that combines strategy, creativity, and digital
+						execution to grow modern brands.
+					</p>
+					<ul class="ftr__social">
+						{
+							socials.map((s) => (
+								<li>
+									<a href={s.href} aria-label={s.name}>
+										<img src={`/assets/${s.icon}`} alt="" width="48" height="48" />
+									</a>
+								</li>
+							))
+						}
+					</ul>
 				</div>
 
-				<div class="fm-footer__bottom">
-					<p>© 2026 Fursa Media. All Rights Reserved.</p>
-					<ul>
-						<li><a href="#" data-soon="true">Privacy Policy</a></li>
-						<li><a href="#" data-soon="true">Terms of Service</a></li>
-						<li><a href="#" data-soon="true">Sitemap</a></li>
+				<div class="ftr__col">
+					<h3 class="ftr__title">Quick Links</h3>
+					<ul class="ftr__links">
+						{
+							footerLinks.map((l) => (
+								<li>
+									<a href={l.href}>{l.label}</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<div class="ftr__col">
+					<h3 class="ftr__title">Contact Us</h3>
+					<ul class="ftr__contact">
+						<li>
+							<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
+							<a href="mailto:partnership@fursamedia.id">partnership@fursamedia.id</a>
+						</li>
+						<li>
+							<img src="/assets/Phone-icon.svg" alt="" width="24" height="24" />
+							<a href="tel:+622112345678">+62 21 1234 5678</a>
+						</li>
+						<li>
+							<img src="/assets/location-icon.svg" alt="" width="24" height="24" />
+							<span>Citylofts Sudirman, 13, Unit 2120 Jl. K.H. Mas Mansyur No.121, Jakarta.</span>
+						</li>
 					</ul>
 				</div>
 			</div>
+
+			<hr class="ftr__rule" />
+
+			<div class="ftr__bottom">
+				<p>© 2026 Fursa Media. All Rights Reserved.</p>
+				<p><a href="/privacy-policy">Privacy Policy</a> <span class="ftr__sep">|</span> <a href="/terms-of-service">Terms of Service</a></p>
+			</div>
 		</footer>
 
-		<div class="fm-toast" id="toast" role="status" aria-live="polite"></div>
+		<script>
+			const burger = document.querySelector(".hdr__burger");
+			burger?.addEventListener("click", () => {
+				const open = document.body.classList.toggle("nav-open");
+				burger.setAttribute("aria-expanded", String(open));
+			});
 
-		<div class="fm-modal" id="video-modal" hidden>
-			<div class="fm-modal__backdrop" data-close="true"></div>
-			<div class="fm-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
-				<button class="fm-modal__close" type="button" data-close="true" aria-label="Close">
-					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-						<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-					</svg>
-				</button>
-				<img class="fm-modal__poster" id="video-modal-poster" src="/assets/thumbnail1.jpg" alt="" />
-				<div class="fm-modal__body">
-					<h3 id="video-modal-title">Behind The Scenes</h3>
-					<p>Full video available on request. Get in touch and we will walk you through this case study.</p>
-					<a class="fm-btn fm-btn--primary fm-btn--sm" href="#contact" data-close="true">Get in Touch</a>
-				</div>
-			</div>
-		</div>
+			/* header-scroll frame: white bar once the page moves, nav glides to the
+			   right edge of the column. Measure the distance so the move stays smooth
+			   and the end position matches the frame at every width. */
+			const hdr = document.querySelector<HTMLElement>(".hdr");
+			const nav = document.querySelector<HTMLElement>(".hdr__nav");
+			const hdrInner = document.querySelector<HTMLElement>(".hdr__inner");
+			const setHdr = () => hdr?.classList.toggle("is-scrolled", window.scrollY > 8);
+			const placeNav = () => {
+				if (!hdr || !nav || !hdrInner) return;
+				hdr.classList.remove("is-scrolled");
+				const padRight = Math.min(60, window.innerWidth * 0.03125);
+				const shift = hdrInner.getBoundingClientRect().right - nav.getBoundingClientRect().right - padRight;
+				hdr.style.setProperty("--nav-shift", `${Math.max(0, shift)}px`);
+				setHdr();
+			};
+			placeNav();
+			window.addEventListener("load", placeNav);
+			document.fonts?.ready.then(placeNav);
+			window.addEventListener("resize", placeNav);
+			window.addEventListener("scroll", setHdr, { passive: true });
+		</script>
 
 		<style is:global>
 			:root {
-				--fm-ink: #082068;
-				--fm-body: #16181d;
-				--fm-muted: #4b5563;
-				--fm-blue: #0848ff;
-				--fm-blue-deep: #0050f0;
-				--fm-orange: #f58220;
-				--fm-yellow: #f9c21c;
-				--fm-line: #e6eaf3;
-				--fm-container: 1440px;
-				--fm-radius: 24px;
+				/* colours from the frame */
+				--blue: #0046ff;
+				--blue-2: #0648ff;
+				--blue-deep: #01337c;
+				--navy: #00205b;
+				--title-navy: #082265;
+				--orange: #ff9000;
+				--orange-2: #ff9013;
+				--ink: #000615;
+				--ink-soft: #47566e;
+				--ink-grey: #434343;
+				--line: #dde6f5;
+				--clients-bg: #f3f7ff;
+				--clients-line: #e2eaf8;
+				--canvas: #f6fcff;
+
+				/* layout: 240 px side margin and 1440 px column at 1920 wide */
+				--pad: clamp(24px, 12.5vw, 240px);
+				--gap: clamp(40px, 3.13vw, 60px);
+				--client-pad: clamp(16px, 1.04vw, 20px);
 			}
 
 			*,
@@ -378,22 +517,27 @@ const nav = [
 
 			html {
 				scroll-behavior: smooth;
-				overflow-x: hidden;
 			}
 
+			/* page glows measured from the frame: peach top-left, cyan left, peach right, blue right */
 			body {
 				margin: 0;
+				background-color: var(--canvas);
+				background-image:
+					radial-gradient(26vw 36vw at 0% 0%, rgba(250, 197, 135, 1) 0%, rgba(250, 197, 135, 0.45) 45%, rgba(250, 197, 135, 0) 74%),
+					radial-gradient(31vw 37vw at 0% 80.7vw, rgba(146, 206, 252, 0.95) 0%, rgba(146, 206, 252, 0.35) 50%, rgba(146, 206, 252, 0) 80%),
+					radial-gradient(24vw 26vw at 100% 93.8vw, rgba(248, 217, 180, 0.95) 0%, rgba(248, 217, 180, 0.35) 50%, rgba(248, 217, 180, 0) 80%),
+					radial-gradient(30vw 33vw at 100% 213.5vw, rgba(136, 171, 255, 0.9) 0%, rgba(136, 171, 255, 0.3) 50%, rgba(136, 171, 255, 0) 80%);
+				background-repeat: no-repeat;
+				color: var(--ink);
 				font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-				color: var(--fm-body);
-				background: #fff;
 				-webkit-font-smoothing: antialiased;
-				text-rendering: optimizeLegibility;
 				overflow-x: hidden;
 			}
 
 			img {
 				max-width: 100%;
-				height: auto;
+				display: block;
 			}
 
 			a {
@@ -401,1320 +545,1241 @@ const nav = [
 				text-decoration: none;
 			}
 
-			button {
-				font: inherit;
-				color: inherit;
+			h1,
+			h2,
+			h3,
+			p,
+			ul {
+				margin: 0;
 			}
 
-			:where(a, button):focus-visible {
-				outline: 3px solid #f58220;
-				outline-offset: 3px;
-				border-radius: 6px;
+			ul {
+				list-style: none;
+				padding: 0;
 			}
 
-			.fm-container {
-				width: min(var(--fm-container), calc(100% - 48px));
+			/* the 1440 column at 1920, 240 side margins */
+			.row {
+				width: min(1440px, 100% - var(--pad) * 2);
 				margin-inline: auto;
 			}
 
-			.fm-skip {
-				position: absolute;
-				left: -9999px;
-				top: 0;
-				z-index: 100;
-				background: #fff;
-				color: var(--fm-ink);
-				padding: 12px 18px;
-				border-radius: 0 0 10px 0;
+			.section-title {
+				font-size: clamp(26px, 2.19vw, 42px);
 				font-weight: 700;
-			}
-
-			.fm-skip:focus {
-				left: 0;
-			}
-
-			/* ---------------- Header ---------------- */
-			.fm-header {
-				position: absolute;
-				inset: 0 0 auto;
-				z-index: 40;
-				padding-top: clamp(24px, 2.1vw, 40px);
-			}
-
-			.fm-header__inner {
-				display: flex;
-				align-items: center;
-			}
-
-			.fm-logo {
-				display: inline-flex;
-				flex: none;
-			}
-
-			.fm-logo img {
-				width: clamp(168px, 11.72vw, 225px);
-				height: auto;
-			}
-
-			.fm-nav {
-				display: flex;
-				align-items: center;
-				gap: clamp(18px, 1.9vw, 36px);
-				margin-left: clamp(28px, 7.1vw, 136px);
-			}
-
-			.fm-nav__link {
-				position: relative;
-				font-size: clamp(14px, 0.94vw, 18px);
-				font-weight: 500;
+				line-height: 1.15;
 				letter-spacing: -0.01em;
-				padding: 6px 0;
-				transition: color 0.18s ease;
 			}
 
-			.fm-nav__link::after {
-				content: "";
-				position: absolute;
-				left: 0;
-				right: 0;
-				bottom: -4px;
-				height: 3px;
-				border-radius: 2px;
-				background: var(--fm-orange);
-				transform: scaleX(0);
-				transform-origin: left center;
-				transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-			}
-
-			.fm-nav__link:hover {
-				color: var(--fm-orange);
-			}
-
-			.fm-nav__link:hover::after {
-				transform: scaleX(1);
-			}
-
-			.fm-nav__link.is-active {
-				color: var(--fm-orange);
-				font-weight: 600;
-			}
-
-			.fm-nav__link.is-active::after {
-				transform: scaleX(1);
-			}
-
-			.fm-burger {
-				display: none;
-				margin-left: auto;
-				width: 46px;
-				height: 46px;
-				border: 0;
-				border-radius: 12px;
-				background: #fff;
-				box-shadow: 0 8px 24px rgba(14, 24, 64, 0.12);
-				cursor: pointer;
-				align-items: center;
-				justify-content: center;
-				flex-direction: column;
-				gap: 4px;
-			}
-
-			.fm-burger span {
+			.rule {
 				display: block;
-				width: 20px;
-				height: 2px;
-				border-radius: 2px;
-				background: var(--fm-ink);
-				transition: transform 0.2s ease, opacity 0.2s ease;
+				background: var(--orange-2);
 			}
 
-			.fm-burger[aria-expanded="true"] span:nth-child(1) {
-				transform: translateY(6px) rotate(45deg);
-			}
-			.fm-burger[aria-expanded="true"] span:nth-child(2) {
-				opacity: 0;
-			}
-			.fm-burger[aria-expanded="true"] span:nth-child(3) {
-				transform: translateY(-6px) rotate(-45deg);
+			.rule--underline {
+				width: clamp(48px, 3.75vw, 72px);
+				height: 6px;
+				margin-top: 14px;
 			}
 
-			.fm-mobile {
-				margin: 12px 24px 0;
-				background: #fff;
-				border-radius: 18px;
-				box-shadow: 0 24px 60px rgba(14, 24, 64, 0.16);
-				padding: 10px 22px;
+			.rule--small {
+				width: clamp(52px, 3.54vw, 68px);
+				height: clamp(5px, 0.365vw, 7px);
+				border-radius: 3px;
+				margin-top: 6px;
 			}
 
-			.fm-mobile__nav {
-				display: flex;
-				flex-direction: column;
-			}
-
-			.fm-mobile__nav a {
-				padding: 14px 0;
-				font-weight: 600;
-				border-bottom: 1px solid var(--fm-line);
-			}
-
-			.fm-mobile__nav a:last-child {
-				border-bottom: 0;
-			}
-
-			.fm-mobile__nav a.is-active {
-				color: var(--fm-orange);
-			}
-
-			/* ---------------- Hero ---------------- */
-			.fm-hero {
-				position: relative;
-				overflow: hidden;
-				min-height: 50.5vw;
-				padding: clamp(150px, 14.6vw, 280px) 0 clamp(64px, 9.5vw, 183px);
-				background: radial-gradient(900px 620px at 3% -8%, #fff1e3 0%, rgba(255, 255, 255, 0) 62%);
-			}
-
-			.fm-hero__inner {
-				position: relative;
-				z-index: 3;
-			}
-
-			.fm-hero__copy {
-				max-width: 860px;
-			}
-
-			.fm-eyebrow {
+			.eyebrow {
 				display: flex;
 				align-items: center;
 				gap: 16px;
-				margin: 0;
-				font-size: clamp(12px, 0.94vw, 18px);
-				font-weight: 600;
-				letter-spacing: 0.04em;
-				text-transform: uppercase;
-				color: #10182b;
+				font-size: clamp(13px, 1.146vw, 22px);
+				font-weight: 500;
+				line-height: 1.3;
+				color: var(--ink);
 			}
 
-			.fm-eyebrow__line {
+			.eyebrow__rule {
+				display: block;
+				width: clamp(48px, 3.65vw, 70px);
+				height: 7px;
+				background: var(--orange);
 				flex: none;
-				width: clamp(42px, 4.2vw, 80px);
-				height: 4px;
+			}
+
+			.eyebrow--orange {
+				color: var(--orange);
+				gap: clamp(12px, 1.25vw, 18px);
+				font-size: clamp(13px, 1.15vw, 17px);
+				font-weight: 700;
+				letter-spacing: 0.01em;
+			}
+
+			.eyebrow--orange .eyebrow__rule {
+				width: clamp(40px, 3.4vw, 49px);
+				height: 6px;
 				border-radius: 3px;
-				background: var(--fm-orange);
 			}
 
-			.fm-h1 {
-				margin: clamp(16px, 2vw, 38px) 0 0;
-				font-size: clamp(42px, 4.74vw, 91px);
-				line-height: 1.06;
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 14px;
+				border-radius: 999px;
+				font-weight: 700;
+				font-size: clamp(15px, 1.04vw, 20px);
+				padding: 16px 28px;
+				transition: transform 0.18s ease, background 0.18s ease;
+			}
+
+			.btn svg {
+				width: 1.2em;
+				height: 1.2em;
+				flex: none;
+			}
+
+			.btn:hover {
+				transform: translateY(-2px);
+			}
+
+			.btn--blue {
+				background: var(--blue);
+				color: #fff;
+			}
+
+			.btn--blue:hover {
+				background: #0039d1;
+			}
+
+			.btn--hero {
+				margin-top: 70px;
+				font-size: clamp(20px, 1.82vw, 35px);
+				padding: 24px 32px 24px 40px;
+				border-radius: 43px;
+				background: var(--blue-2);
+			}
+
+			.btn--orange {
+				background: linear-gradient(90deg, #ffa41b, #f98107);
+				color: #fff;
+				font-size: clamp(15px, 1.146vw, 22px);
+				padding: 16px 30px 16px 36px;
+				gap: 18px;
+			}
+
+			.btn__badge {
+				display: grid;
+				place-items: center;
+				width: 1.75em;
+				height: 1.75em;
+									border: none;
+				border-radius: 50%;
+				flex: none;
+			}
+
+			.btn__badge svg {
+				width: 100%;
+				height: 100%;
+			}
+
+			.btn--white {
+				background: #fff;
+				color: var(--blue-2);
+				font-size: clamp(17px, 1.34vw, 26px);
+				padding: 19px 28px 19px 37px;
+			}
+
+			/* ---------- header: 100 tall, logo at 244, nav from 600 ---------- */
+			.hdr {
+				position: fixed;
+				inset: 0 0 auto 0;
+				z-index: 50;
+				height: clamp(76px, 5.21vw, 100px);
+				background: transparent;
+				transition:
+					background-color 0.25s ease,
+					box-shadow 0.25s ease;
+			}
+
+			.hdr.is-scrolled {
+				background: #fff;
+			}
+
+			/* scrolled frame spreads the nav to the right edge of the column */
+			.hdr.is-scrolled .hdr__nav {
+									transform: translateX(var(--nav-shift, 0px));
+				padding-right: clamp(0px, 3.125vw, 60px);
+			}
+
+			.hdr__inner {
+				width: min(1920px, 100% - var(--pad) * 2);
+				margin-inline: auto;
+				height: 100%;
+				display: flex;
+				align-items: center;
+			}
+
+			.hdr__logo img {
+				width: clamp(170px, 11.72vw, 225px);
+				height: auto;
+			}
+
+			.hdr__nav {
+				display: flex;
+				align-items: center;
+				gap: clamp(18px, 2.24vw, 43px);
+				margin-left: clamp(24px, 10.05vw, 193px);
+				transition:
+					transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+					padding-right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+				will-change: transform;
+			}
+
+			.hdr__link {
+				font-size: clamp(14px, 0.94vw, 18px);
+				font-weight: 700;
+				color: var(--ink);
+				padding-block: 4px;
+				border-bottom: 3px solid transparent;
+			}
+
+			.hdr__link:hover,
+			.hdr__link.is-active {
+				border-bottom-color: var(--orange);
+				color: var(--orange);
+			}
+
+			.hdr__burger {
+				display: none;
+				margin-left: auto;
+				width: 44px;
+				height: 44px;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: #fff;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 5px;
+				cursor: pointer;
+			}
+
+			.hdr__burger span {
+				width: 20px;
+				height: 2px;
+				background: var(--ink);
+			}
+
+			/* ---------- hero: 881 tall, art bleeds to the right edge ---------- */
+			.hero {
+				position: relative;
+				padding-top: clamp(76px, 5.21vw, 100px);
+				padding-bottom: clamp(24px, 3.75vw, 72px);
+				overflow: hidden;
+				background: transparent;
+			}
+
+			/* dummy video backdrop: gradient clip behind the hero copy */
+			.hero__bg {
+				position: absolute;
+				inset: 0;
+				z-index: 0;
+				overflow: hidden;
+				/* the clip melts into the page background, so the hero has no bottom edge */
+				-webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+				mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+			}
+
+			.hero__video {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			.hero__veil {
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					90deg,
+					rgba(246, 252, 255, 0.92) 0%,
+					rgba(246, 252, 255, 0.8) 42%,
+					rgba(246, 252, 255, 0.35) 72%,
+					rgba(246, 252, 255, 0.12) 100%
+				);
+			}
+
+			.hero__inner {
+				position: static;
+				width: min(1920px, 100% - var(--pad) * 2);
+				margin-inline: auto;
+				padding-top: clamp(32px, 1.82vw, 35px);
+				display: grid;
+				grid-template-columns: minmax(0, 50.7vw) minmax(0, 1fr);
+				align-items: center;
+			}
+
+			.hero__copy {
+				position: relative;
+				z-index: 2;
+				max-width: min(973px, 50.7vw);
+				padding-top: clamp(24px, 5.4vw, 104px);
+			}
+
+			.hero__title {
+				margin-top: 40px;
+				font-size: clamp(36px, 4.434vw, 85px);
 				font-weight: 800;
-				letter-spacing: -0.035em;
-				color: var(--fm-ink);
+				line-height: 1.045;
+				letter-spacing: -0.015em;
+				color: var(--title-navy);
 			}
 
-			.fm-h1__grad {
-				background: linear-gradient(92deg, #f9c21c 0%, #f7941d 55%, #f58220 100%);
+			.hero__title-accent {
+				background: linear-gradient(90deg, #fbc22a, #f78826);
 				-webkit-background-clip: text;
 				background-clip: text;
 				color: transparent;
 			}
 
-			.fm-lead {
-				margin: clamp(16px, 1.3vw, 25px) 0 0;
-				max-width: 770px;
-				font-size: clamp(17px, 1.46vw, 28px);
-				line-height: 1.34;
-				color: #1c1f27;
+			.hero__lead {
+				margin-top: 40px;
+				max-width: min(832px, 43.3vw);
+				font-size: clamp(16px, 1.302vw, 25px);
+				line-height: 1.28;
+				color: var(--ink);
 			}
 
-			.fm-btn {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				gap: 10px;
-				border: 0;
-				border-radius: 999px;
-				font-weight: 700;
-				letter-spacing: -0.01em;
-				cursor: pointer;
-				transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-				white-space: nowrap;
+			/* ---------- clients: 192 tall band ---------- */
+			.clients {
+				background: transparent;
+				padding-block: var(--client-pad);
 			}
 
-			.fm-btn svg {
-				transition: transform 0.16s ease;
-			}
-
-			.fm-btn:hover svg {
-				transform: translate(2px, -2px);
-			}
-
-			.fm-btn:active {
-				transform: translateY(1px) scale(0.99);
-			}
-
-			.fm-hero .fm-btn {
-				margin-top: clamp(28px, 2.5vw, 48px);
-			}
-
-			.fm-btn--primary {
-				background: var(--fm-blue);
-				color: #fff;
-				font-size: clamp(17px, 1.4vw, 27px);
-				padding: clamp(16px, 1.35vw, 26px) clamp(28px, 2.4vw, 46px);
-				box-shadow: 0 18px 40px rgba(8, 72, 255, 0.24);
-			}
-
-			.fm-btn--primary:hover {
-				background: #003de0;
-				box-shadow: 0 22px 48px rgba(8, 72, 255, 0.3);
-			}
-
-			.fm-btn--light {
-				background: #fff;
-				color: var(--fm-blue);
-				font-size: clamp(17px, 1.25vw, 24px);
-				padding: clamp(13px, 1.05vw, 20px) clamp(24px, 1.9vw, 36px);
-				box-shadow: 0 16px 34px rgba(1, 20, 70, 0.2);
-			}
-
-			.fm-btn--light:hover {
-				background: #f3f7ff;
-			}
-
-			.fm-btn--sm {
-				font-size: 16px;
-				padding: 12px 24px;
-				box-shadow: none;
-			}
-
-			.fm-hero__art {
-				position: absolute;
-				z-index: 1;
-				top: 0;
-				right: 0;
-				width: 47.9vw;
-				pointer-events: none;
-			}
-
-			.fm-hero__img {
-				display: block;
-				width: 100%;
-				height: auto;
-				mix-blend-mode: multiply;
-			}
-
-			/* ---------------- Clients + stats ---------------- */
-			.fm-clients {
-				position: relative;
-				padding: clamp(10px, 1.2vw, 24px) 0 clamp(24px, 2.6vw, 50px);
-				background:
-					radial-gradient(760px 520px at -6% 55%, #e8efff 0%, rgba(255, 255, 255, 0) 62%),
-					radial-gradient(760px 520px at 106% 40%, #fff1e2 0%, rgba(255, 255, 255, 0) 62%);
-			}
-
-			.fm-clients__row {
-				display: flex;
-				align-items: center;
-				gap: clamp(18px, 2vw, 38px);
-			}
-
-			.fm-h2 {
-				margin: 0;
-				font-size: clamp(26px, 1.98vw, 38px);
-				line-height: 1.12;
-				font-weight: 800;
-				letter-spacing: -0.03em;
-				color: #0b0e16;
-				white-space: nowrap;
-			}
-
-			.fm-h2--rule {
-				position: relative;
-				padding-bottom: clamp(10px, 0.9vw, 17px);
-			}
-
-			.fm-h2--rule::after {
-				content: "";
-				position: absolute;
-				left: 0;
-				bottom: 0;
-				width: clamp(32px, 2.9vw, 56px);
-				height: 4px;
-				border-radius: 3px;
-				background: var(--fm-orange);
-			}
-
-			.fm-clients__divider {
-				width: 1px;
-				height: clamp(40px, 3.4vw, 64px);
-				background: #dfe4ef;
-			}
-
-			.fm-clients__logos {
-				display: flex;
-				align-items: center;
-				gap: clamp(24px, 4vw, 76px);
-				margin: 0 0 0 clamp(6px, 1vw, 20px);
-				padding: 0;
-				list-style: none;
-				min-width: 0;
-			}
-
-			.fm-client {
-				display: flex;
-				align-items: center;
-				opacity: 0.5;
-				filter: grayscale(1);
-				flex: none;
-			}
-
-			.fm-client img {
-				height: clamp(28px, 2.5vw, 48px);
-				width: auto;
-			}
-
-			.fm-client--pro {
-				flex-direction: column;
-				line-height: 1;
-				color: #6f7686;
-			}
-
-			.fm-client__pro {
-				font-size: clamp(24px, 2.2vw, 42px);
-				font-weight: 700;
-				letter-spacing: -0.02em;
-			}
-
-			.fm-client__pro-sub {
-				font-size: clamp(8px, 0.62vw, 12px);
-				letter-spacing: 0.18em;
-				text-transform: uppercase;
-				margin-top: 4px;
-			}
-
-			.fm-client--m span {
-				font-size: clamp(30px, 2.7vw, 52px);
-				font-weight: 700;
-				color: #9aa1ae;
-			}
-
-			.fm-stats {
-				display: grid;
-				grid-template-columns: repeat(4, 1fr);
-				margin: clamp(22px, 3.3vw, 64px) 0 0;
-				padding: clamp(18px, 1.6vw, 30px) clamp(20px, 2.2vw, 42px);
-				list-style: none;
-				background: #fff;
-				border-radius: clamp(24px, 2.1vw, 40px);
-				box-shadow: 0 26px 70px rgba(15, 28, 70, 0.1);
-			}
-
-			.fm-stat {
-				display: flex;
-				align-items: center;
-				gap: clamp(10px, 1vw, 20px);
-				padding: 0 clamp(10px, 1.4vw, 28px);
-				border-left: 1px solid #e9edf5;
-			}
-
-			.fm-stat:first-child {
-				border-left: 0;
-				padding-left: 0;
-			}
-
-			.fm-stat__icon {
-				flex: none;
-				width: clamp(40px, 2.95vw, 56px);
-				height: auto;
-			}
-
-			.fm-stat__value {
-				display: block;
-				font-size: clamp(26px, 2.3vw, 44px);
-				font-weight: 800;
-				letter-spacing: -0.03em;
-				line-height: 1.05;
-				color: #0b0e16;
-			}
-
-			.fm-stat__label {
-				display: block;
-				margin-top: 4px;
-				font-size: clamp(13px, 0.99vw, 19px);
-				line-height: 1.25;
-				color: #3f4756;
-				white-space: pre-line;
-			}
-
-			/* ---------------- Work ---------------- */
-			.fm-work {
-				padding: clamp(30px, 3vw, 57px) 0 clamp(22px, 2.1vw, 40px);
-				background:
-					radial-gradient(760px 620px at -8% 40%, #e6eeff 0%, rgba(255, 255, 255, 0) 60%),
-					radial-gradient(760px 620px at 108% 60%, #fff0e0 0%, rgba(255, 255, 255, 0) 60%);
-			}
-
-			.fm-work__head {
-				display: flex;
-				align-items: flex-end;
-				justify-content: space-between;
-				gap: 24px;
-				margin-bottom: clamp(30px, 3.5vw, 68px);
-			}
-
-			.fm-work__meta {
-				display: flex;
-				align-items: center;
-				gap: clamp(16px, 1.6vw, 30px);
-				font-size: clamp(15px, 1.25vw, 24px);
-				font-weight: 600;
-				color: #12151c;
-			}
-
-			.fm-arrows {
-				display: flex;
-				gap: 12px;
-			}
-
-			.fm-arrow {
-				width: clamp(38px, 2.8vw, 54px);
-				height: clamp(38px, 2.8vw, 54px);
-				border-radius: 50%;
-				border: 1px solid #cfd6e4;
-				background: #fff;
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				cursor: pointer;
-				transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
-			}
-
-			.fm-arrow:hover:not(:disabled) {
-				background: #f2f6ff;
-				border-color: #a9b7d6;
-			}
-
-			.fm-arrow:disabled {
-				opacity: 0.35;
-				cursor: default;
-			}
-
-			.fm-work__track {
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
-				gap: clamp(18px, 2vw, 38px);
-				scroll-snap-type: x mandatory;
-			}
-
-			.fm-video {
-				position: relative;
-				aspect-ratio: 440 / 257;
-				border-radius: clamp(10px, 0.9vw, 18px);
-				overflow: hidden;
-				background: #0b0f18;
-				scroll-snap-align: start;
-			}
-
-			.fm-video__img {
-				position: absolute;
-				inset: 0;
-				width: 100%;
-				height: 100%;
-				object-fit: cover;
-				transition: transform 0.5s ease;
-			}
-
-			.fm-video:hover .fm-video__img {
-				transform: scale(1.04);
-			}
-
-			.fm-video::after {
-				content: "";
-				position: absolute;
-				inset: 55% 0 0;
-				background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 100%);
-				pointer-events: none;
-			}
-
-			.fm-video__play {
-				position: absolute;
-				left: 50%;
-				top: 50%;
-				transform: translate(-50%, -50%);
-				z-index: 2;
-				width: clamp(42px, 3vw, 58px);
-				height: clamp(42px, 3vw, 58px);
-				border-radius: 50%;
-				border: 0;
-				background: #fff;
-				color: #0b0f18;
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				cursor: pointer;
-				box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-				transition: transform 0.16s ease, background 0.16s ease;
-			}
-
-			.fm-video__play svg {
-				margin-left: 3px;
-			}
-
-			.fm-video__play:hover {
-				transform: translate(-50%, -50%) scale(1.08);
-				background: #f3f7ff;
-			}
-
-			.fm-video__bar {
-				position: absolute;
-				left: clamp(14px, 1.1vw, 21px);
-				right: clamp(14px, 1.1vw, 21px);
-				bottom: clamp(12px, 0.95vw, 18px);
-				z-index: 2;
+			.clients__row {
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				gap: 12px;
-				color: #fff;
+				gap: clamp(14px, 1.1vw, 22px);
 			}
 
-			.fm-video__title {
-				font-size: clamp(15px, 1.15vw, 22px);
-				font-weight: 700;
-				overflow: hidden;
-				text-overflow: ellipsis;
-				white-space: nowrap;
-			}
-
-			.fm-video__time {
-				font-size: clamp(12px, 0.84vw, 16px);
-				opacity: 0.9;
-				flex: none;
-			}
-
-			/* ---------------- Services ---------------- */
-			.fm-services {
-				padding: clamp(34px, 2.9vw, 56px) 0 clamp(60px, 5.6vw, 108px);
-				background:
-					radial-gradient(820px 700px at -6% 8%, #e7efff 0%, rgba(255, 255, 255, 0) 58%),
-					radial-gradient(820px 700px at 108% 12%, #fff1e2 0%, rgba(255, 255, 255, 0) 58%);
-			}
-
-			.fm-services .fm-h2 {
-				margin-bottom: clamp(18px, 1.5vw, 28px);
-			}
-
-			.fm-services__grid {
+			/* grid 966 wide at x714 of the 1920 frame: 3 tiles 309 x 152, gap 20 */
+			.clients__grid {
 				display: grid;
-				grid-template-columns: repeat(3, 1fr);
-				gap: clamp(24px, 3.5vw, 67px);
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: clamp(10px, 1.042vw, 20px);
+				width: min(966px, 67.08%);
 			}
 
-			.fm-service {
-				position: relative;
+			.clients__tile {
 				display: flex;
-				flex-direction: column;
-				aspect-ratio: 439 / 377;
-				border-radius: clamp(24px, 2.1vw, 40px);
-				padding: clamp(24px, 2.3vw, 44px);
-				background-image: var(--card);
-				background-size: cover;
-				background-position: center;
-				color: #fff;
-				overflow: hidden;
-				isolation: isolate;
-			}
-
-			.fm-service__num {
-				position: absolute;
-				top: clamp(14px, 1.4vw, 26px);
-				right: clamp(20px, 2vw, 38px);
-				font-size: clamp(52px, 4.3vw, 82px);
-				font-weight: 800;
-				line-height: 1;
-				letter-spacing: -0.04em;
-				color: rgba(255, 255, 255, 0.17);
-			}
-
-			.fm-service__icon {
-				width: clamp(52px, 3.75vw, 72px);
-				height: auto;
-			}
-
-			.fm-service__title {
-				margin: auto 0 0;
-				padding-top: clamp(18px, 1.7vw, 32px);
-				font-size: clamp(18px, 1.25vw, 24px);
-				line-height: 1.24;
-				font-weight: 700;
-				letter-spacing: -0.01em;
-				max-width: 300px;
-			}
-
-			.fm-service__text {
-				margin: clamp(8px, 0.7vw, 14px) 0 0;
-				font-size: clamp(14px, 0.99vw, 19px);
-				line-height: 1.36;
-				font-weight: 400;
-				color: rgba(255, 255, 255, 0.95);
-				max-width: 300px;
-			}
-
-			/* ---------------- CTA ---------------- */
-			.fm-cta {
-				padding: clamp(40px, 4vw, 76px) 0 clamp(70px, 7.1vw, 136px);
-				background: linear-gradient(180deg, #fff 0%, #fff4e8 70%, #fff6ed 100%);
-			}
-
-			.fm-cta__blob {
-				position: relative;
-				width: min(1520px, 100%);
-				margin: 0 auto;
-				aspect-ratio: 1520 / 680;
-			}
-
-			.fm-cta__bg {
-				position: absolute;
-				inset: 0;
-				width: 100%;
-				height: 100%;
-				object-fit: fill;
-			}
-
-			.fm-cta__person {
-				position: absolute;
-				left: 12%;
-				bottom: 0;
-				width: 30%;
-				height: auto;
-				filter: drop-shadow(0 30px 40px rgba(2, 20, 70, 0.18));
-			}
-
-			.fm-cta__copy {
-				position: absolute;
-				left: 48%;
-				top: 50%;
-				transform: translateY(-50%);
-				width: 50%;
-				max-width: 720px;
-				color: #fff;
-			}
-
-			.fm-cta__title {
-				margin: 0;
-				font-size: clamp(34px, 3.4vw, 65px);
-				line-height: 1.08;
-				font-weight: 800;
-				letter-spacing: -0.03em;
-			}
-
-			.fm-perform {
-				position: relative;
-				display: inline-block;
-				margin-left: 0.08em;
-				padding: 0.02em 0.28em 0.06em;
-				border-radius: 0.28em;
-			}
-
-			.fm-perform::before {
-				content: "";
-				position: absolute;
-				inset: 0;
-				border-radius: inherit;
-				padding: 3px;
-				background: linear-gradient(90deg, #ffffff 0%, #ffd08a 35%, #f58220 62%, #ffffff 100%);
-				-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-				-webkit-mask-composite: xor;
-				mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-				mask-composite: exclude;
-				pointer-events: none;
-			}
-
-			.fm-cta__text {
-				margin: clamp(14px, 1.2vw, 24px) 0 0;
-				max-width: 560px;
-				font-size: clamp(16px, 1.25vw, 24px);
-				line-height: 1.42;
-				color: rgba(255, 255, 255, 0.96);
-			}
-
-			.fm-cta .fm-btn {
-				margin-top: clamp(20px, 1.8vw, 34px);
-			}
-
-			/* ---------------- Footer ---------------- */
-			.fm-footer {
-				background: #fff;
-				padding-top: clamp(40px, 4vw, 76px);
-			}
-
-			.fm-footer__grid {
-				display: grid;
-				grid-template-columns: 1.5fr 0.72fr 1fr 1.3fr;
-				gap: clamp(24px, 3vw, 56px);
-			}
-
-			.fm-footer__brand p {
-				margin: 14px 0 0;
-				max-width: 380px;
-				font-size: clamp(16px, 1.04vw, 20px);
-				line-height: 1.42;
-				color: #2a2f3a;
-			}
-
-			.fm-footer__logo {
-				width: clamp(210px, 14.2vw, 272px);
-				height: auto;
-			}
-
-			.fm-socials {
-				display: flex;
-				gap: clamp(10px, 0.8vw, 15px);
-				margin: clamp(18px, 1.6vw, 30px) 0 0;
-				padding: 0;
-				list-style: none;
-			}
-
-			.fm-socials a {
-				display: inline-flex;
 				align-items: center;
 				justify-content: center;
-				width: clamp(40px, 2.6vw, 50px);
-				height: clamp(40px, 2.6vw, 50px);
+				background: #fff;
+				border-radius: clamp(18px, 1.46vw, 28px);
+				height: clamp(92px, 7.92vw, 152px);
+				padding: 20px;
+				box-shadow: 0 18px 40px rgba(1, 51, 124, 0.07);
+			}
+
+			.clients__tile img {
+				max-width: 86%;
+				max-height: 80px;
+				height: auto;
+				object-fit: contain;
+			}
+
+			/* ---------- metrics: white pill, 267 radius ---------- */
+			.metrics {
+				margin-top: var(--gap);
+				display: flex;
+				justify-content: center;
+			}
+
+			.metrics > .row {
+				width: min(1440px, 100% - var(--pad) * 2);
+				margin-inline: auto;
+			}
+
+			.metrics__pill {
+				background: #fff;
+				border-radius: clamp(28px, 13.9vw, 267px);
+				padding: clamp(14px, 1.35vw, 26px) clamp(16px, 2.08vw, 40px);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				min-height: clamp(120px, 8.33vw, 160px);
+			}
+
+			.metric {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: clamp(10px, 0.73vw, 14px);
+				padding-inline: clamp(10px, 1.04vw, 20px);
+				flex: 1 1 0;
+			}
+
+			.metric + .metric {
+				border-left: 1px solid #d0d5ff;
+			}
+
+			.metric__badge {
+				width: clamp(52px, 4.17vw, 80px);
+				aspect-ratio: 1;
 				border-radius: 50%;
-				background: #eef1f8;
-				transition: background 0.16s ease, transform 0.16s ease;
-			}
-
-			.fm-socials a:hover {
-				background: #e2e8f7;
-				transform: translateY(-2px);
-			}
-
-			.fm-socials img {
-				width: clamp(20px, 1.35vw, 26px);
-				height: auto;
-			}
-
-			.fm-footer__col h3 {
-				margin: 0 0 clamp(12px, 1vw, 20px);
-				font-size: clamp(18px, 1.25vw, 24px);
-				font-weight: 700;
-				color: #10131a;
-			}
-
-			.fm-footer__col ul {
-				margin: 0;
-				padding: 0;
-				list-style: none;
-				display: grid;
-				gap: clamp(10px, 0.85vw, 16px);
-				font-size: clamp(15px, 1.04vw, 20px);
-				color: #23262e;
-			}
-
-			.fm-footer__col a:hover {
-				color: var(--fm-blue);
-			}
-
-			.fm-contact li {
-				display: flex;
-				align-items: center;
-				gap: 14px;
-			}
-
-			.fm-contact img {
-				width: clamp(20px, 1.3vw, 25px);
-				height: auto;
-			}
-
-			.fm-footer__map img {
-				display: block;
-				width: 100%;
-				max-width: 384px;
-				height: auto;
-				border-radius: 10px;
-			}
-
-			.fm-footer__bottom {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				gap: 20px;
-				margin-top: clamp(40px, 4vw, 76px);
-				padding: clamp(18px, 1.6vw, 30px) 0 clamp(14px, 1.2vw, 22px);
-				border-top: 1px solid #c7d2fe;
-				font-size: clamp(14px, 0.99vw, 19px);
-				color: #1d2027;
-			}
-
-			.fm-footer__bottom p {
-				margin: 0;
-			}
-
-			.fm-footer__bottom ul {
-				display: flex;
-				align-items: center;
-				gap: clamp(14px, 1.6vw, 30px);
-				margin: 0;
-				padding: 0;
-				list-style: none;
-			}
-
-			.fm-footer__bottom li + li {
-				position: relative;
-				padding-left: clamp(14px, 1.6vw, 30px);
-			}
-
-			.fm-footer__bottom li + li::before {
-				content: "";
-				position: absolute;
-				left: 0;
-				top: 50%;
-				transform: translateY(-50%);
-				width: 1px;
-				height: 18px;
-				background: #9aa6c4;
-			}
-
-			/* ---------------- Toast + modal ---------------- */
-			.fm-toast {
-				position: fixed;
-				left: 50%;
-				bottom: 28px;
-				transform: translate(-50%, 20px);
-				z-index: 90;
-				background: #0d1730;
-				color: #fff;
-				font-size: 15px;
-				font-weight: 500;
-				padding: 13px 22px;
-				border-radius: 999px;
-				box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
-				opacity: 0;
-				pointer-events: none;
-				transition: opacity 0.2s ease, transform 0.2s ease;
-			}
-
-			.fm-toast.is-visible {
-				opacity: 1;
-				transform: translate(-50%, 0);
-			}
-
-			.fm-modal[hidden] {
-				display: none;
-			}
-
-			.fm-modal {
-				position: fixed;
-				inset: 0;
-				z-index: 95;
 				display: grid;
 				place-items: center;
-				padding: 24px;
+				color: #fff;
+				flex: none;
 			}
 
-			.fm-modal__backdrop {
+			.metric__badge svg {
+				width: 56%;
+				height: 56%;
+			}
+
+			.metric__badge--blue {
+				background: linear-gradient(135deg, #105fcd, #003ca1);
+			}
+
+			.metric__badge--orange {
+				background: linear-gradient(135deg, #ff9013, #fa6019);
+			}
+
+			.metric__badge--cyan {
+				background: linear-gradient(135deg, #00c7f2, #0697e9);
+			}
+
+			.metric__badge--violet {
+				background: linear-gradient(135deg, #6430ef, #5225ee);
+			}
+
+			.metric__value {
+				font-size: clamp(26px, 2.204vw, 42.32px);
+				font-weight: 700;
+				line-height: 1.12;
+				color: var(--ink);
+			}
+
+			.metric__label {
+				margin-top: 2px;
+				font-size: clamp(12px, 12px, 20px);
+				line-height: 1.25;
+				color: var(--ink);
+			}
+
+			/* ---------- portfolio styles live in PortfolioShowcase.astro ---------- */
+
+			/* ---------- flexible services ---------- */
+			.flex {
+				margin-top: clamp(36px, 2.5vw, 48px);
+			}
+
+			/* frame "Flexible Services Background" (3105:160): 1440 x 552, radius 40,
+			   padding 72, gradient #01337C -> #00205B, two #3373FF ellipses */
+			.flex__card {
+				position: relative;
+				isolation: isolate;
+				width: 100%;
+				padding: clamp(24px, 5vw, 72px);
+				background: linear-gradient(90deg, #01337c 0%, #00205b 100%);
+				border-radius: clamp(22px, 2.78vw, 40px);
+				display: grid;
+				grid-template-columns: minmax(0, 560fr) minmax(0, 566fr);
+				gap: clamp(28px, 4.44vw, 64px);
+				overflow: hidden;
+			}
+
+			.flex__card::before,
+			.flex__card::after {
+				content: "";
+				position: absolute;
+				aspect-ratio: 1;
+				border-radius: 50%;
+				background: #3373ff;
+				opacity: 0.18;
+				z-index: -1;
+				pointer-events: none;
+			}
+
+			/* ellipse at x-160 y380, 420 wide in the frame */
+			.flex__card::before {
+				left: -11.1%;
+				top: 68.8%;
+				width: 29.2%;
+			}
+
+			/* ellipse at x1180 y-180, 360 wide in the frame */
+			.flex__card::after {
+				left: 81.9%;
+				top: -32.6%;
+				width: 25%;
+			}
+
+			.flex__intro {
+				position: relative;
+				z-index: 1;
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+			}
+
+			.flex__title {
+				margin-top: clamp(16px, 2.2vw, 32px);
+				font-size: clamp(26px, 2.5vw, 48px);
+				font-weight: 800;
+				line-height: 1.05;
+				color: #fff;
+			}
+
+			.flex__accent {
+				background: linear-gradient(90deg, #ffab1f, #f47b0c);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			.flex__text {
+				margin-top: clamp(20px, 2.43vw, 35px);
+				max-width: 600px;
+				font-size: clamp(15px, 1.25vw, 18px);
+				line-height: 1.42;
+				color: rgba(255, 255, 255, 0.85);
+			}
+
+			.flex__pills {
+				margin-top: clamp(18px, 1.8vw, 26px);
+				display: flex;
+				flex-wrap: wrap;
+				gap: clamp(8px, 1.11vw, 16px);
+			}
+
+			.flex__pills + .btn {
+				margin-top: clamp(18px, 1.88vw, 27px);
+			}
+
+			.flex__pills li {
+				border: 1px solid rgba(255, 255, 255, 0.42);
+				background: rgba(255, 255, 255, 0.04);
+				border-radius: 999px;
+				padding: clamp(7px, 0.76vw, 11px) clamp(14px, 1.6vw, 23px);
+				font-size: clamp(12px, 0.885vw, 17px);
+				font-weight: 500;
+				white-space: nowrap;
+				color: #fff;
+			}
+
+			.flex__pillars {
+				position: relative;
+				z-index: 1;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: clamp(18px, 2.43vw, 35px);
+			}
+
+			.pillar {
+				display: flex;
+				align-items: center;
+				gap: clamp(16px, 1.67vw, 24px);
+				background: #fff;
+				border-radius: clamp(14px, 1.25vw, 18px);
+				padding: clamp(12px, 1.11vw, 16px) clamp(20px, 2.08vw, 30px) clamp(12px, 1.11vw, 16px)
+					clamp(18px, 1.8vw, 26px);
+				min-height: clamp(96px, 8.06vw, 116px);
+			}
+
+			.pillar__icon {
+				width: clamp(44px, 4.75vw, 68px);
+				aspect-ratio: 1;
+				border-radius: 50%;
+				display: grid;
+				place-items: center;
+				color: #fff;
+				flex: none;
+			}
+
+			.pillar__icon svg {
+				width: 50%;
+				height: 50%;
+			}
+
+			.pillar__icon--blue {
+				background: #0048f8;
+			}
+
+			.pillar__icon--orange {
+				background: #f89000;
+			}
+
+			.pillar__icon--cyan {
+				background: #00b0e0;
+			}
+
+			.pillar__title {
+				font-size: clamp(17px, 1.5vw, 22px);
+				font-weight: 700;
+				line-height: 1.2;
+				color: var(--ink);
+			}
+
+			.pillar__text {
+				margin-top: 6px;
+				font-size: clamp(14px, 1.21vw, 17px);
+				line-height: 1.45;
+				color: var(--ink-grey);
+			}
+
+			/* ---------- our services: cards 439 x 389, gap 60 ---------- */
+			.services {
+				margin-top: var(--gap);
+			}
+
+			.services__head {
+				margin-bottom: clamp(28px, 2.08vw, 40px);
+				width: 100%;
+			}
+
+			/* frame "Our Services Card" (3105:203): cards 439 x 377, radius 40, gap 60 */
+			.services__grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: clamp(24px, 4.17vw, 60px);
+				width: 100%;
+			}
+
+			.service {
+				position: relative;
+				isolation: isolate;
+				container-type: inline-size;
+				background: var(--svc, linear-gradient(135deg, var(--blue-deep), var(--navy)));
+				border-radius: clamp(24px, 2.78vw, 40px);
+				padding: clamp(20px, 2.08vw, 30px) clamp(16px, 2.5vw, 36px) clamp(26px, 3.06vw, 44px)
+					clamp(20px, 2.5vw, 36px);
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				overflow: hidden;
+				min-height: clamp(254px, 19.64vw, 377px);
+			}
+
+			/* two ellipses per card, copied from the frame */
+			.service::before,
+			.service::after {
+				content: "";
+				position: absolute;
+				aspect-ratio: 1;
+				border-radius: 50%;
+				background: var(--deco, linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1)));
+				pointer-events: none;
+				z-index: -1;
+			}
+
+			/* Ellipse 50: x302 y187, 337 wide */
+			.service::before {
+				left: 68.8%;
+				top: 49.6%;
+				width: 76.8%;
+				background: var(--deco, linear-gradient(315deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1)));
+			}
+
+			/* Ellipse 51: x188 y287, 421 wide */
+			.service::after {
+				left: 42.8%;
+				top: 76.1%;
+				width: 95.9%;
+				background: var(--deco2, var(--deco, linear-gradient(315deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1))));
+			}
+
+			.service__top {
+				position: relative;
+				z-index: 1;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+			}
+
+			.service__icon {
+				width: clamp(64px, 10vw, 82px);
+				height: auto;
+				border-radius: 22%;
+			}
+
+			.service__num {
+				margin-top: 0;
+				/* 25% of the card content box, like the frame, so it stays in scale when cards shrink */
+				font-size: clamp(44px, 25cqw, 92px);
+				font-weight: 700;
+				line-height: 0.95;
+				color: #fff;
+				opacity: 0.35;
+			}
+
+			.service__body {
+				position: relative;
+				z-index: 1;
+			}
+
+			/* two lines at every width: explicit line breaks never re-wrap, and the
+			   size follows the card so the longest line ("Social Media Management") fits */
+			.service__title {
+				white-space: pre;
+				padding-top: clamp(16px, 2.36vw, 34px);
+				font-size: min(22px, calc(100cqw / 12.8));
+				font-weight: 700;
+				line-height: 1.25;
+				color: #fff;
+				max-width: 387px;
+			}
+
+			.service__text {
+				position: relative;
+				z-index: 1;
+				margin-top: clamp(8px, 1.04vw, 15px);
+				font-size: clamp(14px, 1.18vw, 17px);
+				line-height: 1.4;
+				color: rgba(255, 255, 255, 0.9);
+				max-width: clamp(200px, 17.9vw, 258px);
+			}
+
+			/* ---------- CTA: gradient white -> #FA8E17 ---------- */
+			.cta {
+				position: relative;
+				margin-top: clamp(24px, 1.3vw, 25px);
+				padding-top: clamp(60px, 5.2vw, 100px);
+				padding-bottom: clamp(100px, 9.4vw, 180px);
+				background: linear-gradient(
+					180deg,
+					rgba(254, 230, 203, 0) 45%,
+					rgba(254, 230, 203, 0.55) 78%,
+					#fee6cb 100%
+				);
+				overflow: hidden;
+			}
+
+			.cta::before {
+				content: "";
 				position: absolute;
 				inset: 0;
-				background: rgba(4, 10, 26, 0.62);
-				backdrop-filter: blur(4px);
+				background: url("/assets/bg1.png") center calc(50% - 1vw) / clamp(320px, 74vw, 1421px) auto no-repeat;
+				pointer-events: none;
+				z-index: 1;
 			}
 
-			.fm-modal__dialog {
+			.cta__inner {
 				position: relative;
-				width: min(720px, 100%);
-				background: #fff;
-				border-radius: 22px;
-				overflow: hidden;
-				box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
-			}
-
-			.fm-modal__poster {
-				display: block;
-				width: 100%;
-				aspect-ratio: 440 / 257;
-				object-fit: cover;
-			}
-
-			.fm-modal__body {
-				padding: 22px 26px 26px;
-			}
-
-			.fm-modal__body h3 {
-				margin: 0;
-				font-size: 24px;
-				color: var(--fm-ink);
-			}
-
-			.fm-modal__body p {
-				margin: 10px 0 18px;
-				color: #4b5563;
-				line-height: 1.5;
-			}
-
-			.fm-modal__close {
-				position: absolute;
-				top: 14px;
-				right: 14px;
-				width: 40px;
-				height: 40px;
-				border-radius: 50%;
-				border: 0;
-				background: rgba(0, 0, 0, 0.55);
-				color: #fff;
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				cursor: pointer;
 				z-index: 2;
+				width: min(1523px, 100% - var(--pad) * 2);
+				margin-inline: auto;
+				display: grid;
+				grid-template-columns: minmax(0, 463fr) minmax(0, 576fr);
+				align-items: center;
+				gap: clamp(24px, 2.9vw, 41px);
 			}
 
-			/* ---------------- Responsive ---------------- */
-			@media (max-width: 1280px) {
-				.fm-nav {
-					gap: 22px;
-					margin-left: 40px;
-				}
-
-				.fm-services__grid {
-					grid-template-columns: repeat(2, 1fr);
-				}
-
-				.fm-footer__grid {
-					grid-template-columns: 1.4fr 0.8fr 1fr;
-				}
-
-				.fm-footer__map {
-					grid-column: 1 / -1;
-				}
-
-				.fm-footer__map img {
-					max-width: 420px;
-				}
+			.cta__person {
+				display: flex;
+				justify-content: flex-start;
+				align-items: flex-end;
 			}
 
-			@media (max-width: 1024px) {
-				.fm-stats {
-					grid-template-columns: repeat(2, 1fr);
-					gap: 22px 0;
+			.cta__person img {
+				width: 100%;
+				max-width: clamp(240px, 24.84vw, 477px);
+				height: auto;
+				margin-left: clamp(0px, 7.29vw, 140px);
+			}
+
+			.cta__copy {
+				max-width: 793px;
+				align-self: start;
+				margin-top: clamp(0px, 11.51vw, 221px);
+			}
+
+			.cta__title {
+				font-size: clamp(32px, 3.34vw, 64px);
+				font-weight: 800;
+				line-height: 1.3;
+				color: #fff;
+			}
+
+			.cta__chip {
+				display: inline-block;
+				background: linear-gradient(90deg, var(--blue), var(--orange-2));
+				border: 1px solid #fff;
+				border-radius: 18px;
+				padding: 3px 18px 6px;
+				line-height: 1.25;
+				transform: rotate(-3deg);
+			}
+
+			.cta__text {
+				margin-top: 10px;
+				max-width: 647px;
+				font-size: clamp(16px, 1.25vw, 24px);
+				font-weight: 500;
+				line-height: 1.35;
+				color: #fff;
+			}
+
+			.cta .btn--white {
+				margin-top: 35px;
+			}
+
+			/* ---------- footer ---------- */
+			.ftr {
+				margin-top: 0;
+				padding-block: clamp(48px, 3.65vw, 70px) clamp(32px, 2.5vw, 48px);
+				background: #fff;
+			}
+
+			.ftr__cols {
+				width: min(1440px, 100% - var(--pad) * 2);
+				margin-inline: auto;
+				display: grid;
+				grid-template-columns: 47.7% 27.3% 1fr;
+				gap: 24px;
+			}
+
+			.ftr__brand {
+				max-width: 426px;
+			}
+
+			.ftr__logo {
+				width: clamp(180px, 10.42vw, 200px);
+				height: auto;
+			}
+
+			.ftr__desc {
+				margin-top: 35px;
+				max-width: 407px;
+				font-size: clamp(15px, 1.042vw, 20px);
+				line-height: 1.35;
+				color: var(--ink);
+			}
+
+			.ftr__social {
+				margin-top: 34px;
+				display: flex;
+				gap: clamp(10px, 1.042vw, 20px);
+			}
+
+			.ftr__social a {
+				display: block;
+				width: clamp(32px, 2.36vw, 45px);
+				height: clamp(32px, 2.36vw, 45px);
+				border-radius: 50%;
+				overflow: hidden;
+			}
+
+			.ftr__social a img {
+				width: 100%;
+				height: 100%;
+			}
+
+			.ftr__social a:hover {
+				opacity: 0.8;
+			}
+
+			.ftr__title {
+				font-size: clamp(18px, 1.25vw, 24px);
+				font-weight: 700;
+				line-height: 1.25;
+				color: #102238;
+			}
+
+			.ftr__links {
+				margin-top: 23px;
+				display: flex;
+				flex-direction: column;
+				gap: 18px;
+			}
+
+			.ftr__links a {
+				font-size: clamp(15px, 1.042vw, 20px);
+				color: var(--ink);
+			}
+
+			.ftr__links a:hover {
+				color: var(--blue);
+			}
+
+			.ftr__contact {
+				margin-top: 27px;
+				display: flex;
+				flex-direction: column;
+				gap: 26px;
+				max-width: 359px;
+			}
+
+			.ftr__contact li {
+				display: flex;
+				gap: 16px;
+				font-size: clamp(15px, 1.042vw, 20px);
+				line-height: 1.35;
+			}
+
+			.ftr__contact img {
+				width: 24px;
+				height: 24px;
+				flex: none;
+				margin-top: 3px;
+			}
+
+			.ftr__rule {
+				width: min(1840px, 100% - 80px);
+				margin: clamp(32px, 2.5vw, 48px) auto 0;
+				border: 0;
+				height: 2px;
+				background: var(--blue-2);
+			}
+
+			.ftr__bottom {
+				width: min(1440px, 100% - var(--pad) * 2);
+				margin: clamp(28px, 2.5vw, 48px) auto 0;
+				display: flex;
+				justify-content: space-between;
+				gap: 24px;
+				flex-wrap: wrap;
+				font-size: clamp(14px, 1.042vw, 20px);
+				color: var(--ink);
+			}
+
+			.ftr__sep {
+				margin-inline: 14px;
+			}
+
+			.ftr__bottom a:hover {
+				color: var(--blue);
+			}
+
+			/* ---------- responsive ---------- */
+			@media (max-width: 1200px) {
+				:root {
+					--pad: clamp(24px, 6vw, 80px);
 				}
 
-				.fm-stat:nth-child(3) {
-					border-left: 0;
-					padding-left: 0;
+				.hero__inner {
+					grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
 				}
 
-				.fm-service {
-					aspect-ratio: auto;
-					min-height: 330px;
+				.clients__row {
+					flex-wrap: wrap;
+					gap: 32px;
 				}
 
-				.fm-cta__blob {
-					aspect-ratio: auto;
-					padding: 56px 48px;
-					background: linear-gradient(140deg, #1a63ff 0%, #0a4bf0 55%, #0040d0 100%);
-				}
-
-				.fm-cta__bg {
-					display: none;
-				}
-
-				.fm-cta__person {
-					display: none;
-				}
-
-				.fm-cta__copy {
-					position: relative;
-					left: 0;
-					top: 0;
-					transform: none;
+				.clients__grid {
 					width: 100%;
-					max-width: 620px;
 				}
-			}
 
-			@media (max-width: 900px) {
-				.fm-nav {
+				.metrics {
 					display: none;
 				}
 
-				.fm-burger {
-					display: inline-flex;
+				.services__grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
 				}
 
-				.fm-hero {
-					display: flex;
-					flex-direction: column;
-					min-height: 0;
-					padding-top: clamp(120px, 15vw, 160px);
-					padding-bottom: 24px;
+				.cta__inner {
+					grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 				}
 
-				.fm-hero__inner {
+				.ftr__cols {
+					grid-template-columns: 1fr 1fr;
+					gap: 40px;
+				}
+			}
+
+			@media (max-width: 991px) {
+				.flex__card {
+					grid-template-columns: 1fr;
+				}
+
+				/* mobile/tablet: CTA is always stacked and centered */
+				.cta {
+					margin-top: 0;
+					padding-top: 24px;
+					padding-bottom: 60px;
+					text-align: center;
+				}
+
+				.cta::before {
+					inset: 0 0 auto 0;
+					height: clamp(320px, 112vw, 520px);
+					background: url("/assets/bg1.png") center / auto 100% no-repeat;
+					opacity: 1;
+				}
+
+				.cta__inner {
+					grid-template-columns: 1fr;
+					gap: 24px;
+					justify-items: center;
+				}
+
+				.cta__copy {
+					order: 2;
+					margin-top: 0;
+					text-align: center;
+				}
+
+				.cta__title {
+					color: var(--title-navy);
+					text-align: center;
+				}
+
+				.cta__chip {
+					color: #fff;
+				}
+
+				.cta__text {
+					margin-inline: auto;
+					color: var(--ink);
+				}
+
+				.cta .btn--white {
+					background: var(--blue);
+					color: #fff;
+					justify-content: center;
+				}
+
+				.cta__person {
+					justify-content: center;
 					order: 1;
 				}
 
-				.fm-hero__copy {
-					max-width: 100%;
-				}
-
-				.fm-hero__art {
-					order: 2;
-					position: relative;
-					top: auto;
-					right: auto;
-					width: 100vw;
-					margin: 24px 0 0 calc(50% - 50vw);
-				}
-
-				.fm-clients__row {
-					flex-wrap: wrap;
-					gap: 18px;
-				}
-
-				.fm-clients__divider {
-					display: none;
-				}
-
-				.fm-clients__logos {
-					margin: 0;
-					gap: 28px;
-					flex-wrap: wrap;
-				}
-
-				.fm-work__head {
-					align-items: flex-start;
-					flex-direction: column;
-				}
-
-				.fm-work__track {
-					display: flex;
-					overflow-x: auto;
-					scroll-snap-type: x mandatory;
-					padding-bottom: 8px;
-					scrollbar-width: none;
-				}
-
-				.fm-work__track::-webkit-scrollbar {
-					display: none;
-				}
-
-				.fm-video {
-					flex: 0 0 82%;
-					aspect-ratio: 440 / 257;
-					border-radius: 16px;
-				}
-
-				.fm-service {
-					min-height: 250px;
-					aspect-ratio: 439 / 300;
-				}
-
-				.fm-footer__grid {
-					grid-template-columns: 1fr 1fr;
-				}
-
-				.fm-footer__brand {
-					grid-column: 1 / -1;
-				}
-
-				.fm-footer__bottom {
-					flex-direction: column;
-					align-items: flex-start;
+				.cta__person img {
+					max-width: 360px;
+					margin-left: 0;
 				}
 			}
 
-			@media (max-width: 640px) {
-				.fm-container {
-					width: calc(100% - 40px);
+			/* even rhythm: every section gets 60 px above and below */
+			.hero,
+			.clients,
+			.portfolio,
+			.flex,
+			.services {
+				padding-top: 60px;
+				padding-bottom: 60px;
+			}
+
+			@media (max-width: 900px) {
+				.hdr {
+					height: 84px;
+					background: #fff;
+					border-bottom: 1px solid var(--clients-line);
 				}
 
-				.fm-h1 {
-					font-size: clamp(34px, 10vw, 46px);
+				.hero {
+					padding-top: 108px;
+					padding-bottom: 48px;
 				}
 
-				.fm-eyebrow {
-					font-size: 11px;
-					gap: 10px;
-					letter-spacing: 0.03em;
+				.hero__veil {
+					background: linear-gradient(
+						180deg,
+						rgba(246, 252, 255, 0.92) 0%,
+						rgba(246, 252, 255, 0.78) 65%,
+						rgba(246, 252, 255, 0.35) 100%
+					);
 				}
 
-				.fm-eyebrow__line {
-					width: 34px;
-					height: 3px;
+				.hdr__burger {
+					display: flex;
 				}
 
-				.fm-stats {
+				.hdr.is-scrolled .hdr__nav {
+					transform: none;
+					padding-right: 0;
+				}
+
+				.hdr__nav {
+					position: absolute;
+					top: 84px;
+					left: 0;
+					right: 0;
+					margin: 0;
+					background: #fff;
+					border-bottom: 1px solid var(--clients-line);
+					flex-direction: column;
+					align-items: flex-start;
+					gap: 0;
+					padding: 8px var(--pad) 20px;
+					display: none;
+				}
+
+				.hdr__link {
+					width: 100%;
+					padding-block: 14px;
+					border-bottom: 0;
+				}
+
+				.hdr__link.is-active {
+					border-bottom: 0;
+					color: var(--blue);
+				}
+
+				body.nav-open .hdr__nav {
+					display: flex;
+				}
+
+				.hero__inner {
 					grid-template-columns: 1fr;
-					gap: 18px;
-					border-radius: 26px;
-					padding: 22px;
+					padding-top: 12px;
 				}
 
-				.fm-stat {
-					border-left: 0;
-					padding: 0;
-					border-top: 1px solid #edf0f7;
-					padding-top: 16px;
-				}
-
-				.fm-stat:first-child {
-					border-top: 0;
+				.hero__copy {
+					max-width: 100%;
 					padding-top: 0;
 				}
 
-				.fm-cta__blob {
-					padding: 38px 24px 42px;
+				.hero__title {
+					margin-top: 24px;
+					font-size: clamp(32px, 6.4vw, 54px);
+				}
+
+				.hero__lead {
+					margin-top: 24px;
+					max-width: 100%;
+					font-size: clamp(16px, 2.2vw, 20px);
+					line-height: 1.45;
+				}
+
+				.hero__lead br {
+					display: none;
+				}
+
+				.hero .btn--hero {
+					margin-top: 32px;
+				}
+
+				/* section padding is enough on mobile: drop the extra section margins */
+				.portfolio,
+				.services {
+					padding-top: 24px;
+					padding-bottom: 24px;
+				}
+
+				.flex {
+					padding-top: 24px;
+					padding-bottom: 24px;
+					margin-top: 0;
+				}
+
+				.services {
+					margin-top: 0;
+				}
+
+				.clients {
+					padding-bottom: 24px;
+				}
+
+				.metrics__pill {
+					flex-direction: column;
+					align-items: stretch;
 					border-radius: 28px;
 				}
 
-				.fm-perform::before {
-					padding: 2px;
+				.metric {
+					padding-inline: 0;
+					padding-block: 16px;
+					flex: 1 1 auto;
 				}
 
-				.fm-services__grid {
+				.metric + .metric {
+					border-left: 0;
+					border-top: 1px solid #d0d5ff;
+				}
+
+			}
+
+			@media (max-width: 720px) {
+				:root {
+					--pad: 16px;
+				}
+
+				.clients__grid,
+				.services__grid {
 					grid-template-columns: 1fr;
 				}
 
-				.fm-footer__grid {
+				.service {
+					min-height: 254px;
+				}
+
+				.service__num {
+					font-size: 44px;
+				}
+
+				/* mobile: let the title flow on one line when it fits, wrap when it does not */
+				.service__title {
+					white-space: normal;
+					text-wrap: balance;
+				}
+
+				.pillar {
+					padding: 18px 20px;
+				}
+
+				.ftr__cols {
 					grid-template-columns: 1fr;
 				}
 
-				.fm-footer__brand,
-				.fm-footer__map {
-					grid-column: auto;
+				.ftr__rule {
+					width: calc(100% - 32px);
 				}
 
-				.fm-video {
-					flex-basis: 88%;
+				.ftr__bottom {
+					flex-direction: column-reverse;
+					gap: 12px;
+					align-items: center;
+				}
+
+				.flex__card {
+					padding: 22px 20px;
+				}
+
+				.flex__title {
+					font-size: clamp(21px, 6.8vw, 34px);
 				}
 			}
 
-			@media (prefers-reduced-motion: reduce) {
-				html {
-					scroll-behavior: auto;
+			@media (max-width: 480px) {
+				/* keep the line break: "Let's discuss" / "your Project." */
+				.cta__title br {
+					display: inline;
 				}
 
-				*,
-				*::before,
-				*::after {
-					transition-duration: 0.001ms !important;
-					animation-duration: 0.001ms !important;
+				.hero__title {
+					font-size: clamp(24px, 8.2vw, 40px);
 				}
+
+				.hero__inner {
+					padding-top: 8px;
+				}
+
+				.service__num {
+					font-size: 38px;
+				}
+
+				.cta__title {
+					font-size: clamp(28px, 8.6vw, 38px);
+				}
+
+				.btn--hero {
+					width: 100%;
+					font-size: clamp(17px, 5.4vw, 22px);
+					padding: 18px 22px;
+				}
+
+				.cta .btn--white {
+					width: 100%;
+				}
+
 			}
 		</style>
-
-		<script is:inline>
-			(() => {
-				const $ = (sel, root = document) => root.querySelector(sel);
-				const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-
-				/* Mobile menu */
-				const burger = $(".fm-burger");
-				const menu = $("#mobile-menu");
-				const setMenu = (open) => {
-					if (!burger || !menu) return;
-					burger.setAttribute("aria-expanded", String(open));
-					burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-					menu.hidden = !open;
-				};
-				burger?.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
-				$$("#mobile-menu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-				document.addEventListener("keydown", (e) => {
-					if (e.key === "Escape") setMenu(false);
-				});
-
-				/* Toast for pages that are not built yet */
-				const toast = $("#toast");
-				let toastTimer;
-				const showToast = (msg) => {
-					if (!toast) return;
-					toast.textContent = msg;
-					toast.classList.add("is-visible");
-					clearTimeout(toastTimer);
-					toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
-				};
-				$$("[data-soon]").forEach((el) => {
-					el.addEventListener("click", (e) => {
-						e.preventDefault();
-						showToast("This page is coming soon.");
-						setMenu(false);
-					});
-				});
-
-				/* Work carousel */
-				const track = $("[data-track]");
-				const prev = $('[data-carousel="prev"]');
-				const next = $('[data-carousel="next"]');
-				const step = () => {
-					const card = track?.querySelector(".fm-video");
-					return card ? card.getBoundingClientRect().width + 24 : 320;
-				};
-				const syncArrows = () => {
-					if (!track || !prev || !next) return;
-					const max = track.scrollWidth - track.clientWidth - 1;
-					prev.disabled = track.scrollLeft <= 1;
-					next.disabled = track.scrollLeft >= max;
-				};
-				prev?.addEventListener("click", () => track?.scrollBy({ left: -step(), behavior: "smooth" }));
-				next?.addEventListener("click", () => track?.scrollBy({ left: step(), behavior: "smooth" }));
-				track?.addEventListener("scroll", syncArrows, { passive: true });
-				window.addEventListener("resize", syncArrows);
-				syncArrows();
-
-				/* Video modal */
-				const videoData = [
-					{ title: "Behind The Scenes", img: "/assets/thumbnail1.jpg" },
-					{ title: "Viral TikTok & Reels Highlights", img: "/assets/thumbnail2.jpg" },
-					{ title: "Product Launch Campaign", img: "/assets/thumbnail3.jpg" },
-				];
-				const modal = $("#video-modal");
-				const modalTitle = $("#video-modal-title");
-				const modalPoster = $("#video-modal-poster");
-				let lastFocus = null;
-				const openModal = (i) => {
-					const item = videoData[i];
-					if (!modal || !item) return;
-					lastFocus = document.activeElement;
-					modalTitle.textContent = item.title;
-					modalPoster.src = item.img;
-					modalPoster.alt = item.title;
-					modal.hidden = false;
-					document.body.style.overflow = "hidden";
-					$(".fm-modal__close", modal)?.focus();
-				};
-				const closeModal = () => {
-					if (!modal || modal.hidden) return;
-					modal.hidden = true;
-					document.body.style.overflow = "";
-					if (lastFocus instanceof HTMLElement) lastFocus.focus();
-				};
-				$$("[data-video]").forEach((btn) => {
-					btn.addEventListener("click", () => openModal(Number(btn.getAttribute("data-video"))));
-				});
-				$$("[data-close]", modal || document).forEach((el) => {
-					if (modal && modal.contains(el)) el.addEventListener("click", closeModal);
-				});
-				document.addEventListener("keydown", (e) => {
-					if (e.key === "Escape") closeModal();
-				});
-			})();
-		</script>
 	</body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-

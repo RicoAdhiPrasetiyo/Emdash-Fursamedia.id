@@ -1,0 +1,787 @@
+---
+// Shared shell for the standalone pages (Career, Contact, Privacy, Terms).
+// Same header, footer and colours as the home page.
+const nav = [
+	{ label: "Home", href: "/" },
+	{ label: "About", href: "/#top" },
+	{ label: "Services", href: "/#services" },
+	{ label: "Our Work", href: "/#work", key: "work" },
+	{ label: "Career", href: "/career", key: "career" },
+	{ label: "Contact", href: "/contact", key: "contact" },
+];
+
+const footerLinks = [
+	{ label: "About Us", href: "/#top" },
+	{ label: "Services", href: "/#services" },
+	{ label: "Portfolio", href: "/portfolio" },
+	{ label: "Career", href: "/career" },
+	{ label: "Contact", href: "/contact" },
+];
+
+const socials = [
+	{ name: "LinkedIn", icon: "linkedin.svg", href: "#" },
+	{ name: "Instagram", icon: "instagram.svg", href: "#" },
+	{ name: "Facebook", icon: "facebook.png", href: "#" },
+	{ name: "TikTok", icon: "tiktok.svg", href: "#" },
+	{ name: "X", icon: "x.png", href: "#" },
+	{ name: "YouTube", icon: "youtube.svg", href: "#" },
+];
+
+interface Props {
+	title: string;
+	description?: string;
+	active?: string;
+}
+
+const {
+	title,
+	description = "Fursa Media is an integrated creative marketing agency that combines strategy, creativity, and digital execution to grow modern brands.",
+	active,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body id="top">
+		<header class="hdr hdr--solid">
+			<div class="hdr__inner">
+				<a class="hdr__logo" href="/" aria-label="Fursa Media">
+					<img src="/assets/logo-fursapedia.svg" width="225" height="40" alt="Fursa Media" />
+				</a>
+				<nav class="hdr__nav" aria-label="Main">
+					{
+						nav.map((item) => (
+							<a class:list={["hdr__link", { "is-active": Boolean(active) && item.key === active }]} href={item.href}>
+								{item.label}
+							</a>
+						))
+					}
+				</nav>
+				<button class="hdr__burger" type="button" aria-label="Menu" aria-expanded="false">
+					<span></span><span></span><span></span>
+				</button>
+			</div>
+		</header>
+
+		<main>
+			<slot />
+		</main>
+
+		<footer class="ftr">
+			<div class="ftr__cols">
+				<div class="ftr__brand">
+					<img class="ftr__logo" src="/assets/logo-fursapedia.svg" width="225" height="40" alt="Fursa Media" />
+					<p class="ftr__desc">
+						An integrated creative marketing agency that combines strategy, creativity, and digital
+						execution to grow modern brands.
+					</p>
+					<ul class="ftr__social">
+						{
+							socials.map((s) => (
+								<li>
+									<a href={s.href} aria-label={s.name}>
+										<img src={`/assets/${s.icon}`} alt="" width="48" height="48" />
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<div class="ftr__col">
+					<h3 class="ftr__title">Quick Links</h3>
+					<ul class="ftr__links">
+						{
+							footerLinks.map((l) => (
+								<li>
+									<a href={l.href}>{l.label}</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<div class="ftr__col">
+					<h3 class="ftr__title">Contact Us</h3>
+					<ul class="ftr__contact">
+						<li>
+							<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
+							<a href="mailto:partnership@fursamedia.id">partnership@fursamedia.id</a>
+						</li>
+						<li>
+							<img src="/assets/Phone-icon.svg" alt="" width="24" height="24" />
+							<a href="tel:+622112345678">+62 21 1234 5678</a>
+						</li>
+						<li>
+							<img src="/assets/location-icon.svg" alt="" width="24" height="24" />
+							<span>Citylofts Sudirman, 13, Unit 2120 Jl. K.H. Mas Mansyur No.121, Jakarta.</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<hr class="ftr__rule" />
+
+			<div class="ftr__bottom">
+				<p>© 2026 Fursa Media. All Rights Reserved.</p>
+				<p>
+					<a href="/privacy-policy">Privacy Policy</a> <span class="ftr__sep">|</span>
+					<a href="/terms-of-service">Terms of Service</a>
+				</p>
+			</div>
+		</footer>
+
+		<script>
+			const burger = document.querySelector(".hdr__burger");
+			burger?.addEventListener("click", () => {
+				const open = document.body.classList.toggle("nav-open");
+				burger.setAttribute("aria-expanded", String(open));
+			});
+		</script>
+
+		<style is:global>
+			:root {
+				--blue: #0046ff;
+				--blue-2: #0648ff;
+				--blue-deep: #01337c;
+				--navy: #00205b;
+				--orange: #ff9000;
+				--orange-2: #ff9013;
+				--ink: #000615;
+				--ink-soft: #47566e;
+				--line: #dde6f5;
+				--canvas: #f6fcff;
+				--pad: clamp(24px, 12.5vw, 240px);
+			}
+
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				margin: 0;
+				background-color: var(--canvas);
+				background-image:
+					radial-gradient(26vw 36vw at 0% 0%, rgba(250, 197, 135, 1) 0%, rgba(250, 197, 135, 0.45) 45%, rgba(250, 197, 135, 0) 74%),
+					radial-gradient(31vw 37vw at 0% 80.7vw, rgba(146, 206, 252, 0.95) 0%, rgba(146, 206, 252, 0.35) 50%, rgba(146, 206, 252, 0) 80%),
+					radial-gradient(30vw 33vw at 100% 120vw, rgba(136, 171, 255, 0.9) 0%, rgba(136, 171, 255, 0.3) 50%, rgba(136, 171, 255, 0) 80%);
+				background-repeat: no-repeat;
+				color: var(--ink);
+				font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+				-webkit-font-smoothing: antialiased;
+				overflow-x: hidden;
+			}
+
+			img {
+				max-width: 100%;
+				display: block;
+			}
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			h1,
+			h2,
+			h3,
+			p,
+			ul {
+				margin: 0;
+			}
+
+			ul {
+				list-style: none;
+				padding: 0;
+			}
+
+			.row {
+				width: min(1080px, 100% - var(--pad) * 2);
+				margin-inline: auto;
+			}
+
+			.eyebrow {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				font-size: clamp(13px, 1.146vw, 22px);
+				font-weight: 500;
+				line-height: 1.3;
+				color: var(--ink);
+			}
+
+			.eyebrow__rule {
+				display: block;
+				width: clamp(48px, 3.65vw, 70px);
+				height: 7px;
+				background: var(--orange);
+				flex: none;
+			}
+
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 14px;
+				border-radius: 999px;
+				font-weight: 700;
+				font-size: clamp(15px, 1.04vw, 20px);
+				padding: 16px 28px;
+				transition: transform 0.18s ease, background 0.18s ease;
+			}
+
+			.btn svg {
+				width: 1.2em;
+				height: 1.2em;
+				flex: none;
+			}
+
+			.btn:hover {
+				transform: translateY(-2px);
+			}
+
+			.btn--blue {
+				background: var(--blue);
+				color: #fff;
+			}
+
+			.btn--blue:hover {
+				background: #0039d1;
+			}
+
+			.btn--orange {
+				background: linear-gradient(90deg, #ffa41b, #f98107);
+				color: #fff;
+				font-size: clamp(15px, 1.146vw, 22px);
+				padding: 16px 30px 16px 36px;
+			}
+
+			/* ---------- header ---------- */
+			.hdr {
+				position: fixed;
+				inset: 0 0 auto 0;
+				z-index: 50;
+				height: clamp(76px, 5.21vw, 100px);
+			}
+
+			.hdr--solid {
+				background: #fff;
+				border-bottom: 1px solid var(--line);
+			}
+
+			.hdr__inner {
+				width: min(1920px, 100% - var(--pad) * 2);
+				margin-inline: auto;
+				height: 100%;
+				display: flex;
+				align-items: center;
+				gap: 24px;
+			}
+
+			.hdr__logo img {
+				width: clamp(170px, 11.72vw, 225px);
+				height: auto;
+			}
+
+			.hdr__nav {
+				display: flex;
+				align-items: center;
+				gap: clamp(18px, 2.24vw, 43px);
+				margin-left: auto;
+			}
+
+			.hdr__link {
+				font-size: clamp(14px, 0.94vw, 18px);
+				font-weight: 700;
+				color: var(--ink);
+				padding-block: 4px;
+				border-bottom: 3px solid transparent;
+			}
+
+			.hdr__link:hover,
+			.hdr__link.is-active {
+				border-bottom-color: var(--orange);
+				color: var(--orange);
+			}
+
+			.hdr__burger {
+				display: none;
+				margin-left: auto;
+				width: 44px;
+				height: 44px;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: #fff;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 5px;
+				cursor: pointer;
+			}
+
+			.hdr__burger span {
+				width: 20px;
+				height: 2px;
+				background: var(--ink);
+			}
+
+			/* ---------- page blocks ---------- */
+			.page {
+				padding-top: clamp(130px, 9.4vw, 180px);
+				padding-bottom: clamp(60px, 5vw, 90px);
+			}
+
+			.page__title {
+				margin-top: clamp(18px, 1.6vw, 26px);
+				font-size: clamp(32px, 3.65vw, 56px);
+				font-weight: 800;
+				line-height: 1.1;
+				letter-spacing: -0.01em;
+			}
+
+			.page__title span {
+				background: linear-gradient(90deg, #ffab1f, #f47b0c);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			.page__lead {
+				margin-top: clamp(16px, 1.4vw, 22px);
+				max-width: 760px;
+				font-size: clamp(15px, 1.15vw, 20px);
+				line-height: 1.55;
+				color: var(--ink-soft);
+			}
+
+			.panel {
+				margin-top: clamp(32px, 3vw, 48px);
+				background: #fff;
+				border: 1px solid var(--line);
+				border-radius: clamp(20px, 1.8vw, 28px);
+				padding: clamp(22px, 2.5vw, 42px);
+			}
+
+			.jobs {
+				margin-top: clamp(32px, 3vw, 48px);
+				display: grid;
+				gap: clamp(14px, 1.2vw, 20px);
+			}
+
+			.jobs--2 {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+
+			.job {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 24px;
+				flex-wrap: wrap;
+				background: #fff;
+				border: 1px solid var(--line);
+				border-radius: clamp(18px, 1.5vw, 24px);
+				padding: clamp(20px, 1.8vw, 30px) clamp(20px, 2vw, 34px);
+				transition: transform 0.18s ease, box-shadow 0.18s ease;
+			}
+
+			.job:hover {
+				transform: translateY(-3px);
+				box-shadow: 0 20px 40px rgba(1, 51, 124, 0.08);
+			}
+
+			.job__title {
+				font-size: clamp(18px, 1.4vw, 24px);
+				font-weight: 700;
+			}
+
+			.job__text {
+				margin-top: 8px;
+				max-width: 620px;
+				font-size: clamp(14px, 1.04vw, 17px);
+				line-height: 1.5;
+				color: var(--ink-soft);
+			}
+
+			.job__tags {
+				margin-top: 14px;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+
+			.chip {
+				border: 1px solid var(--line);
+				border-radius: 999px;
+				padding: 6px 14px;
+				font-size: clamp(12px, 0.83vw, 15px);
+				color: var(--ink-soft);
+			}
+
+			.prose {
+				max-width: 840px;
+			}
+
+			.prose h2 {
+				margin-top: clamp(28px, 2.4vw, 40px);
+				font-size: clamp(19px, 1.6vw, 26px);
+				font-weight: 700;
+				color: var(--ink);
+			}
+
+			.prose h2:first-child {
+				margin-top: 0;
+			}
+
+			.prose p,
+			.prose li {
+				margin-top: 12px;
+				font-size: clamp(14px, 1.04vw, 17px);
+				line-height: 1.65;
+				color: var(--ink-soft);
+			}
+
+			.prose ul {
+				padding-left: 20px;
+				list-style: disc;
+			}
+
+			.prose__note {
+				margin-top: 32px;
+				font-size: clamp(13px, 0.94vw, 16px);
+				color: var(--ink-soft);
+			}
+
+			/* ---------- contact ---------- */
+			.contact {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+				gap: clamp(24px, 3vw, 44px);
+				margin-top: clamp(32px, 3vw, 48px);
+			}
+
+			.info {
+				display: grid;
+				gap: clamp(14px, 1.2vw, 18px);
+				align-content: start;
+			}
+
+			.info__item {
+				display: flex;
+				gap: 16px;
+				background: #fff;
+				border: 1px solid var(--line);
+				border-radius: 20px;
+				padding: clamp(16px, 1.6vw, 24px);
+			}
+
+			.info__item img {
+				width: 24px;
+				height: 24px;
+				flex: none;
+				margin-top: 2px;
+			}
+
+			.info__label {
+				font-size: clamp(12px, 0.83vw, 15px);
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				color: var(--ink-soft);
+			}
+
+			.info__value {
+				margin-top: 4px;
+				font-size: clamp(15px, 1.15vw, 19px);
+				font-weight: 600;
+				line-height: 1.4;
+			}
+
+			.form {
+				background: #fff;
+				border: 1px solid var(--line);
+				border-radius: clamp(20px, 1.8vw, 28px);
+				padding: clamp(22px, 2.4vw, 38px);
+			}
+
+			.field {
+				display: block;
+				margin-top: 18px;
+				font-size: clamp(13px, 0.83vw, 15px);
+				font-weight: 700;
+			}
+
+			.field:first-of-type {
+				margin-top: 0;
+			}
+
+			.field input,
+			.field textarea {
+				display: block;
+				width: 100%;
+				margin-top: 8px;
+				padding: 13px 16px;
+				border: 1px solid var(--line);
+				border-radius: 14px;
+				background: #fbfdff;
+				font: inherit;
+				font-size: clamp(14px, 1.04vw, 16px);
+				font-weight: 400;
+				color: var(--ink);
+			}
+
+			.field textarea {
+				min-height: 132px;
+				resize: vertical;
+			}
+
+			.field input:focus,
+			.field textarea:focus {
+				outline: 2px solid rgba(0, 70, 255, 0.25);
+				border-color: var(--blue);
+			}
+
+			.form .btn {
+				margin-top: 24px;
+				width: 100%;
+			}
+
+			/* ---------- footer ---------- */
+			.ftr {
+				margin-top: clamp(40px, 4vw, 64px);
+				padding-block: clamp(48px, 3.65vw, 70px) clamp(32px, 2.5vw, 48px);
+				background: #fff;
+			}
+
+			.ftr__cols {
+				width: min(1440px, 100% - var(--pad) * 2);
+				margin-inline: auto;
+				display: grid;
+				grid-template-columns: 47.7% 27.3% 1fr;
+				gap: 24px;
+			}
+
+			.ftr__brand {
+				max-width: 426px;
+			}
+
+			.ftr__logo {
+				width: clamp(180px, 10.42vw, 200px);
+				height: auto;
+			}
+
+			.ftr__desc {
+				margin-top: 35px;
+				max-width: 407px;
+				font-size: clamp(15px, 1.042vw, 20px);
+				line-height: 1.35;
+				color: var(--ink);
+			}
+
+			.ftr__social {
+				margin-top: 34px;
+				display: flex;
+				gap: clamp(10px, 1.042vw, 20px);
+			}
+
+			.ftr__social a {
+				display: block;
+				width: clamp(32px, 2.36vw, 45px);
+				height: clamp(32px, 2.36vw, 45px);
+				border-radius: 50%;
+				overflow: hidden;
+			}
+
+			.ftr__social a img {
+				width: 100%;
+				height: 100%;
+			}
+
+			.ftr__social a:hover {
+				opacity: 0.8;
+			}
+
+			.ftr__title {
+				font-size: clamp(18px, 1.25vw, 24px);
+				font-weight: 700;
+				line-height: 1.25;
+				color: #102238;
+			}
+
+			.ftr__links {
+				margin-top: 23px;
+				display: flex;
+				flex-direction: column;
+				gap: 18px;
+			}
+
+			.ftr__links a {
+				font-size: clamp(15px, 1.042vw, 20px);
+				color: var(--ink);
+			}
+
+			.ftr__links a:hover {
+				color: var(--blue);
+			}
+
+			.ftr__contact {
+				margin-top: 27px;
+				display: flex;
+				flex-direction: column;
+				gap: 26px;
+				max-width: 359px;
+			}
+
+			.ftr__contact li {
+				display: flex;
+				gap: 16px;
+				font-size: clamp(15px, 1.042vw, 20px);
+				line-height: 1.35;
+			}
+
+			.ftr__contact img {
+				width: 24px;
+				height: 24px;
+				flex: none;
+				margin-top: 3px;
+			}
+
+			.ftr__rule {
+				width: min(1840px, 100% - 80px);
+				margin: clamp(32px, 2.5vw, 48px) auto 0;
+				border: 0;
+				height: 2px;
+				background: var(--blue-2);
+			}
+
+			.ftr__bottom {
+				width: min(1440px, 100% - var(--pad) * 2);
+				margin: clamp(28px, 2.5vw, 48px) auto 0;
+				display: flex;
+				justify-content: space-between;
+				gap: 24px;
+				flex-wrap: wrap;
+				font-size: clamp(14px, 1.042vw, 20px);
+				color: var(--ink);
+			}
+
+			.ftr__sep {
+				margin-inline: 14px;
+			}
+
+			.ftr__bottom a:hover {
+				color: var(--blue);
+			}
+
+			/* ---------- responsive ---------- */
+			@media (max-width: 1200px) {
+				:root {
+					--pad: clamp(24px, 6vw, 80px);
+				}
+
+				.ftr__cols {
+					grid-template-columns: 1fr 1fr;
+					gap: 40px;
+				}
+
+				.contact {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			@media (max-width: 900px) {
+				.jobs--2 {
+					grid-template-columns: 1fr;
+				}
+
+				.hdr {
+					height: 84px;
+				}
+
+				.hdr__burger {
+					display: flex;
+				}
+
+				.hdr__nav {
+					position: absolute;
+					top: 84px;
+					left: 0;
+					right: 0;
+					margin: 0;
+					background: #fff;
+					border-bottom: 1px solid var(--line);
+					flex-direction: column;
+					align-items: flex-start;
+					gap: 0;
+					padding: 8px var(--pad) 20px;
+					display: none;
+				}
+
+				.hdr__link {
+					width: 100%;
+					padding-block: 14px;
+				}
+
+				body.nav-open .hdr__nav {
+					display: flex;
+				}
+
+				.page {
+					padding-top: 120px;
+				}
+			}
+
+			@media (max-width: 720px) {
+				:root {
+					--pad: 16px;
+				}
+
+				.job {
+					flex-direction: column;
+					align-items: stretch;
+					gap: 18px;
+				}
+
+				.job .btn {
+					width: 100%;
+				}
+
+				.page__title br {
+					display: none;
+				}
+
+				.ftr__cols {
+					grid-template-columns: 1fr;
+				}
+
+				.ftr__rule {
+					width: calc(100% - 32px);
+				}
+
+				.ftr__bottom {
+					flex-direction: column-reverse;
+					gap: 12px;
+					align-items: center;
+				}
+			}
+		</style>
+	</body>
+</html>

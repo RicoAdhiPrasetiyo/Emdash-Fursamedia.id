@@ -1,0 +1,107 @@
+---
+import Rev8 from "../layouts/Rev8.astro";
+
+const roles = [
+	{
+		title: "Social Media Specialist",
+		text: "Own the content calendar, write captions, and grow engagement for client accounts across Instagram, TikTok, and LinkedIn.",
+		tags: ["Full-time", "Jakarta (Hybrid)", "1+ year experience"],
+	},
+	{
+		title: "Video Editor",
+		text: "Cut short-form and commercial videos from raw footage, add motion graphics, and deliver broadcast-ready files.",
+		tags: ["Full-time", "Jakarta", "Portfolio required"],
+	},
+	{
+		title: "Paid Media Strategist",
+		text: "Plan and optimize campaigns on Meta, Google, and TikTok. Read the data, test the creative, and report the results.",
+		tags: ["Contract", "Remote", "2+ years experience"],
+	},
+	{
+		title: "Motion Designer",
+		text: "Design animations for brand films, ads, and social content that keep every frame on brand.",
+		tags: ["Full-time", "Jakarta", "After Effects"],
+	},
+];
+
+const perks = [
+	{ title: "Hybrid Work", text: "Two days in the studio, the rest wherever you focus best." },
+	{ title: "Learning Budget", text: "Yearly budget for courses, tools, and industry events." },
+	{ title: "Creative Freedom", text: "Small teams, short approvals, and room for your own ideas." },
+	{ title: "Health Coverage", text: "Medical insurance for you and your closest family." },
+];
+---
+
+<Rev8
+	title="Career — Fursa Media"
+	description="Open roles at Fursa Media. Join a small team that builds strategy, creative, and digital work for modern brands."
+	active="career"
+>
+	<section class="page">
+		<div class="row">
+			<div class="eyebrow">
+				<span class="eyebrow__rule"></span>
+				<span>CAREER</span>
+			</div>
+			<h1 class="page__title">Grow Your Career<br /><span>With Fursa Media.</span></h1>
+			<p class="page__lead">
+				We are a small team of strategists, designers, and media specialists. We plan, produce, and
+				measure campaigns for brands that want real results. If you like clear briefs, honest feedback,
+				and work that ships, we want to meet you.
+			</p>
+		</div>
+	</section>
+
+	<section class="page" style="padding-top: 0">
+		<div class="row">
+			<h2 class="page__title" style="font-size: clamp(24px, 2.19vw, 34px)">Open Positions</h2>
+			<div class="jobs">
+				{
+					roles.map((role) => (
+						<article class="job">
+							<div>
+								<h3 class="job__title">{role.title}</h3>
+								<p class="job__text">{role.text}</p>
+								<ul class="job__tags">
+									{role.tags.map((tag) => (
+										<li class="chip">{tag}</li>
+									))}
+								</ul>
+							</div>
+							<a class="btn btn--blue" href="mailto:career@fursamedia.id?subject=Application">
+								Apply Now
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+									<path d="M7 17 17 7M9 7h8v8"></path>
+								</svg>
+							</a>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="page" style="padding-top: 0">
+		<div class="row">
+			<div class="panel">
+				<h2 class="page__title" style="font-size: clamp(22px, 1.9vw, 30px)">Why Work With Us</h2>
+				<div class="jobs jobs--2">
+					{
+						perks.map((perk) => (
+							<div>
+								<h3 class="job__title" style="font-size: clamp(16px, 1.2vw, 20px)">{perk.title}</h3>
+								<p class="job__text">{perk.text}</p>
+							</div>
+						))
+					}
+				</div>
+				<p class="job__text" style="margin-top: 28px">
+					No role that fits you? Send your portfolio and a short note to
+					<a href="mailto:career@fursamedia.id" style="color: var(--blue); font-weight: 700;">
+						career@fursamedia.id
+					</a>. We keep good profiles on file.
+				</p>
+			</div>
+		</div>
+	</section>
+</Rev8>
