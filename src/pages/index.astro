@@ -524,6 +524,7 @@ const services = [
 			/* mouse parallax on the CTA band before the footer */
 			const ctaBg = document.querySelector<HTMLElement>(".cta__bg");
 			const ctaPerson = document.querySelector<HTMLElement>(".cta__person img");
+			const aboutStage = document.querySelector<HTMLElement>(".about__stage");
 			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 			let mTx = 0;
 			let mTy = 0;
@@ -534,7 +535,15 @@ const services = [
 				if (reduceMotion.matches) {
 					if (ctaBg) ctaBg.style.transform = "";
 					if (ctaPerson) ctaPerson.style.transform = "";
+					if (aboutStage) {
+						aboutStage.style.removeProperty("--mx");
+						aboutStage.style.removeProperty("--my");
+					}
 					return;
+				}
+				if (aboutStage) {
+					aboutStage.style.setProperty("--mx", mCx.toFixed(3));
+					aboutStage.style.setProperty("--my", mCy.toFixed(3));
 				}
 				if (ctaBg) {
 					ctaBg.style.transform = `translate(calc(-50% + ${(mCx * 22).toFixed(1)}px), calc(-50% + ${(mCy * 16).toFixed(1)}px))`;
@@ -787,6 +796,10 @@ const services = [
 				.cta__float,
 				.about__float {
 					animation: none;
+				}
+
+				.about__float {
+					translate: none;
 				}
 
 				.btn,
@@ -1179,13 +1192,16 @@ const services = [
 			.about__float {
 				position: absolute;
 				height: auto;
-				will-change: transform;
+				will-change: transform, translate;
+				/* mouse parallax uses the individual translate property so the float animation stays */
+				translate: calc(var(--mx, 0) * var(--par, 1) * 18px) calc(var(--my, 0) * var(--par, 1) * 14px);
 			}
 
 			.about__float--badge-creative {
 				left: 67.72%;
 				top: 6.15%;
 				width: 19.67%;
+				--par: 0.5;
 				animation: about-float-a 6.5s ease-in-out -0.6s infinite;
 			}
 
@@ -1193,6 +1209,7 @@ const services = [
 				left: 58.59%;
 				top: 43.66%;
 				width: 18.8%;
+				--par: 0.6;
 				animation: about-float-b 7.2s ease-in-out -2.1s infinite;
 			}
 
@@ -1200,6 +1217,7 @@ const services = [
 				left: 15.33%;
 				top: 54.8%;
 				width: 17.93%;
+				--par: 0.6;
 				animation: about-float-a 6s ease-in-out -3.4s infinite;
 			}
 
@@ -1207,6 +1225,7 @@ const services = [
 				left: 65.76%;
 				top: 68.89%;
 				width: 17.83%;
+				--par: 0.5;
 				animation: about-float-b 6.8s ease-in-out -1.5s infinite;
 			}
 
@@ -1214,6 +1233,7 @@ const services = [
 				left: 39.89%;
 				top: 7.81%;
 				width: 6.3%;
+				--par: 1;
 				animation: about-float-drift 5.5s ease-in-out -0.9s infinite;
 			}
 
@@ -1221,6 +1241,7 @@ const services = [
 				left: 87.5%;
 				top: 36.24%;
 				width: 9.02%;
+				--par: 1.1;
 				animation: about-float-b 5.8s ease-in-out -2.7s infinite;
 			}
 
@@ -1228,6 +1249,7 @@ const services = [
 					left: 7.07%;
 					top: 68.76%;
 					width: 8.6%;
+					--par: 1;
 				animation: about-float-drift 6.2s ease-in-out -1.8s infinite;
 			}
 
@@ -1235,6 +1257,7 @@ const services = [
 				left: 15.98%;
 				top: 37.52%;
 				width: 2.39%;
+				--par: 1.6;
 				animation: about-float-a 4.8s ease-in-out -0.4s infinite;
 			}
 
@@ -1242,6 +1265,7 @@ const services = [
 				left: 83.59%;
 				top: 22.92%;
 				width: 3.26%;
+				--par: 1.5;
 				animation: about-float-b 5.2s ease-in-out -1.3s infinite;
 			}
 
@@ -1249,6 +1273,7 @@ const services = [
 				left: 19.02%;
 				top: 89.88%;
 				width: 2.07%;
+				--par: 1.8;
 				animation: about-float-a 4.4s ease-in-out -2.2s infinite;
 			}
 
@@ -1256,6 +1281,7 @@ const services = [
 				left: 59.35%;
 				top: 78.75%;
 				width: 1.63%;
+				--par: 1.7;
 				animation: about-float-b 4.6s ease-in-out -0.7s infinite;
 			}
 
