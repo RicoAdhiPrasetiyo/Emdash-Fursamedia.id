@@ -660,7 +660,8 @@ const services = [
 			}
 
 			@media (prefers-reduced-motion: reduce) {
-				.cta__float {
+				.cta__float,
+				.about__media img {
 					animation: none;
 				}
 
@@ -1044,6 +1045,18 @@ const services = [
 				display: block;
 				width: 100%;
 				height: auto;
+				will-change: transform;
+				animation: about-float 6s ease-in-out infinite;
+			}
+
+			@keyframes about-float {
+				0%,
+				100% {
+					transform: translate3d(0, 0, 0);
+				}
+				50% {
+					transform: translate3d(0, -10px, 0);
+				}
 			}
 
 			.about__content {
