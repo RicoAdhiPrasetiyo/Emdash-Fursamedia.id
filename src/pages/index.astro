@@ -468,6 +468,59 @@ const services = [
 				burger.setAttribute("aria-expanded", String(open));
 			});
 
+			/* drag the word "Project." anywhere inside the CTA band */
+			const chip = document.querySelector<HTMLElement>(".cta__chip");
+			const cta = document.querySelector<HTMLElement>(".cta");
+			if (chip && cta) {
+				let dx = 0;
+				let dy = 0;
+				let startX = 0;
+				let startY = 0;
+				let originX = 0;
+				let originY = 0;
+
+				const apply = () => {
+					chip.style.transform = `rotate(-4deg) translate(${dx}px, ${dy + 10}px)`;
+				};
+
+				chip.addEventListener("pointerdown", (e) => {
+					if (e.button !== 0 && e.pointerType === "mouse") return;
+					e.preventDefault();
+					chip.setPointerCapture(e.pointerId);
+					chip.classList.add("is-dragging");
+					startX = e.clientX;
+					startY = e.clientY;
+					originX = dx;
+					originY = dy;
+				});
+
+				chip.addEventListener("pointermove", (e) => {
+					if (!chip.hasPointerCapture(e.pointerId)) return;
+					let nx = originX + (e.clientX - startX);
+					let ny = originY + (e.clientY - startY);
+					const box = cta.getBoundingClientRect();
+					const rect = chip.getBoundingClientRect();
+					// keep the chip inside the CTA band
+					if (rect.left < box.left) nx += box.left - rect.left;
+					if (rect.right > box.right) nx -= rect.right - box.right;
+					if (rect.top < box.top) ny += box.top - rect.top;
+					if (rect.bottom > box.bottom) ny -= rect.bottom - box.bottom;
+					dx = nx;
+					dy = ny;
+					apply();
+				});
+
+				const end = (e: PointerEvent) => {
+					if (chip.hasPointerCapture(e.pointerId)) {
+						chip.releasePointerCapture(e.pointerId);
+					}
+					chip.classList.remove("is-dragging");
+				};
+
+				chip.addEventListener("pointerup", end);
+				chip.addEventListener("pointercancel", end);
+			}
+
 			/* header-scroll frame: white bar once the page moves */
 			const hdr = document.querySelector<HTMLElement>(".hdr");
 			const setHdr = () => hdr?.classList.toggle("is-scrolled", window.scrollY > 8);
@@ -1666,7 +1719,7 @@ const services = [
 			}
 
 			.cta__title {
-				font-size: clamp(32px, 4.17vw, 72px);
+				font-size: clamp(32px, 4.17vw, 70px);
 				font-weight: 800;
 				line-height: 1;
 				color: #fff;
@@ -1677,9 +1730,17 @@ const services = [
 				background: linear-gradient(90deg, var(--blue), var(--orange-2));
 				border: 2px solid #fff;
 				border-radius: 18px;
-				padding: 2px 20px 4px;
 				line-height: 1;
-				transform: rotate(-4deg);
+				padding: 4px 22px 12px;
+				transform: rotate(-4deg) translate(0px, 10px);
+				cursor: grab;
+				touch-action: none;
+				user-select: none;
+				-webkit-user-select: none;
+			}
+
+			.cta__chip.is-dragging {
+				cursor: grabbing;
 			}
 
 			.cta__text {
