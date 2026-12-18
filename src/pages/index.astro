@@ -174,8 +174,8 @@ const services = [
 							<span class="hero__title-accent">Create Differently.</span>
 						</h1>
 						<p class="hero__lead">
-							We help brands grow with data-driven strategy, impactful <br />
-							creativity, and multi-channel digital execution — built for <br />
+							We help brands grow with data-driven strategy, impactful
+							creativity, and multi-channel digital execution — built for
 							real business results.
 						</p>
 						<a class="btn btn--blue btn--hero" href="https://wa.me/622112345678" target="_blank" rel="noopener noreferrer">
@@ -1353,9 +1353,66 @@ const services = [
 			@media (max-width: 991px) {
 				.flex__card {
 					grid-template-columns: 1fr;
+					gap: 16px;
+				}
+
+				/* mobile: move the CTA button below the pillars */
+				.flex__intro {
+					display: contents;
+				}
+
+				.flex__intro > * {
+					margin-top: 0;
+				}
+
+				.flex__pillars {
+					order: 1;
+				}
+
+				.flex__intro > .btn {
+					order: 2;
+					margin-top: 4px;
 				}
 
 				/* mobile/tablet: CTA is always stacked and centered */
+			}
+
+			/* even rhythm: every section gets 60 px above and below */
+			.hero,
+			.clients,
+			.portfolio,
+			.flex,
+			.services {
+				padding-top: 60px;
+				padding-bottom: 60px;
+			}
+
+			@media (max-width: 767px) {
+				.clients__row {
+					flex-wrap: wrap;
+					gap: 32px;
+				}
+
+				.clients__marquee {
+					width: 100%;
+					flex: 0 0 auto;
+				}
+
+				.clients__head,
+				.services__head {
+					width: fit-content;
+					max-width: 767px;
+					margin-inline: auto;
+					text-align: center;
+				}
+
+				/* underline follows the title width */
+				.clients__head .rule,
+				.services__head .rule {
+					width: 100%;
+				}
+
+				/* mobile CTA starts below 768px */
 				.cta {
 					margin-top: 0;
 					padding-top: 24px;
@@ -1364,10 +1421,7 @@ const services = [
 				}
 
 				.cta::before {
-					inset: 0 0 auto 0;
-					height: clamp(320px, 97.44vw, 452.4px);
-					background: url("/assets/bg1.png") center / auto 100% no-repeat;
-					opacity: 1;
+					display: none;
 				}
 
 				.cta__inner {
@@ -1382,20 +1436,15 @@ const services = [
 					text-align: center;
 				}
 
-				/* small tablet: keep the side-by-side layout, slightly pushed down */
-				@media (max-width: 991px) and (min-width: 768px) {
-					.cta__copy {
-						margin-top: 32px;
-					}
-				}
-
 				.cta__title {
 					color: var(--title-navy);
 					text-align: center;
+					font-size: clamp(32px, 10.6vw, 44px);
 				}
 
 				.cta__chip {
 					color: #fff;
+					border: 2px solid #ff9013;
 				}
 
 				.cta__text {
@@ -1410,51 +1459,7 @@ const services = [
 				}
 
 				.cta__person {
-					justify-content: center;
-					order: 1;
-				}
-
-				.cta__person img {
-					max-width: 360px;
-					margin-left: 0;
-				}
-			}
-
-			/* even rhythm: every section gets 60 px above and below */
-			.hero,
-			.clients,
-			.portfolio,
-			.flex,
-			.services {
-				padding-top: 60px;
-				padding-bottom: 60px;
-			}
-
-			@media (max-width: 991px) {
-				.clients__row {
-					flex-wrap: wrap;
-					gap: 32px;
-				}
-
-				.clients__marquee {
-					width: 100%;
-					flex: 0 0 auto;
-				}
-			}
-
-			@media (max-width: 767px) {
-				.clients__head,
-				.services__head {
-					width: fit-content;
-					max-width: 767px;
-					margin-inline: auto;
-					text-align: center;
-				}
-
-				/* underline follows the title width */
-				.clients__head .rule,
-				.services__head .rule {
-					width: 100%;
+					display: none;
 				}
 			}
 
@@ -1559,6 +1564,21 @@ const services = [
 					padding-bottom: 24px;
 				}
 
+				/* mobile: every section gets 30px breathing room top and bottom */
+				/* hero keeps its top padding so the fixed header does not cover the title */
+				.hero {
+					padding-bottom: 30px;
+				}
+
+				.clients,
+				.portfolio,
+				.flex,
+				.services,
+				.cta {
+					padding-top: 30px;
+					padding-bottom: 30px;
+				}
+
 				.metrics__pill {
 					flex-direction: column;
 					align-items: stretch;
@@ -1614,6 +1634,17 @@ const services = [
 				.flex__title {
 					font-size: clamp(21px, 5.916vw, 29.58px);
 				}
+
+				/* mobile: every pill has the same width */
+				.flex__pills {
+					width: 100%;
+					gap: 8px;
+				}
+
+				.flex__pills li {
+					flex: 0 0 calc(50% - 4px);
+					text-align: center;
+				}
 			}
 
 			@media (max-width: 480px) {
@@ -1632,10 +1663,6 @@ const services = [
 
 				.service__num {
 					font-size: 38px;
-				}
-
-				.cta__title {
-					font-size: clamp(28px, 7.482vw, 33.06px);
 				}
 
 				.flex .btn--orange,

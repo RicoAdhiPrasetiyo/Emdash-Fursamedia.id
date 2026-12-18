@@ -20,78 +20,67 @@ import Rev8 from "../layouts/Rev8.astro";
 			</p>
 
 			<div class="contact">
-				<div class="info">
-					<div class="info__item">
-						<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
-						<div>
-							<p class="info__label">Email</p>
-							<a class="info__value" href="mailto:partnership@fursamedia.id">
-								partnership@fursamedia.id
-							</a>
+				<div class="panel contact__panel">
+					<div class="contact__intro">
+						<h2>Start a conversation</h2>
+						<p>Pick the channel that works for you. We answer within one working day.</p>
+					</div>
+
+					<div class="info">
+						<div class="info__item">
+							<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
+							<div>
+								<p class="info__label">Email</p>
+								<a class="info__value" href="mailto:partnership@fursamedia.id">
+									partnership@fursamedia.id
+								</a>
+							</div>
+						</div>
+						<div class="info__item">
+							<img src="/assets/Phone-icon.svg" alt="" width="24" height="24" />
+							<div>
+								<p class="info__label">Phone</p>
+								<a class="info__value" href="tel:+622112345678">+62 21 1234 5678</a>
+							</div>
+						</div>
+						<div class="info__item">
+							<img src="/assets/location-icon.svg" alt="" width="24" height="24" />
+							<div>
+								<p class="info__label">Studio</p>
+								<p class="info__value">
+									Citylofts Sudirman, 13, Unit 2120 Jl. K.H. Mas Mansyur No.121, Jakarta.
+								</p>
+							</div>
+						</div>
+						<div class="info__item">
+							<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
+							<div>
+								<p class="info__label">Office Hours</p>
+								<p class="info__value">Monday to Friday, 09.00 – 18.00 WIB</p>
+							</div>
 						</div>
 					</div>
-					<div class="info__item">
-						<img src="/assets/Phone-icon.svg" alt="" width="24" height="24" />
-						<div>
-							<p class="info__label">Phone</p>
-							<a class="info__value" href="tel:+622112345678">+62 21 1234 5678</a>
-						</div>
-					</div>
-					<div class="info__item">
-						<img src="/assets/location-icon.svg" alt="" width="24" height="24" />
-						<div>
-							<p class="info__label">Studio</p>
-							<p class="info__value">
-								Citylofts Sudirman, 13, Unit 2120<br />Jl. K.H. Mas Mansyur No.121, Jakarta.
-							</p>
-						</div>
-					</div>
-					<div class="info__item">
-						<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
-						<div>
-							<p class="info__label">Office Hours</p>
-							<p class="info__value">Monday to Friday, 09.00 – 18.00 WIB</p>
-						</div>
+
+					<div class="contact__cta">
+						<a
+							class="btn btn--orange"
+							href="https://wa.me/622112345678"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Chat on WhatsApp
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+								<path d="M7 17 17 7M9 7h8v8"></path>
+							</svg>
+						</a>
+						<a class="btn btn--ghost" href="mailto:partnership@fursamedia.id">
+							Send an Email
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+								<path d="M7 17 17 7M9 7h8v8"></path>
+							</svg>
+						</a>
 					</div>
 				</div>
-
-				<form class="form" action="mailto:partnership@fursamedia.id" method="post" enctype="text/plain">
-					<label class="field">
-						Full Name
-						<input type="text" name="name" placeholder="Your name" required />
-					</label>
-					<label class="field">
-						Email
-						<input type="email" name="email" placeholder="you@company.com" required />
-					</label>
-					<label class="field">
-						Company
-						<input type="text" name="company" placeholder="Company name" />
-					</label>
-					<label class="field">
-						Message
-						<textarea name="message" placeholder="Tell us about your project"></textarea>
-					</label>
-					<button class="btn btn--blue" type="submit">
-						Send Message
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-							<path d="M7 17 17 7M9 7h8v8"></path>
-						</svg>
-					</button>
-				</form>
-			</div>
-		</div>
-	</section>
-
-	<section class="page" style="padding-top: 0">
-		<div class="row">
-			<div class="panel">
-				<h2 class="page__title" style="font-size: clamp(22px, 1.9vw, 30px)">Prefer a quick call?</h2>
-				<p class="page__lead" style="margin-top: 14px">
-					Send a message to our WhatsApp line at
-					<a href="tel:+622112345678" style="color: var(--blue); font-weight: 700;"> +62 21 1234 5678 </a>
-					or email us. We will set up a 30 minute intro call to review your goal and budget.
-				</p>
 			</div>
 		</div>
 	</section>
