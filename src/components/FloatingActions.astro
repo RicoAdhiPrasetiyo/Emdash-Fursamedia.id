@@ -1,0 +1,105 @@
+---
+// Floating WhatsApp button (Figma frame "floating-button", 3014:271) + back to top.
+const waHref = "https://wa.me/622112345678";
+---
+
+<div class="fab">
+	<button class="fab__top" type="button" aria-label="Back to top">
+		<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M12 19V5M5 12l7-7 7 7" />
+		</svg>
+	</button>
+	<a
+		class="fab__wa"
+		href={waHref}
+		target="_blank"
+		rel="noopener noreferrer"
+		aria-label="Chat with us on WhatsApp"
+	>
+		<img src="/assets/floating-button.png" width="217" height="187" alt="" />
+	</a>
+</div>
+
+<script>
+	const topBtn = document.querySelector<HTMLElement>(".fab__top");
+	const setTop = () => topBtn?.classList.toggle("is-visible", window.scrollY > 400);
+	setTop();
+	window.addEventListener("scroll", setTop, { passive: true });
+	topBtn?.addEventListener("click", () => {
+		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+	});
+</script>
+
+<style>
+	.fab {
+		position: fixed;
+		right: clamp(16px, 2vw, 32px);
+		bottom: clamp(16px, 2vw, 32px);
+		z-index: 90;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 14px;
+		pointer-events: none;
+	}
+
+	.fab > * {
+		pointer-events: auto;
+	}
+
+	.fab__wa {
+		display: block;
+		width: clamp(112px, 7.8vw, 150px);
+		transition: transform 0.2s ease;
+	}
+
+	.fab__wa img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.fab__wa:hover {
+		transform: translateY(-3px);
+	}
+
+	.fab__top {
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		border: 0;
+		border-radius: 50%;
+		background: var(--blue, #0046ff);
+		color: #fff;
+		cursor: pointer;
+		box-shadow: 0 10px 24px rgba(1, 51, 124, 0.25);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(8px);
+		transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+	}
+
+	.fab__top.is-visible {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+	}
+
+	.fab__top:hover {
+		background: var(--blue-deep, #01337c);
+	}
+
+	.fab__top svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.fab__wa,
+		.fab__top {
+			transition: none;
+		}
+	}
+</style>

@@ -1,0 +1,287 @@
+---
+// Global site footer, used on every page.
+const footerLinks = [
+	{ label: "Services", href: "/#services" },
+	{ label: "Our Work", href: "/#work" },
+	{ label: "Portfolio", href: "/portfolio" },
+	{ label: "Career", href: "/career" },
+	{ label: "Contact", href: "/contact" },
+];
+
+const socials = [
+	{ name: "LinkedIn", icon: "linkedin.svg", href: "https://www.linkedin.com/company/fursamedia" },
+	{ name: "Instagram", icon: "instagram.svg", href: "https://www.instagram.com/fursamedia.id" },
+	{ name: "Facebook", icon: "facebook.png", href: "https://www.facebook.com/fursamedia.id" },
+	{ name: "TikTok", icon: "tiktok.svg", href: "https://www.tiktok.com/@fursamedia.id" },
+	{ name: "X", icon: "x.png", href: "https://x.com/fursamedia" },
+	{ name: "YouTube", icon: "youtube.svg", href: "https://www.youtube.com/@fursamedia-id" },
+];
+---
+
+<footer class="ftr">
+	<div class="ftr__cols">
+		<div class="ftr__brand">
+			<img class="ftr__logo" src="/assets/logo-fursapedia.svg" width="225" height="40" alt="Fursa Media" />
+			<p class="ftr__desc">
+				An integrated creative marketing agency that combines strategy, creativity, and digital
+				execution to grow modern brands.
+			</p>
+			<ul class="ftr__social">
+				{
+					socials.map((s) => (
+						<li>
+							<a href={s.href} aria-label={s.name} target="_blank" rel="noopener noreferrer">
+								<img src={`/assets/${s.icon}`} alt="" width="48" height="48" />
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div class="ftr__col">
+			<h3 class="ftr__title">Quick Links</h3>
+			<ul class="ftr__links">
+				{
+					footerLinks.map((l) => (
+						<li>
+							<a href={l.href}>{l.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div class="ftr__col">
+			<h3 class="ftr__title">Contact Us</h3>
+			<ul class="ftr__contact">
+				<li>
+					<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
+					<a href="mailto:partnership@fursamedia.id">partnership@fursamedia.id</a>
+				</li>
+				<li>
+					<img src="/assets/Phone-icon.svg" alt="" width="24" height="24" />
+					<a href="tel:+622112345678">+62 21 1234 5678</a>
+				</li>
+				<li>
+					<img src="/assets/location-icon.svg" alt="" width="24" height="24" />
+					<span>Citylofts Sudirman, 13, Unit 2120 Jl. K.H. Mas Mansyur No.121, Jakarta.</span>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<hr class="ftr__rule" />
+
+	<div class="ftr__bottom">
+		<p>© 2026 Fursa Media. All Rights Reserved.</p>
+		<p>
+			<a href="/privacy-policy">Privacy Policy</a> <span class="ftr__sep">|</span>
+			<a href="/terms-of-service">Terms of Service</a>
+		</p>
+	</div>
+</footer>
+
+<style is:global>
+	.ftr {
+		position: relative;
+		margin-top: clamp(100px, 3vw, 160px);
+		padding-block: clamp(48px, 3.175vw, 60.9px) clamp(32px, 2.175vw, 41.76px);
+		background: #fff;
+		font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+		text-align: left;
+	}
+
+	.ftr *,
+	.ftr *::before,
+	.ftr *::after {
+		box-sizing: border-box;
+	}
+
+	.ftr :where(ul) {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.ftr :where(p, h3) {
+		margin: 0;
+	}
+
+	.ftr :where(a) {
+		text-decoration: none;
+	}
+
+	/* orange gradient band above the footer */
+	.ftr::before {
+		content: "";
+		position: absolute;
+		inset: auto 0 100% 0;
+		height: clamp(100px, 11vw, 160px);
+		background: linear-gradient(
+			180deg,
+			rgba(254, 230, 203, 0) 0%,
+			rgba(254, 230, 203, 0.55) 50%,
+			#fee6cb 100%
+		);
+		pointer-events: none;
+	}
+
+	.ftr__cols {
+		width: min(var(--container, 1240px), 100% - var(--pad, clamp(24px, 4.5vw, 60px)) * 2);
+		margin-inline: auto;
+		display: grid;
+		grid-template-columns: 47.7% 27.3% 1fr;
+		gap: 24px;
+	}
+
+	.ftr__brand {
+		max-width: 426px;
+	}
+
+	.ftr__logo {
+		width: clamp(180px, 9.065vw, 174px);
+		height: auto;
+		max-width: 100%;
+	}
+
+	.ftr__desc {
+		margin-top: 35px;
+		max-width: 407px;
+		font-size: clamp(15px, 0.907vw, 17.4px);
+		line-height: 1.35;
+		color: var(--ink, #000615);
+	}
+
+	.ftr__social {
+		margin-top: 34px;
+		display: flex;
+		gap: clamp(10px, 0.907vw, 17.4px);
+	}
+
+	.ftr__social a {
+		display: block;
+		width: clamp(32px, 2.053vw, 39.15px);
+		height: clamp(32px, 2.053vw, 39.15px);
+		border-radius: 50%;
+		overflow: hidden;
+	}
+
+	.ftr__social a img {
+		width: 100%;
+		height: 100%;
+		display: block;
+	}
+
+	.ftr__social a:hover {
+		opacity: 0.8;
+	}
+
+	.ftr__title {
+		font-size: clamp(18px, 1.087vw, 20.88px);
+		font-weight: 700;
+		line-height: 1.25;
+		color: #102238;
+	}
+
+	.ftr__links {
+		margin-top: 23px;
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+
+	.ftr__links a {
+		font-size: clamp(15px, 0.907vw, 17.4px);
+		color: var(--ink, #000615);
+	}
+
+	.ftr__links a:hover {
+		color: var(--blue, #0046ff);
+	}
+
+	.ftr__contact {
+		margin-top: 27px;
+		display: flex;
+		flex-direction: column;
+		gap: 26px;
+		max-width: 359px;
+	}
+
+	.ftr__contact li {
+		display: flex;
+		gap: 16px;
+		font-size: clamp(15px, 0.907vw, 17.4px);
+		line-height: 1.35;
+		color: var(--ink, #000615);
+	}
+
+	.ftr__contact a {
+		color: inherit;
+	}
+
+	.ftr__contact a:hover {
+		color: var(--blue, #0046ff);
+	}
+
+	.ftr__contact img {
+		width: 24px;
+		height: 24px;
+		flex: none;
+		margin-top: 3px;
+	}
+
+	.ftr__rule {
+		width: min(var(--container, 1240px), 100% - var(--pad, clamp(24px, 4.5vw, 60px)) * 2);
+		margin: clamp(32px, 2.175vw, 41.76px) auto 0;
+		border: 0;
+		height: 2px;
+		background: var(--blue-2, #0648ff);
+	}
+
+	.ftr__bottom {
+		width: min(var(--container, 1240px), 100% - var(--pad, clamp(24px, 4.5vw, 60px)) * 2);
+		margin: clamp(28px, 2.175vw, 41.76px) auto 0;
+		display: flex;
+		justify-content: space-between;
+		gap: 24px;
+		flex-wrap: wrap;
+		font-size: clamp(14px, 0.907vw, 17.4px);
+		color: var(--ink, #000615);
+	}
+
+	.ftr__sep {
+		margin-inline: 14px;
+	}
+
+	.ftr__bottom a {
+		color: inherit;
+	}
+
+	.ftr__bottom a:hover {
+		color: var(--blue, #0046ff);
+	}
+
+	@media (max-width: 1200px) {
+		.ftr__cols {
+			grid-template-columns: 1fr 1fr;
+			gap: 40px;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.ftr__cols {
+			grid-template-columns: 1fr;
+		}
+
+		.ftr__rule {
+			width: calc(100% - 32px);
+		}
+
+		.ftr__bottom {
+			flex-direction: column-reverse;
+			gap: 12px;
+			align-items: center;
+		}
+	}
+</style>

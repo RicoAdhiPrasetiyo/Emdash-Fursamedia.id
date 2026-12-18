@@ -2,6 +2,8 @@
 // Fursa Media — Home page built from Figma frame "LP - Home-rev8" (3014:126)
 // Canvas 1920 wide, content column 1440 (240 side margins).
 import PortfolioShowcase from "../components/PortfolioShowcase.astro";
+import FloatingActions from "../components/FloatingActions.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 const nav = [
 	{ label: "Home", href: "#top", active: true },
 	{ label: "About", href: "#top" },
@@ -102,21 +104,6 @@ const services = [
 	},
 ];
 
-const footerLinks = [
-	{ label: "About Us", href: "#top" },
-	{ label: "Services", href: "#services" },
-	{ label: "Our Work", href: "#work" },
-	{ label: "Contact", href: "/contact" },
-];
-
-const socials = [
-	{ name: "LinkedIn", icon: "linkedin.svg", href: "#" },
-	{ name: "Instagram", icon: "instagram.svg", href: "#" },
-	{ name: "Facebook", icon: "facebook.png", href: "#" },
-	{ name: "TikTok", icon: "tiktok.svg", href: "#" },
-	{ name: "X", icon: "x.png", href: "#" },
-	{ name: "YouTube", icon: "youtube.svg", href: "#" },
-];
 ---
 
 <!doctype html>
@@ -191,7 +178,7 @@ const socials = [
 							creativity, and multi-channel digital execution — built for <br />
 							real business results.
 						</p>
-						<a class="btn btn--blue btn--hero" href="#contact">
+						<a class="btn btn--blue btn--hero" href="https://wa.me/622112345678" target="_blank" rel="noopener noreferrer">
 							Get in Touch
 							<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
 								<path d="M7 17 17 7M9 7h8v8" />
@@ -293,7 +280,7 @@ const socials = [
 								<li>Monthly Retainer</li>
 								<li>Custom Package</li>
 							</ul>
-							<a class="btn btn--orange" href="#contact">
+							<a class="btn btn--orange" href="https://wa.me/622112345678" target="_blank" rel="noopener noreferrer">
 								Customize Your Package
 								<span class="btn__badge">
 									<svg viewBox="0 0 448 512" aria-hidden="true" fill="currentColor">
@@ -385,7 +372,7 @@ const socials = [
 						<p class="cta__text">
 							Bold creative direction meets measurable growth crafted to turn attention into real results.
 						</p>
-						<a class="btn btn--white" href="mailto:partnership@fursamedia.id">
+						<a class="btn btn--white" href="https://wa.me/622112345678" target="_blank" rel="noopener noreferrer">
 							Get in Touch
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 								<path d="M7 17 17 7M9 7h8v8" />
@@ -396,67 +383,9 @@ const socials = [
 			</section>
 		</main>
 
-		<!-- Footer: 1840 inner, columns at 0 / 687 / 1081 of 1440 -->
-		<footer class="ftr">
-			<div class="ftr__cols">
-				<div class="ftr__brand">
-					<img class="ftr__logo" src="/assets/logo-fursapedia.svg" width="225" height="40" alt="Fursa Media" />
-					<p class="ftr__desc">
-						An integrated creative marketing agency that combines strategy, creativity, and digital
-						execution to grow modern brands.
-					</p>
-					<ul class="ftr__social">
-						{
-							socials.map((s) => (
-								<li>
-									<a href={s.href} aria-label={s.name}>
-										<img src={`/assets/${s.icon}`} alt="" width="48" height="48" />
-									</a>
-								</li>
-							))
-						}
-					</ul>
-				</div>
+		<SiteFooter />
 
-				<div class="ftr__col">
-					<h3 class="ftr__title">Quick Links</h3>
-					<ul class="ftr__links">
-						{
-							footerLinks.map((l) => (
-								<li>
-									<a href={l.href}>{l.label}</a>
-								</li>
-							))
-						}
-					</ul>
-				</div>
-
-				<div class="ftr__col">
-					<h3 class="ftr__title">Contact Us</h3>
-					<ul class="ftr__contact">
-						<li>
-							<img src="/assets/Email-icon.svg" alt="" width="24" height="24" />
-							<a href="mailto:partnership@fursamedia.id">partnership@fursamedia.id</a>
-						</li>
-						<li>
-							<img src="/assets/Phone-icon.svg" alt="" width="24" height="24" />
-							<a href="tel:+622112345678">+62 21 1234 5678</a>
-						</li>
-						<li>
-							<img src="/assets/location-icon.svg" alt="" width="24" height="24" />
-							<span>Citylofts Sudirman, 13, Unit 2120 Jl. K.H. Mas Mansyur No.121, Jakarta.</span>
-						</li>
-					</ul>
-				</div>
-			</div>
-
-			<hr class="ftr__rule" />
-
-			<div class="ftr__bottom">
-				<p>© 2026 Fursa Media. All Rights Reserved.</p>
-				<p><a href="/privacy-policy">Privacy Policy</a> <span class="ftr__sep">|</span> <a href="/terms-of-service">Terms of Service</a></p>
-			</div>
-		</footer>
+		<FloatingActions />
 
 		<script>
 			const burger = document.querySelector(".hdr__burger");
@@ -1216,9 +1145,9 @@ const socials = [
 					clamp(20px, 2.175vw, 31.32px);
 				display: flex;
 				flex-direction: column;
-				justify-content: space-between;
+				justify-content: flex-start;
+				gap: 40px;
 				overflow: hidden;
-				min-height: clamp(254px, 17.087vw, 327.99px);
 			}
 
 			/* two ellipses per card, copied from the frame */
@@ -1278,11 +1207,19 @@ const socials = [
 				z-index: 1;
 			}
 
-			/* two lines at every width: explicit line breaks never re-wrap, and the
-			   size follows the card so the longest line ("Social Media Management") fits */
+			/* dark scrim behind the text so it stays readable on the bright cards */
+			.service__body::before {
+				content: "";
+				position: absolute;
+				/* extends far below the card and is clipped, so no hard edge shows */
+				inset: -28px -40px -320px -40px;
+				z-index: -1;
+				background: linear-gradient(180deg, rgba(0, 10, 30, 0) 0%, rgba(0, 10, 30, 0.42) 100%);
+				pointer-events: none;
+			}
+
+			/* natural wrapping: titles that fit stay on one line, long ones wrap */
 			.service__title {
-				white-space: pre;
-				padding-top: clamp(16px, 2.053vw, 29.58px);
 				font-size: min(22px, calc(100cqw / 12.8));
 				font-weight: 700;
 				line-height: 1.25;
@@ -1294,10 +1231,11 @@ const socials = [
 				position: relative;
 				z-index: 1;
 				margin-top: clamp(8px, 0.905vw, 13.05px);
-				font-size: clamp(14px, 1.027vw, 14.79px);
-				line-height: 1.4;
-				color: rgba(255, 255, 255, 0.9);
-				max-width: clamp(200px, 15.573vw, 224.46px);
+				font-size: clamp(14px, 1.14vw, 16.4px);
+				font-weight: 600;
+				line-height: 1.5;
+				color: #fff;
+				max-width: 100%;
 			}
 
 			/* ---------- CTA: gradient white -> #FA8E17 ---------- */
@@ -1378,149 +1316,6 @@ const socials = [
 				margin-top: 30px;
 			}
 
-			/* ---------- footer ---------- */
-			.ftr {
-				position: relative;
-				margin-top: clamp(100px, 3vw, 160px);
-				padding-block: clamp(48px, 3.175vw, 60.9px) clamp(32px, 2.175vw, 41.76px);
-				background: #fff;
-			}
-
-			/* orange gradient band above the footer */
-			.ftr::before {
-				content: "";
-				position: absolute;
-				inset: auto 0 100% 0;
-				height: clamp(100px, 11vw, 160px);
-				background: linear-gradient(
-					180deg,
-					rgba(254, 230, 203, 0) 0%,
-					rgba(254, 230, 203, 0.55) 50%,
-					#fee6cb 100%
-				);
-				pointer-events: none;
-			}
-
-			.ftr__cols {
-				width: min(var(--container), 100% - var(--pad) * 2);
-				margin-inline: auto;
-				display: grid;
-				grid-template-columns: 47.7% 27.3% 1fr;
-				gap: 24px;
-			}
-
-			.ftr__brand {
-				max-width: 426px;
-			}
-
-			.ftr__logo {
-				width: clamp(180px, 9.065vw, 174px);
-				height: auto;
-			}
-
-			.ftr__desc {
-				margin-top: 35px;
-				max-width: 407px;
-				font-size: clamp(15px, 0.907vw, 17.4px);
-				line-height: 1.35;
-				color: var(--ink);
-			}
-
-			.ftr__social {
-				margin-top: 34px;
-				display: flex;
-				gap: clamp(10px, 0.907vw, 17.4px);
-			}
-
-			.ftr__social a {
-				display: block;
-				width: clamp(32px, 2.053vw, 39.15px);
-				height: clamp(32px, 2.053vw, 39.15px);
-				border-radius: 50%;
-				overflow: hidden;
-			}
-
-			.ftr__social a img {
-				width: 100%;
-				height: 100%;
-			}
-
-			.ftr__social a:hover {
-				opacity: 0.8;
-			}
-
-			.ftr__title {
-				font-size: clamp(18px, 1.087vw, 20.88px);
-				font-weight: 700;
-				line-height: 1.25;
-				color: #102238;
-			}
-
-			.ftr__links {
-				margin-top: 23px;
-				display: flex;
-				flex-direction: column;
-				gap: 18px;
-			}
-
-			.ftr__links a {
-				font-size: clamp(15px, 0.907vw, 17.4px);
-				color: var(--ink);
-			}
-
-			.ftr__links a:hover {
-				color: var(--blue);
-			}
-
-			.ftr__contact {
-				margin-top: 27px;
-				display: flex;
-				flex-direction: column;
-				gap: 26px;
-				max-width: 359px;
-			}
-
-			.ftr__contact li {
-				display: flex;
-				gap: 16px;
-				font-size: clamp(15px, 0.907vw, 17.4px);
-				line-height: 1.35;
-			}
-
-			.ftr__contact img {
-				width: 24px;
-				height: 24px;
-				flex: none;
-				margin-top: 3px;
-			}
-
-			.ftr__rule {
-				width: min(var(--container), 100% - var(--pad) * 2);
-				margin: clamp(32px, 2.175vw, 41.76px) auto 0;
-				border: 0;
-				height: 2px;
-				background: var(--blue-2);
-			}
-
-			.ftr__bottom {
-				width: min(var(--container), 100% - var(--pad) * 2);
-				margin: clamp(28px, 2.175vw, 41.76px) auto 0;
-				display: flex;
-				justify-content: space-between;
-				gap: 24px;
-				flex-wrap: wrap;
-				font-size: clamp(14px, 0.907vw, 17.4px);
-				color: var(--ink);
-			}
-
-			.ftr__sep {
-				margin-inline: 14px;
-			}
-
-			.ftr__bottom a:hover {
-				color: var(--blue);
-			}
-
 			/* ---------- responsive ---------- */
 			@media (max-width: 1200px) {
 				:root {
@@ -1553,10 +1348,6 @@ const socials = [
 					grid-template-columns: repeat(2, minmax(0, 1fr));
 				}
 
-				.ftr__cols {
-					grid-template-columns: 1fr 1fr;
-					gap: 40px;
-				}
 			}
 
 			@media (max-width: 991px) {
@@ -1798,7 +1589,7 @@ const socials = [
 				}
 
 				.service {
-					min-height: 254px;
+					gap: 24px;
 				}
 
 				.service__num {
@@ -1815,19 +1606,6 @@ const socials = [
 					padding: 18px 20px;
 				}
 
-				.ftr__cols {
-					grid-template-columns: 1fr;
-				}
-
-				.ftr__rule {
-					width: calc(100% - 32px);
-				}
-
-				.ftr__bottom {
-					flex-direction: column-reverse;
-					gap: 12px;
-					align-items: center;
-				}
 
 				.flex__card {
 					padding: 22px 20px;

@@ -24,6 +24,21 @@ const projects = [
 		duration: "3 Weeks",
 	},
 	{
+		tag: "Social Media & KOL",
+		img: "pf-banner-video-ai.jpg",
+		title: "Social Media Video Content AI — Markets4You",
+		text: "Always-on short-form video series that explains AI trading tools for a wider audience.",
+		results: [
+			{ value: "5M+", label: "Video Views" },
+			{ value: "+42%", label: "Engagement Rate" },
+		],
+		client: "Markets4You",
+		industry: "Finance / Trading",
+		services: "Video Production, Editing",
+		deliverables: "12 Short Videos",
+		duration: "4 Weeks",
+	},
+	{
 		tag: "Event Organizer",
 		img: "pf-banner-dubai.jpg",
 		title: "Event DFLuxe di Dubai",
@@ -52,21 +67,6 @@ const projects = [
 		services: "Event Organizer, KOL Collaboration",
 		deliverables: "1 Event Recap, 10 Short Videos",
 		duration: "2 Weeks",
-	},
-	{
-		tag: "Social Media & KOL",
-		img: "pf-banner-video-ai.jpg",
-		title: "Social Media Video Content AI — Markets4You",
-		text: "Always-on short-form video series that explains AI trading tools for a wider audience.",
-		results: [
-			{ value: "5M+", label: "Video Views" },
-			{ value: "+42%", label: "Engagement Rate" },
-		],
-		client: "Markets4You",
-		industry: "Finance / Trading",
-		services: "Video Production, Editing",
-		deliverables: "12 Short Videos",
-		duration: "4 Weeks",
 	},
 	{
 		tag: "Social Media & KOL",
@@ -133,7 +133,7 @@ const projects = [
 					<article class="pf__card">
 						<div class="pf__media">
 							<img src={`/assets/${p.img}`} alt={p.title} loading="lazy" />
-							<span class="pf__tag">{p.tag}</span>
+							<span class="pf__tag" data-tag={p.tag}>{p.tag}</span>
 						</div>
 						<div class="pf__body">
 							<div>
@@ -240,6 +240,8 @@ const projects = [
 				img.alt = p.title;
 			}
 			fill("tag", p.tag);
+			const tagEl = dialog.querySelector<HTMLElement>("[data-pf-tag]");
+			if (tagEl) tagEl.dataset.tag = p.tag;
 			fill("title", p.title);
 			fill("text", p.text);
 			fill("client", p.client);
@@ -385,6 +387,27 @@ const projects = [
 		font-weight: 700;
 		padding: clamp(5px, 0.363vw, 6.96px) clamp(11px, 0.725vw, 13.92px);
 		border-radius: 999px;
+	}
+
+	/* one colour per portfolio tag */
+	.pf__tag[data-tag="Creative Production"],
+	.pf-case__tag[data-tag="Creative Production"] {
+		background: #fa8e17;
+	}
+
+	.pf__tag[data-tag="Social Media & KOL"],
+	.pf-case__tag[data-tag="Social Media & KOL"] {
+		background: #7c3aed;
+	}
+
+	.pf__tag[data-tag="Event Organizer"],
+	.pf-case__tag[data-tag="Event Organizer"] {
+		background: #0d9488;
+	}
+
+	.pf__tag[data-tag="Social Media Management"],
+	.pf-case__tag[data-tag="Social Media Management"] {
+		background: #0046ff;
 	}
 
 	.pf__body {
