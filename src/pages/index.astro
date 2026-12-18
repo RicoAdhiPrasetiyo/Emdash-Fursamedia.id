@@ -6,7 +6,7 @@ import FloatingActions from "../components/FloatingActions.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 const nav = [
 	{ label: "Home", href: "#top", active: true },
-	{ label: "About", href: "#top" },
+	{ label: "About", href: "#about" },
 	{ label: "Services", href: "#services" },
 	{ label: "Our Work", href: "#work" },
 	{ label: "Career", href: "/career" },
@@ -253,6 +253,63 @@ const services = [
 					</div>
 				</div>
 			</div>
+			</section>
+
+			<!-- About: agency intro above the portfolio -->
+			<section class="about" id="about">
+				<div class="row">
+					<div class="about__grid">
+						<figure class="about__media">
+							<img
+								src="/assets/hero-art2.webp"
+								alt="Fursa Media creative team at work"
+								width="920"
+								height="781"
+								loading="lazy"
+							/>
+						</figure>
+						<div class="about__content">
+							<div class="about__copy">
+								<div class="eyebrow eyebrow--orange">
+									<span class="eyebrow__rule"></span>
+									<span class="eyebrow__text">ABOUT FURSA MEDIA</span>
+								</div>
+								<h2 class="about__title">
+									We Turn Bold Ideas Into<br /><span class="about__accent">Real Business Results.</span>
+								</h2>
+								<p class="about__text">
+									Fursa Media is an integrated creative marketing agency. We combine strategy,
+									creativity, and digital execution to help modern brands grow. From the first
+									idea to the final report, one team stays with you and keeps every move tied
+									to your goals.
+								</p>
+								<ul class="about__pills">
+									<li>Strategy</li>
+									<li>Creative Production</li>
+									<li>Digital Growth</li>
+								</ul>
+							</div>
+							<dl class="about__facts">
+								<div class="about__fact">
+									<dt>Brands &amp; Partners</dt>
+									<dd>10+</dd>
+								</div>
+								<div class="about__fact">
+									<dt>Creative Assets</dt>
+									<dd>1,500+</dd>
+								</div>
+								<div class="about__fact">
+									<dt>Total Reach</dt>
+									<dd>250M+</dd>
+								</div>
+								<div class="about__fact">
+									<dt>Performance Lift</dt>
+									<dd>30%+</dd>
+								</div>
+							</dl>
+						</div>
+					</div>
+				</div>
 			</section>
 
 			<!-- Portfolio: horizontal scroller, pop-up details, /portfolio page -->
@@ -963,6 +1020,109 @@ const services = [
 				color: var(--ink);
 			}
 
+			/* ---------- about: intro copy + fact grid above the portfolio ---------- */
+			.about__grid {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+				gap: clamp(28px, 3.863vw, 55.68px);
+				align-items: center;
+			}
+
+			/* transparent artwork: no tile, no background behind the cutout */
+			.about__media {
+				margin: 0;
+				min-width: 0;
+			}
+
+			.about__media img {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+
+			.about__content {
+				min-width: 0;
+			}
+
+			/* Fursa/Heading/Section H2: 700, lh 1.15, tracking -1% */
+			.about__title {
+				margin-top: clamp(16px, 1.6vw, 22.62px);
+				font-size: clamp(26px, 1.905vw, 36.54px);
+				font-weight: 700;
+				line-height: 1.15;
+				letter-spacing: -0.01em;
+				color: var(--title-navy);
+			}
+
+			.about__accent {
+				background: linear-gradient(90deg, #ffab1f, #f47b0c);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			/* Fursa/Body/Lead: 400, lh 1.28 */
+			.about__text {
+				margin-top: clamp(16px, 1.4vw, 20px);
+				max-width: 600px;
+				font-size: clamp(16px, 1.133vw, 21.75px);
+				line-height: 1.28;
+				color: var(--ink-soft);
+			}
+
+			.about__pills {
+				margin-top: 24px;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+
+			/* Chip meta: pill r999, 36px, tint biru, SemiBold 14.5, blue-deep */
+			.about__pills li {
+				display: inline-flex;
+				align-items: center;
+				height: 36px;
+				padding: 6px 14px;
+				border: 1px solid rgba(0, 70, 255, 0.14);
+				background: linear-gradient(90deg, rgba(0, 70, 255, 0.07), rgba(46, 169, 251, 0.09));
+				border-radius: 999px;
+				font-size: clamp(12px, 0.9vw, 14.5px);
+				font-weight: 600;
+				line-height: 1.2;
+				color: var(--blue-deep);
+			}
+
+			.about__facts {
+				margin: clamp(24px, 2vw, 30px) 0 0;
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: clamp(16px, 1.4vw, 20px);
+			}
+
+			/* dark panel: featurePanel gradient 90deg, radius card 22, padding space/6 */
+			.about__fact {
+				background: linear-gradient(90deg, #01337c, #00205b);
+				border-radius: 22px;
+				padding: 24px;
+				color: #fff;
+			}
+
+			.about__fact dd {
+				margin: 0;
+				font-size: clamp(26px, 1.917vw, 36.82px);
+				font-weight: 700;
+				line-height: 1.12;
+				color: #ffab1f;
+			}
+
+			.about__fact dt {
+				margin-top: 8px;
+				font-size: clamp(12px, 0.8vw, 14px);
+				font-weight: 400;
+				line-height: 1.45;
+				color: rgba(255, 255, 255, 0.85);
+			}
+
 			/* ---------- portfolio styles live in PortfolioShowcase.astro ---------- */
 
 			/* ---------- flexible services ---------- */
@@ -1380,6 +1540,7 @@ const services = [
 			/* even rhythm: every section gets 60 px above and below */
 			.hero,
 			.clients,
+			.about,
 			.portfolio,
 			.flex,
 			.services {
@@ -1571,12 +1732,24 @@ const services = [
 				}
 
 				.clients,
+				.about,
 				.portfolio,
 				.flex,
 				.services,
 				.cta {
 					padding-top: 30px;
 					padding-bottom: 30px;
+				}
+
+				.about__grid {
+					grid-template-columns: 1fr;
+					gap: 24px;
+				}
+
+				.about__text {
+					max-width: 100%;
+					font-size: clamp(16px, 1.914vw, 17.4px);
+					line-height: 1.45;
 				}
 
 				.metrics__pill {
