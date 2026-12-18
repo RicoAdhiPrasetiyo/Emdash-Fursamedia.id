@@ -260,13 +260,27 @@ const services = [
 				<div class="row">
 					<div class="about__grid">
 						<figure class="about__media">
-							<img
-								src="/assets/hero-art2.webp"
-								alt="Fursa Media creative team at work"
-								width="920"
-								height="781"
-								loading="lazy"
-							/>
+							<div class="about__stage">
+								<img
+									class="about__base"
+									src="/assets/about-base.webp"
+									alt="Fursa Media creative team at work"
+									width="920"
+									height="781"
+									loading="lazy"
+								/>
+								<img class="about__float about__float--badge-creative" src="/assets/about-float-badge-creative.webp" alt="" width="189" height="71" loading="lazy" />
+								<img class="about__float about__float--badge-data" src="/assets/about-float-badge-data.webp" alt="" width="178" height="70" loading="lazy" />
+								<img class="about__float about__float--badge-digital" src="/assets/about-float-badge-digital.webp" alt="" width="172" height="71" loading="lazy" />
+								<img class="about__float about__float--badge-strategy" src="/assets/about-float-badge-strategy.webp" alt="" width="170" height="71" loading="lazy" />
+								<img class="about__float about__float--icon-instagram" src="/assets/about-float-icon-instagram.webp" alt="" width="73" height="59" loading="lazy" />
+								<img class="about__float about__float--icon-youtube" src="/assets/about-float-icon-youtube.webp" alt="" width="84" height="62" loading="lazy" />
+								<img class="about__float about__float--icon-tiktok" src="/assets/about-float-icon-tiktok.webp" alt="" width="80" height="81" loading="lazy" />
+								<img class="about__float about__float--dot-orange" src="/assets/about-float-dot-orange.webp" alt="" width="26" height="26" loading="lazy" />
+								<img class="about__float about__float--dot-yellow" src="/assets/about-float-dot-yellow.webp" alt="" width="35" height="35" loading="lazy" />
+								<img class="about__float about__float--dot-purple" src="/assets/about-float-dot-purple.webp" alt="" width="21" height="21" loading="lazy" />
+								<img class="about__float about__float--dot-blue" src="/assets/about-float-dot-blue.webp" alt="" width="17" height="18" loading="lazy" />
+							</div>
 						</figure>
 						<div class="about__content">
 							<div class="about__copy">
@@ -661,7 +675,7 @@ const services = [
 
 			@media (prefers-reduced-motion: reduce) {
 				.cta__float,
-				.about__media img {
+				.about__float {
 					animation: none;
 				}
 
@@ -1041,21 +1055,130 @@ const services = [
 				min-width: 0;
 			}
 
-			.about__media img {
+			.about__stage {
+				position: relative;
+			}
+
+			.about__base {
 				display: block;
 				width: 100%;
 				height: auto;
-				will-change: transform;
-				animation: about-float 6s ease-in-out infinite;
 			}
 
-			@keyframes about-float {
+			/* only the labels, icons, and dots float; people and ribbons stay still */
+			.about__float {
+				position: absolute;
+				height: auto;
+				will-change: transform;
+			}
+
+			.about__float--badge-creative {
+				left: 67.28%;
+				top: 5.76%;
+				width: 20.54%;
+				animation: about-float-a 6.5s ease-in-out -0.6s infinite;
+			}
+
+			.about__float--badge-data {
+				left: 58.26%;
+				top: 43.41%;
+				width: 19.35%;
+				animation: about-float-b 7.2s ease-in-out -2.1s infinite;
+			}
+
+			.about__float--badge-digital {
+				left: 15%;
+				top: 54.55%;
+				width: 18.7%;
+				animation: about-float-a 6s ease-in-out -3.4s infinite;
+			}
+
+			.about__float--badge-strategy {
+				left: 65.43%;
+				top: 68.5%;
+				width: 18.48%;
+				animation: about-float-b 6.8s ease-in-out -1.5s infinite;
+			}
+
+			.about__float--icon-instagram {
+				left: 39.89%;
+				top: 7.81%;
+				width: 7.93%;
+				animation: about-float-drift 5.5s ease-in-out -0.9s infinite;
+			}
+
+			.about__float--icon-youtube {
+				left: 87.5%;
+				top: 36.11%;
+				width: 9.13%;
+				animation: about-float-b 5.8s ease-in-out -2.7s infinite;
+			}
+
+			.about__float--icon-tiktok {
+				left: 6.2%;
+				top: 68.12%;
+				width: 8.7%;
+				animation: about-float-drift 6.2s ease-in-out -1.8s infinite;
+			}
+
+			.about__float--dot-orange {
+				left: 15.76%;
+				top: 37.26%;
+				width: 2.83%;
+				animation: about-float-a 4.8s ease-in-out -0.4s infinite;
+			}
+
+			.about__float--dot-yellow {
+				left: 83.37%;
+				top: 22.66%;
+				width: 3.8%;
+				animation: about-float-b 5.2s ease-in-out -1.3s infinite;
+			}
+
+			.about__float--dot-purple {
+				left: 18.91%;
+				top: 89.76%;
+				width: 2.28%;
+				animation: about-float-a 4.4s ease-in-out -2.2s infinite;
+			}
+
+			.about__float--dot-blue {
+				left: 59.24%;
+				top: 78.49%;
+				width: 1.85%;
+				animation: about-float-b 4.6s ease-in-out -0.7s infinite;
+			}
+
+			@keyframes about-float-a {
 				0%,
 				100% {
 					transform: translate3d(0, 0, 0);
 				}
 				50% {
-					transform: translate3d(0, -10px, 0);
+					transform: translate3d(0, -7px, 0);
+				}
+			}
+
+			@keyframes about-float-b {
+				0%,
+				100% {
+					transform: translate3d(0, 0, 0);
+				}
+				50% {
+					transform: translate3d(0, 7px, 0);
+				}
+			}
+
+			@keyframes about-float-drift {
+				0%,
+				100% {
+					transform: translate3d(0, 0, 0) rotate(0deg);
+				}
+				33% {
+					transform: translate3d(3px, -6px, 0) rotate(3deg);
+				}
+				66% {
+					transform: translate3d(-2px, 5px, 0) rotate(-2deg);
 				}
 			}
 
