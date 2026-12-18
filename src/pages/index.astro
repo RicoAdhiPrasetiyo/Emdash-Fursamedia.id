@@ -276,7 +276,7 @@ const services = [
 								<img class="about__float about__float--badge-strategy" src="/assets/about-float-badge-strategy.webp" alt="" width="164" height="66" loading="lazy" />
 								<img class="about__float about__float--icon-instagram" src="/assets/about-float-icon-instagram.webp" alt="" width="58" height="58" loading="lazy" />
 								<img class="about__float about__float--icon-youtube" src="/assets/about-float-icon-youtube.webp" alt="" width="83" height="59" loading="lazy" />
-								<img class="about__float about__float--icon-tiktok" src="/assets/about-icon-tiktok.svg" alt="" width="64" height="72" loading="lazy" />
+								<img class="about__float about__float--icon-tiktok" src="/assets/about-icon-tiktok.svg" alt="" width="67" height="80" loading="lazy" />
 								<img class="about__float about__float--dot-orange" src="/assets/about-float-dot-orange.webp" alt="" width="22" height="22" loading="lazy" />
 								<img class="about__float about__float--dot-yellow" src="/assets/about-float-dot-yellow.webp" alt="" width="30" height="31" loading="lazy" />
 								<img class="about__float about__float--dot-purple" src="/assets/about-float-dot-purple.webp" alt="" width="19" height="19" loading="lazy" />
@@ -521,34 +521,61 @@ const services = [
 				chip.addEventListener("pointercancel", end);
 			}
 
-			/* parallax on the CTA band before the footer */
-			const ctaSec = document.querySelector<HTMLElement>(".cta");
+			/* mouse parallax on the CTA band before the footer */
 			const ctaBg = document.querySelector<HTMLElement>(".cta__bg");
 			const ctaPerson = document.querySelector<HTMLElement>(".cta__person img");
 			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-			let pTick = false;
-			const applyParallax = () => {
-				pTick = false;
-				if (!ctaSec || !ctaBg) return;
+			let mTx = 0;
+			let mTy = 0;
+			let mCx = 0;
+			let mCy = 0;
+			let mRaf = 0;
+			const paintParallax = () => {
 				if (reduceMotion.matches) {
-					ctaBg.style.transform = "";
+					if (ctaBg) ctaBg.style.transform = "";
 					if (ctaPerson) ctaPerson.style.transform = "";
 					return;
 				}
-				const r = ctaSec.getBoundingClientRect();
-				const vh = window.innerHeight;
-				const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
-				ctaBg.style.transform = `translate(-50%, calc(-50% + ${(p * 36).toFixed(1)}px))`;
-				if (ctaPerson) ctaPerson.style.transform = `translate3d(0, ${(p * -18).toFixed(1)}px, 0)`;
+				if (ctaBg) {
+					ctaBg.style.transform = `translate(calc(-50% + ${(mCx * 22).toFixed(1)}px), calc(-50% + ${(mCy * 16).toFixed(1)}px))`;
+				}
+				if (ctaPerson) {
+					ctaPerson.style.transform = `translate3d(${(mCx * -12).toFixed(1)}px, ${(mCy * -10).toFixed(1)}px, 0)`;
+				}
 			};
-			const onScrollParallax = () => {
-				if (pTick) return;
-				pTick = true;
-				requestAnimationFrame(applyParallax);
+			const stepParallax = () => {
+				mCx += (mTx - mCx) * 0.12;
+				mCy += (mTy - mCy) * 0.12;
+				paintParallax();
+				if (Math.abs(mTx - mCx) > 0.001 || Math.abs(mTy - mCy) > 0.001) {
+					mRaf = requestAnimationFrame(stepParallax);
+				} else {
+					mRaf = 0;
+				}
 			};
-			applyParallax();
-			window.addEventListener("scroll", onScrollParallax, { passive: true });
-			window.addEventListener("resize", onScrollParallax);
+			const kickParallax = () => {
+				if (!mRaf) mRaf = requestAnimationFrame(stepParallax);
+			};
+			window.addEventListener(
+				"pointermove",
+				(e) => {
+					if (e.pointerType === "touch") return;
+					mTx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.5) * 2));
+					mTy = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight - 0.5) * 2));
+					kickParallax();
+				},
+				{ passive: true },
+			);
+			document.addEventListener("mouseleave", () => {
+				mTx = 0;
+				mTy = 0;
+				kickParallax();
+			});
+			window.addEventListener("blur", () => {
+				mTx = 0;
+				mTy = 0;
+				kickParallax();
+			});
 
 			/* header-scroll frame: white bar once the page moves */
 			const hdr = document.querySelector<HTMLElement>(".hdr");
@@ -1197,10 +1224,10 @@ const services = [
 				animation: about-float-b 5.8s ease-in-out -2.7s infinite;
 			}
 
-							.about__float--icon-tiktok {
-				left: 7.07%;
-				top: 68.76%;
-				width: 7.0%;
+											.about__float--icon-tiktok {
+					left: 7.07%;
+					top: 68.76%;
+					width: 8.6%;
 				animation: about-float-drift 6.2s ease-in-out -1.8s infinite;
 			}
 
