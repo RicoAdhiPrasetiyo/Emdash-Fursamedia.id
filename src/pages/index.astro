@@ -116,6 +116,7 @@ const services = [
 			name="description"
 			content="Fursa Media is an integrated creative marketing agency that combines strategy, creativity, and digital execution to grow modern brands."
 		/>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -260,13 +261,27 @@ const services = [
 				<div class="row">
 					<div class="about__grid">
 						<figure class="about__media">
-							<img
-								src="/assets/hero-art2.webp"
-								alt="Fursa Media creative team at work"
-								width="920"
-								height="781"
-								loading="lazy"
-							/>
+							<div class="about__stage">
+								<img
+									class="about__base"
+									src="/assets/about-base.webp"
+									alt="Fursa Media creative team at work"
+									width="920"
+									height="781"
+									loading="lazy"
+								/>
+								<img class="about__float about__float--badge-creative" src="/assets/about-float-badge-creative.webp" alt="" width="181" height="65" loading="lazy" />
+								<img class="about__float about__float--badge-data" src="/assets/about-float-badge-data.webp" alt="" width="173" height="66" loading="lazy" />
+								<img class="about__float about__float--badge-digital" src="/assets/about-float-badge-digital.webp" alt="" width="165" height="67" loading="lazy" />
+								<img class="about__float about__float--badge-strategy" src="/assets/about-float-badge-strategy.webp" alt="" width="164" height="66" loading="lazy" />
+								<img class="about__float about__float--icon-instagram" src="/assets/about-float-icon-instagram.webp" alt="" width="58" height="58" loading="lazy" />
+								<img class="about__float about__float--icon-youtube" src="/assets/about-float-icon-youtube.webp" alt="" width="83" height="59" loading="lazy" />
+								<img class="about__float about__float--icon-tiktok" src="/assets/about-icon-tiktok.svg" alt="" width="67" height="80" loading="lazy" />
+								<img class="about__float about__float--dot-orange" src="/assets/about-float-dot-orange.webp" alt="" width="22" height="22" loading="lazy" />
+								<img class="about__float about__float--dot-yellow" src="/assets/about-float-dot-yellow.webp" alt="" width="30" height="31" loading="lazy" />
+								<img class="about__float about__float--dot-purple" src="/assets/about-float-dot-purple.webp" alt="" width="19" height="19" loading="lazy" />
+								<img class="about__float about__float--dot-blue" src="/assets/about-float-dot-blue.webp" alt="" width="15" height="14" loading="lazy" />
+							</div>
 						</figure>
 						<div class="about__content">
 							<div class="about__copy">
@@ -411,6 +426,15 @@ const services = [
 
 			<!-- CTA: white -> #FA8E17 band, person left, copy at x912 -->
 			<section class="cta" id="contact">
+				<div class="cta__bg" aria-hidden="true">
+					<img class="cta__blob" src="/assets/cta-blob.png" alt="" width="1484" height="861" loading="lazy" />
+					<img class="cta__float cta__float--ring-orange" src="/assets/cta-float-ring-orange.png" alt="" width="271" height="100" loading="lazy" />
+					<img class="cta__float cta__float--ball-orange" src="/assets/cta-float-ball-orange.png" alt="" width="95" height="95" loading="lazy" />
+					<img class="cta__float cta__float--ball-cyan" src="/assets/cta-float-ball-cyan.png" alt="" width="47" height="47" loading="lazy" />
+					<img class="cta__float cta__float--ball-yellow" src="/assets/cta-float-ball-yellow.png" alt="" width="148" height="149" loading="lazy" />
+					<img class="cta__float cta__float--ball-teal" src="/assets/cta-float-ball-teal.png" alt="" width="80" height="81" loading="lazy" />
+					<img class="cta__float cta__float--ring-purple" src="/assets/cta-float-ring-purple.png" alt="" width="133" height="131" loading="lazy" />
+				</div>
 				<div class="cta__inner">
 					<div class="cta__person" aria-hidden="true">
 						<img src="/assets/img1.png" alt="" width="500" height="682" loading="lazy" />
@@ -442,6 +466,124 @@ const services = [
 			burger?.addEventListener("click", () => {
 				const open = document.body.classList.toggle("nav-open");
 				burger.setAttribute("aria-expanded", String(open));
+			});
+
+			/* drag the word "Project." anywhere inside the CTA band */
+			const chip = document.querySelector<HTMLElement>(".cta__chip");
+			const cta = document.querySelector<HTMLElement>(".cta");
+			if (chip && cta) {
+				let dx = 0;
+				let dy = 0;
+				let startX = 0;
+				let startY = 0;
+				let originX = 0;
+				let originY = 0;
+
+				const apply = () => {
+					chip.style.transform = `rotate(-4deg) translate(${dx}px, ${dy + 10}px)`;
+				};
+
+				chip.addEventListener("pointerdown", (e) => {
+					if (e.button !== 0 && e.pointerType === "mouse") return;
+					e.preventDefault();
+					chip.setPointerCapture(e.pointerId);
+					chip.classList.add("is-dragging");
+					startX = e.clientX;
+					startY = e.clientY;
+					originX = dx;
+					originY = dy;
+				});
+
+				chip.addEventListener("pointermove", (e) => {
+					if (!chip.hasPointerCapture(e.pointerId)) return;
+					let nx = originX + (e.clientX - startX);
+					let ny = originY + (e.clientY - startY);
+					const box = cta.getBoundingClientRect();
+					const rect = chip.getBoundingClientRect();
+					// keep the chip inside the CTA band
+					if (rect.left < box.left) nx += box.left - rect.left;
+					if (rect.right > box.right) nx -= rect.right - box.right;
+					if (rect.top < box.top) ny += box.top - rect.top;
+					if (rect.bottom > box.bottom) ny -= rect.bottom - box.bottom;
+					dx = nx;
+					dy = ny;
+					apply();
+				});
+
+				const end = (e: PointerEvent) => {
+					if (chip.hasPointerCapture(e.pointerId)) {
+						chip.releasePointerCapture(e.pointerId);
+					}
+					chip.classList.remove("is-dragging");
+				};
+
+				chip.addEventListener("pointerup", end);
+				chip.addEventListener("pointercancel", end);
+			}
+
+			/* mouse parallax on the CTA band before the footer */
+			const ctaBg = document.querySelector<HTMLElement>(".cta__bg");
+			const ctaPerson = document.querySelector<HTMLElement>(".cta__person img");
+			const aboutStage = document.querySelector<HTMLElement>(".about__stage");
+			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+			let mTx = 0;
+			let mTy = 0;
+			let mCx = 0;
+			let mCy = 0;
+			let mRaf = 0;
+			const paintParallax = () => {
+				if (reduceMotion.matches) {
+					if (ctaBg) ctaBg.style.transform = "";
+					if (ctaPerson) ctaPerson.style.transform = "";
+					if (aboutStage) {
+						aboutStage.style.removeProperty("--mx");
+						aboutStage.style.removeProperty("--my");
+					}
+					return;
+				}
+				if (aboutStage) {
+					aboutStage.style.setProperty("--mx", mCx.toFixed(3));
+					aboutStage.style.setProperty("--my", mCy.toFixed(3));
+				}
+				if (ctaBg) {
+					ctaBg.style.transform = `translate(calc(-50% + ${(mCx * 22).toFixed(1)}px), calc(-50% + ${(mCy * 16).toFixed(1)}px))`;
+				}
+				if (ctaPerson) {
+					ctaPerson.style.transform = `translate3d(${(mCx * -12).toFixed(1)}px, ${(mCy * -10).toFixed(1)}px, 0)`;
+				}
+			};
+			const stepParallax = () => {
+				mCx += (mTx - mCx) * 0.12;
+				mCy += (mTy - mCy) * 0.12;
+				paintParallax();
+				if (Math.abs(mTx - mCx) > 0.001 || Math.abs(mTy - mCy) > 0.001) {
+					mRaf = requestAnimationFrame(stepParallax);
+				} else {
+					mRaf = 0;
+				}
+			};
+			const kickParallax = () => {
+				if (!mRaf) mRaf = requestAnimationFrame(stepParallax);
+			};
+			window.addEventListener(
+				"pointermove",
+				(e) => {
+					if (e.pointerType === "touch") return;
+					mTx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.5) * 2));
+					mTy = Math.max(-1, Math.min(1, (e.clientY / window.innerHeight - 0.5) * 2));
+					kickParallax();
+				},
+				{ passive: true },
+			);
+			document.addEventListener("mouseleave", () => {
+				mTx = 0;
+				mTy = 0;
+				kickParallax();
+			});
+			window.addEventListener("blur", () => {
+				mTx = 0;
+				mTy = 0;
+				kickParallax();
 			});
 
 			/* header-scroll frame: white bar once the page moves */
@@ -651,6 +793,15 @@ const services = [
 			}
 
 			@media (prefers-reduced-motion: reduce) {
+				.cta__float,
+				.about__float {
+					animation: none;
+				}
+
+				.about__float {
+					translate: none;
+				}
+
 				.btn,
 				.btn::after,
 				.btn svg,
@@ -1027,10 +1178,144 @@ const services = [
 				min-width: 0;
 			}
 
-			.about__media img {
+			.about__stage {
+				position: relative;
+			}
+
+			.about__base {
 				display: block;
 				width: 100%;
 				height: auto;
+			}
+
+			/* only the labels, icons, and dots float; people and ribbons stay still */
+			.about__float {
+				position: absolute;
+				height: auto;
+				will-change: transform, translate;
+				/* mouse parallax uses the individual translate property so the float animation stays */
+				translate: calc(var(--mx, 0) * var(--par, 1) * 18px) calc(var(--my, 0) * var(--par, 1) * 14px);
+			}
+
+			.about__float--badge-creative {
+				left: 67.72%;
+				top: 6.15%;
+				width: 19.67%;
+				--par: 0.5;
+				animation: about-float-a 6.5s ease-in-out -0.6s infinite;
+			}
+
+			.about__float--badge-data {
+				left: 58.59%;
+				top: 43.66%;
+				width: 18.8%;
+				--par: 0.6;
+				animation: about-float-b 7.2s ease-in-out -2.1s infinite;
+			}
+
+			.about__float--badge-digital {
+				left: 15.33%;
+				top: 54.8%;
+				width: 17.93%;
+				--par: 0.6;
+				animation: about-float-a 6s ease-in-out -3.4s infinite;
+			}
+
+			.about__float--badge-strategy {
+				left: 65.76%;
+				top: 68.89%;
+				width: 17.83%;
+				--par: 0.5;
+				animation: about-float-b 6.8s ease-in-out -1.5s infinite;
+			}
+
+			.about__float--icon-instagram {
+				left: 39.89%;
+				top: 7.81%;
+				width: 6.3%;
+				--par: 1;
+				animation: about-float-drift 5.5s ease-in-out -0.9s infinite;
+			}
+
+			.about__float--icon-youtube {
+				left: 87.5%;
+				top: 36.24%;
+				width: 9.02%;
+				--par: 1.1;
+				animation: about-float-b 5.8s ease-in-out -2.7s infinite;
+			}
+
+											.about__float--icon-tiktok {
+					left: 7.07%;
+					top: 68.76%;
+					width: 8.6%;
+					--par: 1;
+				animation: about-float-drift 6.2s ease-in-out -1.8s infinite;
+			}
+
+			.about__float--dot-orange {
+				left: 15.98%;
+				top: 37.52%;
+				width: 2.39%;
+				--par: 1.6;
+				animation: about-float-a 4.8s ease-in-out -0.4s infinite;
+			}
+
+			.about__float--dot-yellow {
+				left: 83.59%;
+				top: 22.92%;
+				width: 3.26%;
+				--par: 1.5;
+				animation: about-float-b 5.2s ease-in-out -1.3s infinite;
+			}
+
+			.about__float--dot-purple {
+				left: 19.02%;
+				top: 89.88%;
+				width: 2.07%;
+				--par: 1.8;
+				animation: about-float-a 4.4s ease-in-out -2.2s infinite;
+			}
+
+			.about__float--dot-blue {
+				left: 59.35%;
+				top: 78.75%;
+				width: 1.63%;
+				--par: 1.7;
+				animation: about-float-b 4.6s ease-in-out -0.7s infinite;
+			}
+
+			@keyframes about-float-a {
+				0%,
+				100% {
+					transform: translate3d(0, 0, 0);
+				}
+				50% {
+					transform: translate3d(0, -7px, 0);
+				}
+			}
+
+			@keyframes about-float-b {
+				0%,
+				100% {
+					transform: translate3d(0, 0, 0);
+				}
+				50% {
+					transform: translate3d(0, 7px, 0);
+				}
+			}
+
+			@keyframes about-float-drift {
+				0%,
+				100% {
+					transform: translate3d(0, 0, 0) rotate(0deg);
+				}
+				33% {
+					transform: translate3d(3px, -6px, 0) rotate(3deg);
+				}
+				66% {
+					transform: translate3d(-2px, 5px, 0) rotate(-2deg);
+				}
 			}
 
 			.about__content {
@@ -1377,13 +1662,111 @@ const services = [
 				overflow: hidden;
 			}
 
-			.cta::before {
-				content: "";
+			/* blob + floating shapes sit on one stage that matches the old bg1.png box */
+			.cta__bg {
 				position: absolute;
-				inset: 0;
-				background: url("/assets/bg1.png") center / clamp(320px, 76.1vw, 1236px) auto no-repeat;
+				left: 50%;
+				top: 50%;
+				width: clamp(320px, 76.1vw, 1236px);
+				aspect-ratio: 1484 / 861;
+				transform: translate(-50%, -50%);
 				pointer-events: none;
 				z-index: 1;
+			}
+
+			.cta__blob {
+				position: relative;
+				display: block;
+				width: 100%;
+				height: 100%;
+				z-index: 1;
+			}
+
+			.cta__float {
+				position: absolute;
+				height: auto;
+				will-change: transform;
+			}
+
+			.cta__float--ring-orange {
+				left: 52.63%;
+				top: 6.39%;
+				width: 18.26%;
+				z-index: 0;
+				animation: cta-float-down 7s ease-in-out infinite;
+			}
+
+			.cta__float--ball-orange {
+				left: 76.75%;
+				top: 8.13%;
+				width: 6.4%;
+				z-index: 2;
+				animation: cta-float-up 5.5s ease-in-out -1.2s infinite;
+			}
+
+			.cta__float--ball-cyan {
+				left: 4.51%;
+				top: 41.93%;
+				width: 3.17%;
+				z-index: 2;
+				animation: cta-float-drift 6.5s ease-in-out -2.4s infinite;
+			}
+
+			.cta__float--ball-yellow {
+				left: 0.07%;
+				top: 54.01%;
+				width: 9.97%;
+				z-index: 2;
+				animation: cta-float-up 8s ease-in-out -3.1s infinite;
+			}
+
+			.cta__float--ball-teal {
+				left: 82.48%;
+				top: 79.79%;
+				width: 5.46%;
+				z-index: 2;
+				animation: cta-float-drift 6s ease-in-out -0.8s infinite;
+			}
+
+			.cta__float--ring-purple {
+				left: 55.53%;
+				top: 84.67%;
+				width: 8.96%;
+				z-index: 2;
+				animation: cta-float-down 6.8s ease-in-out -1.7s infinite;
+			}
+
+			@keyframes cta-float-up {
+				0%,
+				100% {
+					transform: translate3d(0, 0, 0);
+				}
+				50% {
+					transform: translate3d(0, -11%, 0);
+				}
+			}
+
+			@keyframes cta-float-down {
+				0%,
+				100% {
+					transform: translate3d(0, 0, 0);
+				}
+				50% {
+					transform: translate3d(0, 14%, 0);
+				}
+			}
+
+			@keyframes cta-float-drift {
+				0%,
+				100% {
+					transform: translate3d(0, 0, 0) rotate(0deg);
+				}
+				33% {
+					transform: translate3d(5%, -8%, 0) rotate(4deg);
+				}
+				66% {
+					transform: translate3d(-4%, 6%, 0) rotate(-3deg);
+				}
 			}
 
 			.cta__inner {
@@ -1418,7 +1801,7 @@ const services = [
 			}
 
 			.cta__title {
-				font-size: clamp(32px, 4.17vw, 72px);
+				font-size: clamp(32px, 4.17vw, 70px);
 				font-weight: 800;
 				line-height: 1;
 				color: #fff;
@@ -1429,9 +1812,17 @@ const services = [
 				background: linear-gradient(90deg, var(--blue), var(--orange-2));
 				border: 2px solid #fff;
 				border-radius: 18px;
-				padding: 2px 20px 4px;
 				line-height: 1;
-				transform: rotate(-4deg);
+				padding: 4px 22px 12px;
+				transform: rotate(-4deg) translate(0px, 10px);
+				cursor: grab;
+				touch-action: none;
+				user-select: none;
+				-webkit-user-select: none;
+			}
+
+			.cta__chip.is-dragging {
+				cursor: grabbing;
 			}
 
 			.cta__text {
@@ -1552,7 +1943,7 @@ const services = [
 					text-align: center;
 				}
 
-				.cta::before {
+				.cta__bg {
 					display: none;
 				}
 
