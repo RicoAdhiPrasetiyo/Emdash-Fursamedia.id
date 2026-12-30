@@ -263,13 +263,21 @@ const services = [
 						<figure class="about__media">
 							<div class="about__stage">
 								<img
-									class="about__base"
-									src="/assets/about-base.webp"
-									alt="Fursa Media creative team at work"
-									width="920"
-									height="781"
-									loading="lazy"
-								/>
+								class="about__base about__base--layer1"
+								src="/assets/about-base-layer1.webp"
+								alt="Fursa Media creative team at work"
+								width="832"
+								height="638"
+								loading="lazy"
+							/>
+<img
+								class="about__base about__base--layer2"
+								src="/assets/about-base-layer2.webp"
+								alt="Latar About Fursa Media"
+								width="937"
+								height="768"
+								loading="lazy"
+							/>
 								<img class="about__float about__float--badge-creative" src="/assets/about-float-badge-creative.webp" alt="" width="181" height="65" loading="lazy" />
 								<img class="about__float about__float--badge-data" src="/assets/about-float-badge-data.webp" alt="" width="173" height="66" loading="lazy" />
 								<img class="about__float about__float--badge-digital" src="/assets/about-float-badge-digital.webp" alt="" width="165" height="67" loading="lazy" />
@@ -1187,6 +1195,8 @@ const services = [
 				width: 100%;
 				height: auto;
 			}
+
+	.about__base--layer2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
 
 			/* only the labels, icons, and dots float; people and ribbons stay still */
 			.about__float {
